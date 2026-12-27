@@ -4,8 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f4f0fc">
-<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0a0714">
+<meta name="theme-color" content="#0a0714">
+<script>(function(){var d=document.documentElement;d.classList.add("js");
+if(matchMedia("(prefers-reduced-motion: reduce)").matches)d.classList.add("rm");
+var t=null;try{t=localStorage.getItem("ik4w4-theme")}catch(e){}
+if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";
+d.setAttribute("data-theme",t);
+document.querySelector('meta[name="theme-color"]').setAttribute("content",t==="dark"?"#0a0714":"#f3eefa");})();</script>
 <link rel="icon" type="image/webp" sizes="192x192" href="assets/icons/ik4w4.webp">
 <link rel="apple-touch-icon" sizes="180x180" href="assets/icons/apple-touch-icon.png">
 <title>iK4w4 — Portable Windows Apps, Minecraft Modpacks &amp; Anime Videos</title>
@@ -24,7 +29,6 @@
 <meta name="twitter:image" content="https://ik4w4.github.io/assets/icons/ik4w4-320.webp">
 <meta name="twitter:title" content="iK4w4 — Portable Windows Apps, Minecraft Modpacks &amp; Anime Videos">
 <meta name="twitter:description" content="Portable Windows apps with no account and no telemetry, optimized Minecraft modpacks, and anime voice videos.">
-<script>document.documentElement.classList.add("js");if(matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("rm");</script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
 {"@type":"Person","name":"iK4w4","url":"https://ik4w4.github.io/","sameAs":["https://github.com/iK4w4","https://www.youtube.com/@iK4w4","https://t.me/iK4w4","https://modrinth.com/user/Amoiee"]},
@@ -41,7 +45,9 @@
 {"@type":"SoftwareApplication","position":1,"name":"VulkGod","applicationCategory":"Game","author":{"@type":"Person","name":"iK4w4"}},
 {"@type":"SoftwareApplication","position":2,"name":"Project Quality","applicationCategory":"Game","author":{"@type":"Person","name":"iK4w4"}},
 {"@type":"SoftwareApplication","position":3,"name":"Hypixel Skyblock - Vulkan","applicationCategory":"Game","author":{"@type":"Person","name":"iK4w4"}},
-{"@type":"SoftwareApplication","position":4,"name":"Hermes","softwareVersion":"0.2.0","applicationCategory":"Game","author":{"@type":"Person","name":"iK4w4"}}]}]}
+{"@type":"SoftwareApplication","position":4,"name":"Project Legacy","applicationCategory":"Game","author":{"@type":"Person","name":"iK4w4"}},
+{"@type":"SoftwareApplication","position":5,"name":"Project Relic","applicationCategory":"Game","author":{"@type":"Person","name":"iK4w4"}},
+{"@type":"SoftwareApplication","position":6,"name":"Hermes","softwareVersion":"0.2.0","applicationCategory":"Game","author":{"@type":"Person","name":"iK4w4"}}]}]}
 </script>
 <style>
 /* iK4w4 — standardized design system, purple glow signature.
@@ -51,86 +57,90 @@
    Radii: 12 · 16 · 20 · pill. Standard fixed scale at every width:
    1160px container dead center, compact 72px app rows, no giant
    scaling on large screens — only fewer columns on small ones.
-   Signature: clean glossy panels over a purple dot field — translucent
-   surfaces, one bright top edge, a fixed top sheen. No backdrop blur
-   over the animated field (that repainted every panel every frame),
-   no pointer-tracking gradients.
-   FIXED GEOMETRY: hover / selected / press never resize or move
-   anything — no lift, no scale, no expanding rows. Feedback is glow,
-   border, background and an opacity sheen only, applied instantly
-   (no box-shadow / background transitions to repaint). Entrance and
-   tab motion is transform + opacity only, nothing hides content. Text: layered drop shadow on every
-   text via --tsh on body, stronger --tsh-lg on display type, tuned per
-   surface (accent buttons, dark stage) so depth never muddies copy. */
-@property --a{syntax:"<color>";inherits:true;initial-value:#f97316}
-:root{
-  color-scheme:light dark;--a:#f97316;
-  /* color */
-  --bg:light-dark(#f4f0fc,#0a0714);--panel:light-dark(#fff,#151021);
-  --ink:light-dark(#171126,#f6f2fe);--muted:light-dark(#4c4266,#c9bde0);
-  --line:light-dark(rgba(124,58,237,.16),rgba(168,85,247,.24));
-  --chip:light-dark(rgba(255,255,255,.55),rgba(168,85,247,.16));
-  --accent:light-dark(#7c3aed,#a855f7);--accent-text:light-dark(#6d28d9,#d8b4fe);
-  --accent-ink:light-dark(#fff,#160a2e);--stage:rgba(13,8,25,.68);
-  /* glossy material: frosted, fairly solid so copy stays readable,
-     one specular top edge. Modest blur keeps compositing over the
-     animated dots cheap; the field shows through, softened. */
-  --glass:light-dark(rgba(255,255,255,.8),rgba(30,22,56,.74));
-  --glass-strong:light-dark(rgba(255,255,255,.9),rgba(38,28,70,.86));
-  --glass-soft:light-dark(rgba(255,255,255,.64),rgba(30,22,56,.6));
-  --glass-edge:light-dark(rgba(124,58,237,.16),rgba(216,180,254,.26));
-  --glass-hi:light-dark(rgba(255,255,255,.95),rgba(255,255,255,.24));
-  --sheen:light-dark(rgba(255,255,255,.42),rgba(255,255,255,.09));
-  --spec:light-dark(rgba(255,255,255,.8),rgba(255,255,255,.32));
-  --blur:blur(10px) saturate(1.35) brightness(1.02);
-  --glow:light-dark(rgba(124,58,237,.15),rgba(168,85,247,.24));
-  --glow-mag:light-dark(rgba(217,70,239,.11),rgba(217,70,239,.18));
-  --glow-indigo:light-dark(rgba(99,102,241,.12),rgba(99,102,241,.2));
-  --dot:light-dark(rgba(124,58,237,.24),rgba(192,132,252,.42));
-  --shadow:0 1px 2px rgba(23,10,46,.05),0 12px 32px -20px rgba(23,10,46,.28);
-  --glass-shadow:inset 0 1px 0 var(--glass-hi),inset 0 -1px 0 rgba(23,10,46,.06),
-    0 1px 2px rgba(23,10,46,.05),0 16px 36px -24px rgba(23,10,46,.42);
-  --shadow-hover:inset 0 1px 0 var(--glass-hi),
-    0 2px 4px rgba(23,10,46,.06),0 22px 42px -24px rgba(23,10,46,.5),
-    0 0 18px -10px color-mix(in srgb,var(--accent) 40%,transparent);
+   Signature: solid panels over an animated purple background —
+   aurora mesh ribbons + twinkling stars, transform/opacity only. NO fixed layers, canvas, backdrop-filter,
+   mask rims, sheen pseudo-layers or will-change — that stack
+   left stale tiles after theme flips until hover repainted.
+   FIXED GEOMETRY: hover/selected/press never resize or move
+   anything. Feedback = border, background and a glow halo
+   that fades in/out on an opacity pseudo-layer (no sudden shadow).
+   Text shadow: headings only, 0 2px 3px downward (real drop,
+   never a zero-offset halo/plate, never on body text).
+   Theme: html[data-theme] tokens only, color-scheme matches the
+   active theme exactly, transitions suppressed during switch. */
+/* THEME — ONE source of truth: html[data-theme], set before first
+   paint by the head script (saved choice, else system). Every color
+   token lives in exactly one of the two sets below; no media query
+   paints colors, so bg, text and cards can never split across
+   themes. Both schemes stay declared (first = native UI) so a dark
+   browser's auto-dark never repaints half the page. No-JS = light. */
+:root{--a:#f97316;--stage:#17102a;
   --ease:cubic-bezier(.22,1,.36,1);--ease-spring:cubic-bezier(.34,1.25,.4,1);
   --dur-1:.16s;--dur-2:.24s;--dur-3:.36s;--dur-4:.55s;
-  /* type */
   --t-caption-xs:12px;--t-caption:13px;--t-small:14px;
   --t-body:15px;--t-lead:16px;--t-title-sm:17px;--t-title:20px;
-  --tsh:0 1px 2px rgba(76,29,149,.24),0 3px 10px rgba(76,29,149,.15);
-  --tsh-lg:0 2px 3px rgba(76,29,149,.28),0 8px 28px rgba(76,29,149,.25);
-  --tsh-accent:0 1px 3px rgba(46,16,101,.55);
-  --tsh-stage:0 1px 3px rgba(0,0,0,.78),0 3px 12px rgba(0,0,0,.52);
-  /* spacing */
+  
+  
   --s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:24px;--s6:32px;
   --s7:48px;--s8:64px;--s9:80px;
   --gutter:clamp(16px,4vw,24px);
-  /* radius */
   --r-s:12px;--r-m:18px;--r-l:24px;--r-pill:999px;
 }
-:root[data-theme="light"]{color-scheme:light}
-:root[data-theme="dark"]{color-scheme:dark}
-/* shadow tokens are not colors, so light-dark() cannot switch them */
-@media (prefers-color-scheme:dark){:root{
-  --tsh:0 1px 3px rgba(0,0,0,.74),0 3px 12px rgba(0,0,0,.48);
-  --tsh-lg:0 2px 5px rgba(0,0,0,.7),0 10px 32px rgba(0,0,0,.58);
-  --tsh-accent:0 1px 2px rgba(255,255,255,.42)}}
-:root[data-theme="light"]{
-  --tsh:0 1px 2px rgba(76,29,149,.24),0 3px 10px rgba(76,29,149,.15);
-  --tsh-lg:0 2px 3px rgba(76,29,149,.28),0 8px 28px rgba(76,29,149,.25);
-  --tsh-accent:0 1px 3px rgba(46,16,101,.55)}
+:root,:root[data-theme="light"]{
+  color-scheme:light;
+  --bg:#f3eefa;--panel:#fff;--tsh-lg:0 2px 3px rgba(26,18,48,.16);
+  --ink:#1a1230;--muted:#4a3f66;
+  --line:#ddd0f6;--chip:#f0e9fd;
+  --accent:#7c3aed;--accent-text:#6d28d9;--accent-ink:#fff;
+  --nav-bg:#ffffff;
+  --icon-shadow:rgba(76,29,149,.28);
+  --glass:#ffffff;--glass-strong:#ffffff;
+  --glass-soft:#faf8fe;--glass-edge:#ddd0f6;
+  --glass-hi:#ffffff;
+  --glow:rgba(124,58,237,.27);--glow-mag:rgba(217,70,239,.22);
+  --glow-indigo:rgba(99,102,241,.24);--glow-cyan:rgba(56,189,248,.20);
+  --star:rgba(124,58,237,.55);
+  --shadow:0 2px 10px -4px rgba(23,10,46,.08),0 22px 48px -30px rgba(23,10,46,.30);
+  --glass-shadow:inset 0 1px 0 var(--glass-hi),inset 0 -1px 0 rgba(23,10,46,.06),
+    0 2px 10px -4px rgba(23,10,46,.08),0 24px 52px -32px rgba(23,10,46,.40);
+  --shadow-hover:inset 0 1px 0 var(--glass-hi),
+    0 4px 14px -6px rgba(23,10,46,.09),0 30px 56px -32px rgba(23,10,46,.48),
+    0 0 18px -10px color-mix(in srgb,var(--accent) 40%,transparent);
+  
+  
+}
 :root[data-theme="dark"]{
-  --tsh:0 1px 3px rgba(0,0,0,.74),0 3px 12px rgba(0,0,0,.48);
-  --tsh-lg:0 2px 5px rgba(0,0,0,.7),0 10px 32px rgba(0,0,0,.58);
-  --tsh-accent:0 1px 2px rgba(255,255,255,.42)}
+  color-scheme:dark;
+  --bg:#0a0714;--panel:#151021;--tsh-lg:0 2px 3px rgba(0,0,0,.5);
+  --ink:#f6f2fe;--muted:#c9bde0;
+  --line:#382a5e;--chip:#261b45;
+  --accent:#a855f7;--accent-text:#d8b4fe;--accent-ink:#160a2e;
+  --nav-bg:#1d1536;
+  --icon-shadow:rgba(0,0,0,.45);
+  --glass:#1a1230;--glass-strong:#211741;
+  --glass-soft:#150e28;--glass-edge:#382a5e;
+  --glass-hi:rgba(255,255,255,.14);
+  --glow:rgba(168,85,247,.44);--glow-mag:rgba(217,70,239,.37);
+  --glow-indigo:rgba(99,102,241,.44);--glow-cyan:rgba(56,189,248,.31);
+  --star:rgba(237,233,254,.9);
+  --shadow:0 2px 10px -4px rgba(0,0,0,.35),0 22px 48px -30px rgba(0,0,0,.65);
+  --glass-shadow:inset 0 1px 0 var(--glass-hi),inset 0 -1px 0 rgba(0,0,0,.25),
+    0 2px 10px -4px rgba(0,0,0,.35),0 24px 52px -32px rgba(0,0,0,.70);
+  --shadow-hover:inset 0 1px 0 var(--glass-hi),
+    0 4px 14px -6px rgba(0,0,0,.40),0 30px 56px -32px rgba(0,0,0,.75),
+    0 0 18px -10px color-mix(in srgb,var(--accent) 40%,transparent);
+  
+  
+  
+}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:92px;overflow-x:clip}
+h1,h2,h3,.tagline,.panel .big{text-shadow:var(--tsh-lg)}
+html.theme-switching *,html.theme-switching *::before,html.theme-switching *::after{transition:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:92px;overflow-x:clip;background:var(--bg)}
 body{margin:0;background:var(--bg);color:var(--ink);overflow-x:clip;
   font:400 var(--t-lead)/1.6 "Segoe UI Variable",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
   padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
-  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;text-shadow:var(--tsh)}
-main,footer,header{position:relative;z-index:1}
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;}
 a{color:inherit}
 a,button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 button{font:inherit;color:inherit}
@@ -155,36 +165,125 @@ kbd{font-family:inherit;background:var(--chip);border:1px solid var(--line);
   transform:translateY(-240%);transition:transform var(--dur-2) var(--ease)}
 .skip:focus-visible{transform:none}
 
-/* dot field: one canvas over layered purple glows; CSS grid is the
-   no-JS fallback. Vignette calms the edges so copy stays readable. */
-.ambient{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;contain:strict}
-.ambient .glow{position:absolute;inset:0;
+/* background animation — aurora mesh + stars, the modern pattern
+   (Linear/Vercel-style aurora ribbons over a mesh gradient, tiny
+   twinkling starfield on top), rebuilt for this page's constraints:
+   transform + opacity ONLY (compositor work, no layout/paint per
+   frame), softness baked into the gradients instead of filter:blur,
+   NO canvas, NO backdrop-filter, NO fixed layer, NO blend modes and
+   no translucent panels over it — that stack left stale tiles after
+   a theme flip until hover forced a repaint. The layer is absolute
+   over the document, behind solid panels, pointer-events off;
+   theme flips repaint it because its colors are the same theme
+   tokens and the animation keeps it live. No dot grid: stars sit
+   at irregular positions on three large tiles, each layer twinkling
+   and drifting on its own phase so nothing reads as a pattern. */
+body{position:relative;isolation:isolate;background-color:var(--bg);background-image:
+  radial-gradient(1000px 520px at 50% -140px,var(--glow),transparent 70%);
+  background-repeat:no-repeat}
+.bg-fx{position:absolute;inset:0;z-index:-1;overflow:clip;pointer-events:none}
+.bg-fx i,.bg-fx .stars{position:absolute;pointer-events:none}
+/* mesh gradient base: four colour pools, slowly breathing/turning */
+.bg-fx .mesh{inset:-18% -12%;
   background:
-    radial-gradient(90% 55% at 50% -10%,var(--glow),transparent 70%),
-    radial-gradient(48% 40% at 92% 14%,var(--glow-mag),transparent 72%),
-    radial-gradient(44% 38% at 4% 76%,var(--glow-indigo),transparent 72%),
-    radial-gradient(52% 42% at 78% 88%,var(--glow),transparent 74%),
-    radial-gradient(38% 32% at 14% 30%,var(--glow-mag),transparent 74%)}
-.ambient::after{content:"";position:absolute;inset:0;
-  background:radial-gradient(125% 95% at 50% 42%,transparent 58%,
-    light-dark(rgba(244,240,252,.26),rgba(10,7,20,.3)) 100%)}
-.ambient .dots-fallback{position:absolute;inset:0;opacity:.32;
+    radial-gradient(42% 34% at 18% 12%,var(--glow),transparent 70%),
+    radial-gradient(38% 30% at 84% 8%,var(--glow-mag),transparent 70%),
+    radial-gradient(40% 32% at 88% 62%,var(--glow-indigo),transparent 70%),
+    radial-gradient(44% 34% at 10% 88%,var(--glow-cyan),transparent 70%),
+    radial-gradient(36% 28% at 55% 45%,var(--glow),transparent 72%);
+  animation:meshMove 20s ease-in-out infinite alternate}
+@keyframes meshMove{from{transform:translate3d(-3.5%,-2%,0) rotate(-3deg) scale(1);opacity:.85}
+  to{transform:translate3d(3.5%,2.5%,0) rotate(3.5deg) scale(1.13);opacity:1}}
+/* aurora ribbons: long soft ellipses sweeping across, offset loops */
+.bg-fx .ribbon{width:min(1150px,135vw);height:430px;border-radius:50%;
+  background:radial-gradient(50% 50% at 50% 50%,
+    var(--rib,var(--glow)) 0%,
+    color-mix(in srgb,var(--rib,var(--glow)) 55%,transparent) 42%,
+    transparent 72%)}
+.bg-fx .rib-a{--rib:var(--glow);top:-190px;left:-8%;
+  animation:auroraA 11s ease-in-out infinite alternate}
+.bg-fx .rib-b{--rib:var(--glow-mag);top:6%;right:-22%;
+  animation:auroraB 14s ease-in-out infinite alternate}
+.bg-fx .rib-c{--rib:var(--glow-indigo);top:38%;left:-24%;
+  animation:auroraC 16s ease-in-out infinite alternate}
+.bg-fx .rib-d{--rib:var(--glow-cyan);top:66%;right:-20%;
+  animation:auroraA 18s ease-in-out infinite alternate-reverse}
+.bg-fx .rib-e{--rib:var(--glow-mag);top:88%;left:-14%;
+  animation:auroraB 13s ease-in-out infinite alternate-reverse}
+@keyframes auroraA{from{transform:translate3d(0,0,0) rotate(-16deg) scale(1);opacity:.7}
+  to{transform:translate3d(240px,115px,0) rotate(-5deg) scale(1.22);opacity:1}}
+@keyframes auroraB{from{transform:translate3d(0,0,0) rotate(14deg) scale(1.12);opacity:1}
+  to{transform:translate3d(-220px,135px,0) rotate(3deg) scale(.94);opacity:.6}}
+@keyframes auroraC{from{transform:translate3d(0,0,0) rotate(-10deg) scale(.95);opacity:.65}
+  to{transform:translate3d(250px,-95px,0) rotate(-19deg) scale(1.18);opacity:1}}
+/* stars: irregular specks, three depths, twinkle + slow drift */
+.bg-fx .stars{inset:-80px;background-repeat:repeat}
+.bg-fx .stars-1{background-size:520px 520px;
   background-image:
-    radial-gradient(circle,var(--dot) 1.4px,transparent 2.1px),
-    radial-gradient(circle,var(--dot) .9px,transparent 1.6px);
-  background-size:34px 34px,53px 53px;
-  background-position:17px 17px,9px 31px;
-  -webkit-mask-image:linear-gradient(#000,rgba(0,0,0,.72) 55%,rgba(0,0,0,.45));
-  mask-image:linear-gradient(#000,rgba(0,0,0,.72) 55%,rgba(0,0,0,.45))}
-html.dots-live .ambient .dots-fallback{display:none}
-.ambient canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+    radial-gradient(1.6px 1.6px at 9% 14%,var(--star) 50%,transparent 52%),
+    radial-gradient(1.2px 1.2px at 27% 41%,var(--star) 50%,transparent 52%),
+    radial-gradient(1.8px 1.8px at 44% 8%,var(--accent) 50%,transparent 52%),
+    radial-gradient(1.2px 1.2px at 61% 33%,var(--star) 50%,transparent 52%),
+    radial-gradient(1.5px 1.5px at 78% 19%,var(--star) 50%,transparent 52%),
+    radial-gradient(1.1px 1.1px at 92% 47%,var(--accent) 50%,transparent 52%),
+    radial-gradient(1.4px 1.4px at 16% 68%,var(--star) 50%,transparent 52%),
+    radial-gradient(1.7px 1.7px at 38% 84%,var(--star) 50%,transparent 52%),
+    radial-gradient(1.2px 1.2px at 57% 62%,var(--accent) 50%,transparent 52%),
+    radial-gradient(1.5px 1.5px at 73% 91%,var(--star) 50%,transparent 52%),
+    radial-gradient(1.1px 1.1px at 88% 74%,var(--star) 50%,transparent 52%),
+    radial-gradient(1.3px 1.3px at 4% 93%,var(--accent) 50%,transparent 52%);
+  animation:twinkle 2.6s ease-in-out infinite alternate,
+    starDrift 34s linear infinite alternate}
+.bg-fx .stars-2{background-size:680px 680px;
+  background-image:
+    radial-gradient(1.3px 1.3px at 13% 29%,var(--star) 50%,transparent 52%),
+    radial-gradient(1.9px 1.9px at 33% 12%,var(--star) 50%,transparent 52%),
+    radial-gradient(1.1px 1.1px at 52% 44%,var(--accent) 50%,transparent 52%),
+    radial-gradient(1.4px 1.4px at 69% 7%,var(--star) 50%,transparent 52%),
+    radial-gradient(1.2px 1.2px at 85% 36%,var(--star) 50%,transparent 52%),
+    radial-gradient(1.6px 1.6px at 22% 57%,var(--accent) 50%,transparent 52%),
+    radial-gradient(1.1px 1.1px at 47% 73%,var(--star) 50%,transparent 52%),
+    radial-gradient(1.8px 1.8px at 64% 88%,var(--star) 50%,transparent 52%),
+    radial-gradient(1.2px 1.2px at 81% 64%,var(--accent) 50%,transparent 52%),
+    radial-gradient(1.4px 1.4px at 96% 95%,var(--star) 50%,transparent 52%),
+    radial-gradient(1.1px 1.1px at 6% 82%,var(--star) 50%,transparent 52%);
+  animation:twinkle 3.6s ease-in-out -1.6s infinite alternate-reverse,
+    starDrift 44s linear infinite alternate-reverse}
+.bg-fx .stars-3{background-size:820px 820px;
+  background-image:
+    radial-gradient(2.1px 2.1px at 18% 9%,var(--star) 50%,transparent 52%),
+    radial-gradient(1.4px 1.4px at 41% 26%,var(--accent) 50%,transparent 52%),
+    radial-gradient(1.7px 1.7px at 66% 15%,var(--star) 50%,transparent 52%),
+    radial-gradient(1.3px 1.3px at 90% 31%,var(--star) 50%,transparent 52%),
+    radial-gradient(1.8px 1.8px at 11% 49%,var(--accent) 50%,transparent 52%),
+    radial-gradient(1.4px 1.4px at 35% 66%,var(--star) 50%,transparent 52%),
+    radial-gradient(2px 2px at 58% 52%,var(--star) 50%,transparent 52%),
+    radial-gradient(1.3px 1.3px at 79% 79%,var(--accent) 50%,transparent 52%),
+    radial-gradient(1.6px 1.6px at 26% 92%,var(--star) 50%,transparent 52%),
+    radial-gradient(1.4px 1.4px at 93% 88%,var(--star) 50%,transparent 52%);
+  animation:twinkle 4.6s ease-in-out -3s infinite alternate,
+    starDrift 58s linear infinite alternate}
+@keyframes twinkle{from{opacity:.2}to{opacity:1}}
+@keyframes starDrift{from{transform:translate3d(0,0,0)}
+  to{transform:translate3d(58px,-40px,0)}}
+/* freeze mid-flip so a theme switch paints one clean frame */
+html.theme-switching .bg-fx *{animation-play-state:paused}
+html.rm .bg-fx *{animation:none}
+
+@media (prefers-reduced-motion:reduce){.bg-fx *{animation:none}}
+@media (max-width:640px){
+  .bg-fx .ribbon{height:300px}
+  .bg-fx .mesh{inset:-24% -30%}
+  .bg-fx .stars-1{background-size:380px 380px}
+  .bg-fx .stars-2{background-size:500px 500px}
+  .bg-fx .stars-3{background-size:620px 620px}
+}
 
 /* floating pill nav; active pill neutral, exact link box */
 nav{position:sticky;top:var(--s3);z-index:30;margin-top:var(--s3)}
 nav .wrap{display:flex;align-items:center;gap:var(--s1);
   padding:var(--s2) var(--s2) var(--s2) var(--s4);
-  background:linear-gradient(180deg,var(--sheen),transparent 55%),
-    light-dark(rgba(255,255,255,.95),rgba(34,25,64,.95));
+background:var(--nav-bg);
   border:1px solid var(--glass-edge);border-radius:var(--r-pill);
   box-shadow:inset 0 1px 0 var(--glass-hi),0 14px 36px -20px rgba(23,10,46,.5);
 }
@@ -206,13 +305,12 @@ nav a.brand{flex:none;padding:0 var(--s2) 0 0;font-size:var(--t-lead);font-weigh
 nav a.brand img,.foot-brand img{width:32px;height:32px;flex:none;display:block;object-fit:cover;
   border-radius:22.5%;outline:1px solid rgba(127,127,127,.28);outline-offset:-1px}
 nav a.brand b,.foot-brand b{color:var(--accent);
-  text-shadow:var(--tsh),0 0 10px color-mix(in srgb,var(--accent) 50%,transparent)}
+  }
 #navPill{position:absolute;z-index:0;top:0;left:0;width:100px;height:40px;border-radius:var(--r-pill);
   opacity:0;pointer-events:none;
-  background:linear-gradient(180deg,var(--sheen),transparent),
-    color-mix(in srgb,var(--accent) 15%,transparent);
+background:var(--chip);
   box-shadow:inset 0 1px 0 var(--glass-hi),inset 0 0 0 1px var(--glass-edge);
-  transform-origin:0 0;will-change:transform;
+  transform-origin:0 0;
   transition:transform var(--dur-3) var(--ease),opacity var(--dur-1) var(--ease)}
 .icon-btn{flex:none;width:44px;height:44px;border:0;border-radius:var(--r-pill);
   background:transparent;color:var(--muted);cursor:pointer;display:grid;place-items:center;}
@@ -223,9 +321,9 @@ nav a.brand b,.foot-brand b{color:var(--accent);
 .hero-grid{display:grid;grid-template-columns:1fr 1fr;gap:var(--s6);align-items:center;
   padding:var(--s7) 0 40px}
 .hero-grid>*{min-width:0}
-h1{margin:0;font-size:clamp(40px,5.4vw,56px);line-height:1.02;letter-spacing:-.03em;font-weight:800;text-shadow:var(--tsh-lg)}
-h1 .four{color:var(--accent);text-shadow:var(--tsh-lg),0 0 20px color-mix(in srgb,var(--accent) 46%,transparent)}
-.tagline{margin:var(--s4) 0 0;font-size:clamp(22px,3vw,28px);text-shadow:var(--tsh-lg);font-weight:800;
+h1{margin:0;font-size:clamp(40px,5.4vw,56px);line-height:1.02;letter-spacing:-.03em;font-weight:800;}
+h1 .four{color:var(--accent);}
+.tagline{margin:var(--s4) 0 0;font-size:clamp(22px,3vw,28px);font-weight:800;
   letter-spacing:-.03em;line-height:1.2;text-wrap:balance}
 .lede{margin:var(--s4) 0 0;max-width:52ch;color:var(--muted);
   font-size:var(--t-lead);line-height:28px}
@@ -236,7 +334,7 @@ h1 .four{color:var(--accent);text-shadow:var(--tsh-lg),0 0 20px color-mix(in srg
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--s2);
   min-height:48px;padding:0 var(--s5);border-radius:var(--r-pill);
   border:1px solid var(--glass-edge);
-  background:linear-gradient(180deg,var(--sheen),transparent 55%),var(--glass-strong);
+  background:var(--glass-strong);
   box-shadow:inset 0 1px 0 var(--glass-hi),0 10px 26px -18px rgba(23,10,46,.5);
   font-size:var(--t-body);font-weight:700;line-height:20px;text-decoration:none;cursor:pointer;}
 .btn:hover{border-color:var(--accent)}
@@ -244,15 +342,13 @@ h1 .four{color:var(--accent);text-shadow:var(--tsh-lg),0 0 20px color-mix(in srg
     color-mix(in srgb,#fff 24%,var(--accent)),var(--accent) 55%,
     color-mix(in srgb,#000 9%,var(--accent)));
   border-color:color-mix(in srgb,#fff 28%,var(--accent));color:var(--accent-ink);
-  text-shadow:var(--tsh-accent);
+  
   box-shadow:inset 0 1px 0 rgba(255,255,255,.5),
     0 10px 24px -12px color-mix(in srgb,var(--accent) 70%,transparent),
     0 0 16px -8px color-mix(in srgb,var(--accent) 45%,transparent)}
 .btn.primary:hover{box-shadow:0 14px 30px -12px color-mix(in srgb,var(--accent) 78%,transparent),
     0 0 22px -6px color-mix(in srgb,var(--accent) 52%,transparent)}
 .btn svg{display:block;width:18px;height:18px;flex:none}
-.btn svg,.icon-btn svg,.row-dl svg,.row-open svg,.card .go svg,.back-home svg{
-  filter:drop-shadow(0 1px 2px light-dark(rgba(76,29,149,.4),rgba(0,0,0,.65)))}
 .btn svg.yt{width:24px;height:24px;margin:-4px 0}
 .hero-note{margin:var(--s4) 0 0;color:var(--muted);
   font-size:var(--t-caption);font-weight:600;line-height:18px}
@@ -287,10 +383,10 @@ h1 .four{color:var(--accent);text-shadow:var(--tsh-lg),0 0 20px color-mix(in srg
 .shelf-grid .lbl{max-width:100%;white-space:nowrap}
 
 /* principles */
-.principles{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--s5);margin:0;
+.principles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s5);margin:0;
   padding:0 var(--s5);list-style:none;border:1px solid var(--glass-edge);
   border-radius:var(--r-l);box-shadow:var(--glass-shadow);
-  background:linear-gradient(180deg,var(--sheen),transparent 44%),var(--glass-soft);
+  background:var(--glass-soft);
 }
 .principles li{display:flex;gap:var(--s3);align-items:flex-start;padding:20px 0}
 .principles svg{display:block;width:22px;height:22px;flex:none;color:var(--accent);margin-top:1px}
@@ -302,7 +398,7 @@ h1 .four{color:var(--accent);text-shadow:var(--tsh-lg),0 0 20px color-mix(in srg
 section{padding:var(--s8) 0 0}
 section:focus{outline:none}
 .sec-head{max-width:min(820px,100%)}
-h2{margin:0;font-size:clamp(26px,3.6vw,32px);text-shadow:var(--tsh-lg);letter-spacing:-.03em;font-weight:800;
+h2{margin:0;font-size:clamp(26px,3.6vw,32px);letter-spacing:-.03em;font-weight:800;
   line-height:1.12;text-wrap:balance}
 .sub{margin:var(--s3) 0 0;color:var(--muted);
   font-size:var(--t-lead);line-height:28px}
@@ -333,8 +429,7 @@ html:not(.js) .search-open,html:not(.js) #navSearch,html:not(.js) #theme{display
 .app-row{position:relative;height:88px;border:1px solid var(--line);border-radius:var(--r-m);
   background:var(--panel);box-shadow:var(--shadow);scroll-margin-top:100px}
 .app-row.on{border-color:color-mix(in srgb,var(--glow) 62%,var(--glass-edge));
-  background:linear-gradient(180deg,var(--sheen),transparent 44%),
-    color-mix(in srgb,var(--glow) 17%,var(--glass));
+background:color-mix(in srgb,var(--glow) 12%,var(--panel));
   box-shadow:inset 0 1px 0 var(--glass-hi),
     inset 0 0 0 1px color-mix(in srgb,var(--glow) 34%,transparent),
     0 0 24px -6px color-mix(in srgb,var(--glow) 62%,transparent),
@@ -387,9 +482,7 @@ html:not(.js) .row-more{display:block}
   width:100%;height:100%;min-height:0;
   display:flex;padding:20px;border-radius:var(--r-l);
   border:1px solid color-mix(in srgb,var(--a) 34%,var(--glass-edge));
-  background:linear-gradient(180deg,var(--sheen),transparent 40%),
-    linear-gradient(165deg,color-mix(in srgb,var(--a) 21%,transparent),transparent 70%),
-    var(--glass);
+background:linear-gradient(165deg,color-mix(in srgb,var(--a) 13%,var(--panel)),var(--panel) 72%);
   overflow:hidden}
 @media (max-width:900px){.showcase{display:none}}
 .show-inner{display:flex;flex-direction:column;gap:10px;width:100%;
@@ -400,7 +493,7 @@ html:not(.js) .row-more{display:block}
     0 8px 16px -8px rgba(23,10,46,.4)}
 .show-title{flex:1;min-width:0}
 .show-inner h3{margin:0;font-size:28px;letter-spacing:-.02em;line-height:32px;
-  text-shadow:var(--tsh-lg);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .show-chip{display:inline-block;margin-top:var(--s1);white-space:nowrap;font-size:var(--t-caption);
   font-weight:600;line-height:18px;color:var(--muted);background:var(--chip);
   border:1px solid var(--glass-edge);border-radius:var(--r-pill);padding:3px var(--s3);
@@ -445,7 +538,7 @@ html:not(.js) .row-more{display:block}
 
 /* cards — modpacks, uniform grid, titles reserve two lines so
    category, copy and buttons line up across the row */
-.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--s4);margin-top:var(--s5)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s4);margin-top:var(--s5)}
 .card{position:relative;display:flex;flex-direction:column;border:1px solid var(--line);
   border-radius:var(--r-l);padding:var(--s5);background:var(--panel);box-shadow:var(--shadow);
   scroll-margin-top:100px}
@@ -473,19 +566,27 @@ html:not(.js) .row-more{display:block}
 .card .go svg{display:block;width:16px;height:16px}
 .card:hover .go,.card .go:focus-visible{background:var(--accent);
   color:var(--accent-ink);border-color:var(--accent)}
+/* platform buttons: one standard row — two equal columns, same width
+   and height, edges aligned with the card; a pack with one platform
+   spans the full row so every card's row lines up exactly */
+.card .go-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:var(--s2);margin-top:var(--s5)}
+.card .go-row .go{margin-top:0;padding:0 var(--s3);white-space:nowrap}
+.card .go-row .go:only-child{grid-column:1/-1}
+#modpacks .card .go:hover,#modpacks .card .go:focus-visible{border-color:var(--glow)}
 
 /* video panel */
 .panel{display:grid;grid-template-columns:1fr 1fr;gap:var(--s6);align-items:center;
   margin-top:var(--s5);padding:28px;border:1px solid var(--line);
   border-radius:var(--r-l);background:var(--panel);box-shadow:var(--shadow)}
-.panel .big{margin:0;color:var(--ink);font-size:clamp(24px,3vw,30px);text-shadow:var(--tsh-lg);font-weight:800;
+.panel .big{margin:0;color:var(--ink);font-size:clamp(24px,3vw,30px);font-weight:800;
   letter-spacing:-.03em;line-height:1.2;text-wrap:balance}
 .panel .big-dim{color:var(--muted)}
 .panel p{margin:var(--s4) 0 0;max-width:52ch;color:var(--muted);
   font-size:var(--t-lead);line-height:26px}
 .panel .cta{margin-top:var(--s5)}
 .stage{--wave-c:76px;position:relative;overflow:hidden;padding:var(--s6) var(--s5);
-  text-shadow:var(--tsh-stage);
+  
   border:1px solid var(--glass-edge);border-radius:var(--r-m);
   background:linear-gradient(160deg,rgba(255,255,255,.1),transparent 45%),var(--stage);
   box-shadow:inset 0 1px 0 rgba(255,255,255,.16),inset 0 0 44px rgba(168,85,247,.14)}
@@ -500,8 +601,8 @@ html:not(.js) .row-more{display:block}
   font-size:var(--t-caption);font-weight:600;line-height:18px}
 
 /* follow */
-.links{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--s4);margin-top:var(--s5)}
-.link-card{position:relative;display:flex;align-items:center;gap:var(--s4);
+.links{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s4);margin-top:var(--s5)}
+.link-card{min-width:0;position:relative;display:flex;align-items:center;gap:var(--s4);
   border:1px solid var(--line);border-radius:var(--r-l);padding:var(--s5);
   background:var(--panel);box-shadow:var(--shadow);text-decoration:none}
 @media (hover:hover){
@@ -520,9 +621,9 @@ html:not(.js) .row-more{display:block}
 /* footer — same 4 columns as the cards */
 footer{margin-top:var(--s8);border-top:1px solid var(--glass-edge);color:var(--muted);
   font-size:var(--t-small);line-height:20px;
-  background:linear-gradient(180deg,var(--sheen),transparent 34%),var(--glass-soft);
+  background:var(--glass-soft);
   box-shadow:inset 0 1px 0 var(--glass-hi)}
-.foot-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--s4);
+.foot-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s4);
   align-items:start;padding:var(--s7) 0 var(--s6)}
 .foot-brand{display:inline-flex;align-items:center;gap:var(--s3);color:var(--ink);
   font-size:var(--t-title);font-weight:800;letter-spacing:-.02em;line-height:28px;
@@ -548,20 +649,16 @@ footer{margin-top:var(--s8);border-top:1px solid var(--glass-edge);color:var(--m
 dialog{width:min(640px,calc(100% - 32px));margin:min(12vh,96px) auto auto;
   margin-top:min(12dvh,96px);padding:var(--s3);
   border:1px solid var(--glass-edge);border-radius:var(--r-l);color:var(--ink);
-  background:linear-gradient(180deg,var(--sheen),transparent 40%),var(--glass-strong);
-  -webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);
+  background:var(--glass-strong);
   box-shadow:inset 0 1px 0 var(--glass-hi),0 32px 64px -24px rgba(23,10,46,.55)}
-dialog::backdrop{background:rgba(10,5,20,.42);
-  -webkit-backdrop-filter:blur(6px) saturate(1.3);backdrop-filter:blur(6px) saturate(1.3)}
-dialog[open]{animation:dlgIn var(--dur-2) var(--ease)}
-@keyframes dlgIn{from{opacity:0;transform:translateY(8px)}}
+dialog::backdrop{background:rgba(10,5,20,.55)}
 .dlg-search{position:relative}
 .dlg-search svg{position:absolute;left:var(--s4);top:50%;width:20px;height:20px;
   color:var(--muted);pointer-events:none;transform:translateY(-50%)}
 .dlg-search input{width:100%;min-height:52px;padding:0 var(--s4) 0 48px;
   border-radius:var(--r-m);border:1px solid var(--glass-edge);background:var(--glass-soft);color:var(--ink);
   font:inherit;font-size:var(--t-lead);line-height:24px;outline:none;}
-.dlg-search input::placeholder{color:var(--muted);opacity:1;text-shadow:var(--tsh)}
+.dlg-search input::placeholder{color:var(--muted);opacity:1;}
 .dlg-search input:focus{border-color:var(--accent);
   box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 25%,transparent)}
 #res{max-height:52vh;max-height:52dvh;overflow:auto;margin-top:var(--s2);display:grid;gap:2px}
@@ -575,66 +672,15 @@ dialog[open]{animation:dlgIn var(--dur-2) var(--ease)}
 .dlg-foot{display:flex;gap:var(--s4);padding:var(--s3) var(--s3) var(--s1);color:var(--muted);
   font-size:var(--t-caption-xs);font-weight:600;line-height:18px}
 
-/* glossy material — translucent panels over the dot field, no
-   backdrop blur: the field animates, and blur over it would force
-   every panel to repaint on every frame. */
-.shelf,.search-open,.app-row,.showcase,.card,.panel,.link-card{
-  box-shadow:var(--glass-shadow)}
-.shelf,.search-open,.app-row,.card,.panel,.link-card{
-  border-color:var(--glass-edge);
-  background:linear-gradient(180deg,var(--sheen),transparent 44%),var(--glass)}
-@media (hover:hover){
-  .card:hover,.link-card:hover{
-    background:linear-gradient(180deg,var(--sheen),transparent 52%),
-      color-mix(in srgb,#fff 5%,var(--glass))}
-}
-@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
-  .shelf,.search-open,.app-row,.card,.panel,.link-card,.principles,.btn,dialog,nav .wrap,footer{background:var(--panel)}
-  .showcase{background:linear-gradient(165deg,color-mix(in srgb,var(--a) 9%,var(--panel)),var(--panel) 68%)}
-}
-@media (prefers-reduced-transparency:reduce){
-  .shelf,.search-open,.app-row,.card,.panel,.link-card,.principles,.btn,dialog,nav .wrap,footer{background:var(--panel)}
-  .showcase{background:linear-gradient(165deg,color-mix(in srgb,var(--a) 9%,var(--panel)),var(--panel) 68%)}
-  .shelf,.search-open,.app-row,.showcase,.card,.panel,.link-card,.principles,.btn,dialog,nav .wrap,footer{
-    -webkit-backdrop-filter:none;backdrop-filter:none}
-}
-
-/* glossy finish — one clean specular rim + a soft sheen.
-   ::before = 1px rim, bright along the top, fading down the sides.
-   ::after  = fixed sheen pool at the top, opacity fade only — it
-   never tracks the pointer, so hover costs no repaint per move. */
-/* .showcase stays sticky (also a containing block for its rim/sheen) */
-nav .wrap,.shelf,.principles,.search-open,.app-row,.card,.panel,
-.link-card,.btn,.icon-btn,.row-dl,.card .go{position:relative}
-nav .wrap::before,.shelf::before,.principles::before,.search-open::before,
-.app-row::before,.showcase::before,.card::before,.panel::before,
-.link-card::before,footer::before,.btn::before,.icon-btn::before,
-.row-dl::before,.card .go::before,dialog::before{
-  content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;
-  pointer-events:none;z-index:2;opacity:.85;
-  background:linear-gradient(180deg,var(--spec),transparent 42%,
-    color-mix(in srgb,var(--spec) 28%,transparent));
-  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
-  -webkit-mask-composite:xor;
-  mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
-  mask-composite:exclude}
-nav .wrap::after,.shelf::after,.principles::after,.search-open::after,
-.app-row::after,.showcase::after,.card::after,.panel::after,
-.link-card::after,dialog::after{
-  content:"";position:absolute;inset:0;border-radius:inherit;
-  pointer-events:none;z-index:2;opacity:0;transition:opacity var(--dur-2) var(--ease);
-  background:
-    radial-gradient(340px circle at 50% 0%,
-      color-mix(in srgb,var(--sheen) 55%,transparent),transparent 65%),
-    linear-gradient(180deg,color-mix(in srgb,var(--spec) 16%,transparent),transparent 38%)}
-@media (hover:hover){
-  nav .wrap:hover::after,.shelf:hover::after,.principles:hover::after,
-  .search-open:hover::after,.app-row:hover::after,.showcase:hover::after,
-  .card:hover::after,.panel:hover::after,.link-card:hover::after{opacity:1}
-}
+/* solid material: opaque panel, 1px border, soft real drop shadow
+   (offset down, blurred). Hover glow fades via ::before opacity.
+   No rim/sheen pseudo-layers, no mask, no blur: nothing to go stale. */
+.shelf,.search-open,.app-row,.showcase,.card,.panel,.link-card{box-shadow:var(--shadow)}
+.shelf,.search-open,.app-row,.card,.panel,.link-card{border-color:var(--line);background:var(--glass)}
+@media (hover:hover){.card:hover,.link-card:hover{background:var(--glass-strong)}}
+nav .wrap,.shelf,.principles,.search-open,.app-row,.card,.panel,.link-card,.btn,.icon-btn,.row-dl,.card .go{position:relative}
 /* nav pill + icon buttons: glossy capsules, exact link box */
-#navPill{background:linear-gradient(180deg,var(--sheen),transparent 58%),
-    color-mix(in srgb,var(--accent) 14%,transparent);
+#navPill{background:var(--chip);
   box-shadow:inset 0 1px 0 var(--glass-hi),inset 0 0 0 1px var(--glass-edge),
     0 4px 14px -8px rgba(23,10,46,.4);
   transition:transform var(--dur-3) var(--ease),opacity var(--dur-1) var(--ease)}
@@ -644,49 +690,8 @@ nav .wrap::after,.shelf::after,.principles::after,.search-open::after,
 .play{background:linear-gradient(180deg,rgba(255,255,255,.38),transparent 52%),#a855f7;
   box-shadow:inset 0 1px 0 rgba(255,255,255,.55),
     0 14px 32px -12px rgba(168,85,247,.75),0 0 18px -6px rgba(168,85,247,.5)}
-/* fixed controls: hover/press change colour and glow only —
-   nothing lifts, scales or moves, so nothing ever reflows */
-.btn:active,.icon-btn:active,.row-dl:active,.row-open:active,
-.card .go:active,.play:active{filter:brightness(.94)}
 dialog[open]{animation:dlgIn var(--dur-2) var(--ease)}
 @keyframes dlgIn{from{opacity:0;transform:translateY(6px)}}
-/* glossy fallbacks: no blur / reduced transparency / forced colors /
-   print drop the rim and sheen, keep opaque panels */
-@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
-  nav .wrap::before,nav .wrap::after,.shelf::before,.shelf::after,
-  .principles::before,.principles::after,.search-open::before,.search-open::after,
-  .app-row::before,.app-row::after,.showcase::before,.showcase::after,
-  .card::before,.card::after,.panel::before,.panel::after,
-  .link-card::before,.link-card::after,footer::before,.btn::before,
-  .icon-btn::before,.row-dl::before,.card .go::before,
-  dialog::before,dialog::after{display:none}
-  .icon-btn{background:var(--chip)}
-}
-@media (prefers-reduced-transparency:reduce){
-  nav .wrap::before,nav .wrap::after,.shelf::before,.shelf::after,
-  .principles::before,.principles::after,.search-open::before,.search-open::after,
-  .app-row::before,.app-row::after,.showcase::before,.showcase::after,
-  .card::before,.card::after,.panel::before,.panel::after,
-  .link-card::before,.link-card::after,footer::before,.btn::before,
-  .icon-btn::before,.row-dl::before,.card .go::before,
-  dialog::before,dialog::after{display:none}
-  .icon-btn{background:var(--panel);-webkit-backdrop-filter:none;backdrop-filter:none}
-}
-@media (forced-colors:active){
-  nav .wrap::before,nav .wrap::after,.shelf::before,.shelf::after,
-  .principles::before,.principles::after,.search-open::before,.search-open::after,
-  .app-row::before,.app-row::after,.showcase::before,.showcase::after,
-  .card::before,.card::after,.panel::before,.panel::after,
-  .link-card::before,.link-card::after,footer::before,.btn::before,
-  .icon-btn::before,.row-dl::before,.card .go::before,
-  dialog::before,dialog::after{display:none}
-}
-@media print{
-  nav .wrap::before,.shelf::before,.principles::before,.card::before,
-  .panel::before,.link-card::before,.app-row::before,footer::before{display:none}
-}
-
-
 /* per-app pages (preview): one openable page per app, same glossy
    material, tinted by the app's own glow. Hash route #/folio etc. */
 body.app-open .hero,body.app-open main>section:not(.app-page){display:none}
@@ -703,8 +708,7 @@ html:not(.js) .app-page{display:block}
 .page-hero{display:grid;grid-template-columns:auto minmax(0,1fr);gap:var(--s6);align-items:center;
   padding:var(--s5);border:1px solid color-mix(in srgb,var(--glow) 34%,var(--glass-edge));
   border-radius:var(--r-l);overflow:hidden;
-  background:linear-gradient(180deg,var(--sheen),transparent 40%),
-    linear-gradient(165deg,color-mix(in srgb,var(--glow) 20%,transparent),transparent 70%),var(--glass);
+background:linear-gradient(165deg,color-mix(in srgb,var(--glow) 12%,var(--panel)),var(--panel) 72%);
   box-shadow:var(--glass-shadow)}
 .page-hero .mark{width:112px;box-shadow:0 20px 40px -20px color-mix(in srgb,var(--glow) 50%,transparent),0 10px 20px -10px rgba(23,10,46,.4)}
 .page-hero h2{font-size:clamp(30px,4.4vw,36px)}
@@ -713,15 +717,15 @@ html:not(.js) .app-page{display:block}
 .page-meta{display:flex;flex-wrap:wrap;gap:var(--s2);margin-top:var(--s4)}
 .page-meta .ver{font-size:var(--t-caption)}
 .page-cta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s3);width:min(100%,364px);margin-top:var(--s5)}
-.page-feats{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--s4);margin:var(--s4) 0 0;padding:0;list-style:none}
+.page-feats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s4);margin:var(--s4) 0 0;padding:0;list-style:none}
 .page-feats li{border:1px solid var(--glass-edge);border-radius:var(--r-m);padding:var(--s5);
-  background:linear-gradient(180deg,var(--sheen),transparent 44%),var(--glass);
+  background:var(--glass);
   box-shadow:var(--glass-shadow);
   font-size:var(--t-body);font-weight:600;line-height:24px}
 .page-feats svg{display:block;width:22px;height:22px;color:var(--glow,var(--accent));margin-bottom:var(--s3)}
 .page-cols{display:grid;grid-template-columns:1fr 1fr;gap:var(--s4);margin-top:var(--s4)}
 .page-box{border:1px solid var(--glass-edge);border-radius:var(--r-m);padding:var(--s5);
-  background:linear-gradient(180deg,var(--sheen),transparent 44%),var(--glass);
+  background:var(--glass);
   box-shadow:var(--glass-shadow)}
 .page-box h3{margin:0;font-size:var(--t-title);letter-spacing:-.02em;line-height:28px}
 .page-box p{margin:var(--s2) 0 0;color:var(--muted);font-size:var(--t-body);line-height:24px}
@@ -731,7 +735,7 @@ html:not(.js) .app-page{display:block}
 .other-grid{display:flex;flex-wrap:wrap;gap:var(--s3)}
 .other-grid a{display:inline-flex;align-items:center;gap:var(--s3);min-height:52px;padding:var(--s2) var(--s4) var(--s2) var(--s2);
   border:1px solid var(--glass-edge);border-radius:var(--r-pill);text-decoration:none;
-  background:linear-gradient(180deg,var(--sheen),transparent 44%),var(--glass);
+  background:var(--glass);
   box-shadow:inset 0 1px 0 var(--glass-hi);font-size:var(--t-small);font-weight:700;line-height:20px}
 .other-grid a:hover{border-color:var(--glow,var(--accent))}
 .other-grid .mark{width:36px;box-shadow:none}
@@ -743,7 +747,7 @@ html:not(.js) .app-page{display:block}
 .show-ctas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s3);
   width:100%;margin:0}
 .show-inner .show-ctas .btn{margin-top:0;min-width:0;padding:0 var(--s3);font-size:var(--t-small);white-space:nowrap}
-@media (max-width:900px){.page-feats{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:900px){.page-feats{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:640px){
   .page-hero{grid-template-columns:1fr;justify-items:start;gap:var(--s5);padding:var(--s5)}
   .page-hero .mark{width:96px}
@@ -761,7 +765,7 @@ html:not(.js) .app-page{display:block}
 .page-sec>h3{margin:0 0 var(--s4);font-size:var(--t-title);letter-spacing:-.02em;line-height:28px}
 .shots{display:grid;grid-template-columns:1fr 1fr;gap:var(--s4)}
 .shot{margin:0;border:1px solid var(--glass-edge);border-radius:var(--r-m);overflow:hidden;
-  background:linear-gradient(180deg,var(--sheen),transparent 44%),var(--glass);
+  background:var(--glass);
   box-shadow:var(--glass-shadow)}
 .shot img{display:block;width:100%;height:auto}
 .shot figcaption{padding:var(--s3) var(--s4) var(--s4);color:var(--muted);
@@ -769,7 +773,7 @@ html:not(.js) .app-page{display:block}
 .feat-grid{display:grid;grid-template-columns:1fr 1fr;gap:var(--s4);margin:0;padding:0;list-style:none}
 .feat-grid li{display:flex;gap:var(--s3);align-items:flex-start;border:1px solid var(--glass-edge);
   border-radius:var(--r-m);padding:var(--s5);
-  background:linear-gradient(180deg,var(--sheen),transparent 44%),var(--glass);
+  background:var(--glass);
   box-shadow:var(--glass-shadow)}
 .feat-grid svg{display:block;width:20px;height:20px;flex:none;color:var(--glow,var(--accent));margin-top:2px}
 .feat-grid b{display:block;font-size:var(--t-body);line-height:22px}
@@ -780,7 +784,7 @@ html:not(.js) .app-page{display:block}
 .steps li::marker{color:var(--accent-text);font-weight:700}
 .faq-list{display:grid;gap:var(--s3)}
 .faq{border:1px solid var(--glass-edge);border-radius:var(--r-m);padding:0 var(--s5);
-  background:linear-gradient(180deg,var(--sheen),transparent 44%),var(--glass);
+  background:var(--glass);
   box-shadow:var(--glass-shadow)}
 .faq summary{cursor:pointer;padding:var(--s4) 0;font-weight:700;font-size:var(--t-body);line-height:24px}
 .faq summary:hover{color:var(--accent-text)}
@@ -790,15 +794,13 @@ html:not(.js) .app-page{display:block}
 
 /* motion — load: nav drops in, hero rises in stagger, shelf icons pop.
    Tab change (nav, app page, search, FAQ): WAAPI stagger in JS.
-   Showcase pick on hover: instant swap, no animation at all.
+   Showcase pick on hover: soft opacity crossfade, no layout move.
    Scroll reveal: one soft rise, once. Transform + opacity only,
    backwards fill so nothing is ever hidden without JS or after it ends. */
 @keyframes riseIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 @keyframes navIn{from{opacity:0;transform:translateY(-14px)}to{opacity:1;transform:none}}
 @keyframes popIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 @keyframes backdropIn{from{opacity:0}}
-@keyframes vtOut{to{opacity:0}}
-@keyframes vtIn{from{opacity:0}}
 @keyframes wavePulse{from{transform:scaleY(.4);opacity:.55}to{transform:scaleY(1);opacity:.95}}
 @keyframes dotPulse{0%,100%{opacity:1}50%{opacity:.35}}
 html.js:not(.rm) nav{animation:navIn var(--dur-4) var(--ease) backwards}
@@ -812,17 +814,14 @@ html.js:not(.rm) .shelf.live .live-dot{animation:dotPulse 2.2s ease-in-out infin
 html.js:not(.rm) .panel.live .wave i{animation:wavePulse 1.4s ease-in-out infinite alternate backwards;
   animation-delay:calc(var(--d,0)*90ms)}
 html.js:not(.rm) dialog[open]::backdrop{animation:backdropIn var(--dur-2) var(--ease)}
-::view-transition-group(*){animation-duration:.3s;animation-timing-function:var(--ease)}
-::view-transition-old(root){animation:vtOut .28s var(--ease) both}
-::view-transition-new(root){animation:vtIn .28s var(--ease) both}
 .in.settled{animation:none!important}
 
 /* responsive — same grid, fewer columns, same tokens */
 @media (max-width:1024px){
-  .principles{grid-template-columns:repeat(2,1fr);gap:0 var(--s5)}
+  .principles{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 var(--s5)}
   .principles li:nth-child(n+3){border-top:1px solid var(--line)}
-  .grid,.links{grid-template-columns:repeat(2,1fr)}
-  .foot-grid{grid-template-columns:repeat(2,1fr);gap:var(--s6) var(--s4)}
+  .grid,.links{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .foot-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s6) var(--s4)}
   .foot-tag{max-width:44ch}
 }
 @media (max-width:900px){
@@ -832,16 +831,16 @@ html.js:not(.rm) dialog[open]::backdrop{animation:backdropIn var(--dur-2) var(--
   .panel p{max-width:62ch}
 }
 @media (max-width:760px){
-  .principles{grid-template-columns:repeat(2,1fr);gap:0 var(--s4)}
+  .principles{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 var(--s4)}
   .principles li{padding:20px 0}
   .principles li:nth-child(n+3){border-top:1px solid var(--line)}
 }
 @media (max-width:640px){
-  :root{--blur:blur(10px) saturate(1.35) brightness(1.02)}
   .principles{padding-inline:var(--s4)}
   section{padding-top:var(--s7)}
   .hero-grid{padding:var(--s6) 0 var(--s5)}
-  .grid,.links{grid-template-columns:1fr;gap:var(--s3)}
+  .grid,.links{grid-template-columns:minmax(0,1fr);gap:var(--s3)}
+  .card .go-row .go{font-size:var(--t-caption);padding:0 var(--s2)}
   .card{display:grid;grid-template-columns:56px minmax(0,1fr);column-gap:var(--s4);padding:var(--s5)}
   .card .mark{width:56px}
   .card-top{grid-row:1/3}
@@ -849,7 +848,8 @@ html.js:not(.rm) dialog[open]::backdrop{animation:backdropIn var(--dur-2) var(--
   .card h3{grid-column:2;margin:var(--s1) 0 0;min-height:0;padding-right:88px}
   .card .cat{grid-column:2}
   .card p{grid-column:1/-1;margin-top:var(--s4)}
-  .card .go{grid-column:1/-1;justify-self:stretch;justify-content:center;margin-top:var(--s4)}
+  .card .go-row{grid-column:1/-1;margin-top:var(--s4)}
+  .card .go-row .go{margin-top:0}
   .shelf{padding:var(--s5) var(--s4)}
   .shelf-grid{gap:var(--s4) var(--s3)}
   .shelf-grid a{flex-basis:calc((100% - 3*var(--s3))/4)}
@@ -914,7 +914,7 @@ html.js:not(.rm) dialog[open]::backdrop{animation:backdropIn var(--dur-2) var(--
    whole hover: layered halo, tinted rim, fixed light pool, icon
    bloom, title glow and a matching button — not the generic purple.
    The card never lifts or resizes; the tint fades with opacity and
-   the halo applies in one paint (no shadow transition). Halo radius
+   the halo fades in/out on a ::before opacity layer. Halo radius
    steps down with the grid (4 → 2 → 1 columns) so it never swamps
    neighbours or clips at phone width; touch gets the same glow on
    press / focus instead of sticky hover. */
@@ -925,29 +925,14 @@ html.js:not(.rm) dialog[open]::backdrop{animation:backdropIn var(--dur-2) var(--
     0 0 36px -4px color-mix(in srgb,var(--glow) 66%,transparent),
     0 0 92px -14px color-mix(in srgb,var(--glow) 52%,transparent);
   border-color:color-mix(in srgb,var(--glow) 26%,var(--glass-edge))}
-#modpacks .card::before{opacity:.7;transition:opacity var(--dur-2) var(--ease);
-  background:linear-gradient(180deg,
-    color-mix(in srgb,var(--glow) 72%,#fff),
-    color-mix(in srgb,var(--glow) 36%,transparent) 42%,
-    color-mix(in srgb,var(--glow) 22%,transparent))}
-#modpacks .card::after{background:
-  radial-gradient(440px circle at 50% 0%,
-    color-mix(in srgb,var(--glow) 30%,transparent),transparent 62%),
-  linear-gradient(180deg,
-    color-mix(in srgb,var(--glow) 19%,transparent),transparent 60%)}
-#modpacks .card .cat,#modpacks .card .ver{}
 /* lit state — shared by hover, keyboard focus and touch press */
 #modpacks .card:focus-within,#modpacks .card:active{
   z-index:3;border-color:color-mix(in srgb,var(--glow) 82%,var(--glass-edge));
   box-shadow:var(--halo)}
-#modpacks .card:focus-within::before,#modpacks .card:active::before{opacity:1}
-#modpacks .card:focus-within::after,#modpacks .card:active::after{opacity:1}
 #modpacks .card:focus-within .mark,#modpacks .card:active .mark{
   box-shadow:0 14px 30px -10px color-mix(in srgb,var(--glow) 85%,transparent),
     0 0 28px -2px color-mix(in srgb,var(--glow) 75%,transparent),
     0 0 58px -10px color-mix(in srgb,var(--glow) 58%,transparent)}
-#modpacks .card:focus-within h3,#modpacks .card:active h3{
-  text-shadow:var(--tsh-lg),0 0 20px color-mix(in srgb,var(--glow) 52%,transparent)}
 #modpacks .card:focus-within .cat,#modpacks .card:active .cat{
   color:color-mix(in srgb,var(--glow) 66%,var(--ink))}
 #modpacks .card:focus-within .ver,#modpacks .card:active .ver{color:var(--ink);
@@ -955,7 +940,7 @@ html.js:not(.rm) dialog[open]::backdrop{animation:backdropIn var(--dur-2) var(--
   box-shadow:inset 0 1px 0 var(--glass-hi),
     0 0 16px -4px color-mix(in srgb,var(--glow) 68%,transparent)}
 #modpacks .card:focus-within .go,#modpacks .card:active .go{color:#fff;
-  text-shadow:0 1px 3px rgba(0,0,0,.45);
+  
   border-color:color-mix(in srgb,var(--glow) 74%,#fff);
   background:linear-gradient(180deg,
     color-mix(in srgb,var(--glow) 66%,#24103f),
@@ -967,21 +952,17 @@ html.js:not(.rm) dialog[open]::backdrop{animation:backdropIn var(--dur-2) var(--
   #modpacks .card:hover{z-index:3;
     border-color:color-mix(in srgb,var(--glow) 82%,var(--glass-edge));
     box-shadow:var(--halo);
-    background:linear-gradient(180deg,var(--sheen),transparent 52%),
-      color-mix(in srgb,var(--glow) 9%,var(--glass))}
-  #modpacks .card:hover::before{opacity:1}
+background:color-mix(in srgb,var(--glow) 7%,var(--panel))}
   #modpacks .card:hover .mark{
     box-shadow:0 14px 30px -10px color-mix(in srgb,var(--glow) 85%,transparent),
       0 0 28px -2px color-mix(in srgb,var(--glow) 75%,transparent),
       0 0 58px -10px color-mix(in srgb,var(--glow) 58%,transparent)}
-  #modpacks .card:hover h3{
-    text-shadow:var(--tsh-lg),0 0 20px color-mix(in srgb,var(--glow) 52%,transparent)}
   #modpacks .card:hover .cat{color:color-mix(in srgb,var(--glow) 66%,var(--ink))}
   #modpacks .card:hover .ver{color:var(--ink);
     border-color:color-mix(in srgb,var(--glow) 62%,var(--glass-edge));
     box-shadow:inset 0 1px 0 var(--glass-hi),
       0 0 16px -4px color-mix(in srgb,var(--glow) 68%,transparent)}
-  #modpacks .card:hover .go{color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.45);
+  #modpacks .card:hover .go{color:#fff;
     border-color:color-mix(in srgb,var(--glow) 74%,#fff);
     background:linear-gradient(180deg,
       color-mix(in srgb,var(--glow) 66%,#24103f),
@@ -1006,41 +987,130 @@ html.js:not(.rm) dialog[open]::backdrop{animation:backdropIn var(--dur-2) var(--
       0 18px 38px -16px color-mix(in srgb,var(--glow) 80%,transparent),
       0 0 26px -2px color-mix(in srgb,var(--glow) 70%,transparent),
       0 0 56px -12px color-mix(in srgb,var(--glow) 52%,transparent)}
-  #modpacks .card::after{background:
-    radial-gradient(320px circle at 50% 0%,
-      color-mix(in srgb,var(--glow) 28%,transparent),transparent 62%),
-    linear-gradient(180deg,
-      color-mix(in srgb,var(--glow) 18%,transparent),transparent 60%)}
-}
+  }
 @media print{#modpacks .card{box-shadow:none}}
+
+/* animated glow — every hover glow FADES in and out, nothing snaps.
+   The halo lives on a ::before layer whose only animated property is
+   opacity (compositor work: no shadow repaint per frame, no lag, no
+   resize, no layout shift). The element's own box-shadow stays at its
+   resting value in every state, so there is no second sudden shadow
+   underneath the fade. Border / background / text colour crossfade on
+   the same clock. Cards lift 2px on transform only; app rows never
+   move (list geometry is fixed). Theme flips suppress all of it via
+   html.theme-switching, and reduced-motion kills it below. */
+nav a,.icon-btn,.btn,.shelf-grid a,.search-open,.app-row,.row-dl,.row-open,
+.card,.card .go,.card .cat,.card .ver,.link-card,.fcol a,.foot-base a,
+.back-home,.other-grid a,.faq summary,.showcase,.show-feats li::before,
+#res a,.page-feats li,.feat-grid li,.faq{
+  transition:color .28s var(--ease),background-color .3s var(--ease),
+    border-color .34s var(--ease)}
+.card,.link-card,.btn,.other-grid a{
+  transition:color .28s var(--ease),background-color .3s var(--ease),
+    border-color .34s var(--ease),transform .34s var(--ease-spring)}
+.mark,.show-inner .mark,.card .go,.ver{
+  transition:color .28s var(--ease),background-color .3s var(--ease),
+    border-color .34s var(--ease),box-shadow .38s var(--ease)}
+.app-row,.card,.link-card,.btn.primary,.play,.search-open,.other-grid a{
+  isolation:isolate}
+.app-row::before,.card::before,.link-card::before,.btn.primary::before,
+.play::before,.search-open::before,.other-grid a::before{
+  content:"";position:absolute;inset:0;border-radius:inherit;
+  pointer-events:none;z-index:-1;opacity:0;
+  transition:opacity .42s var(--ease);
+  box-shadow:0 20px 40px -18px color-mix(in srgb,var(--glow,var(--accent)) 58%,transparent),
+    0 0 30px -6px color-mix(in srgb,var(--glow,var(--accent)) 64%,transparent),
+    0 0 68px -16px color-mix(in srgb,var(--glow,var(--accent)) 46%,transparent)}
+.btn.primary::before,.play::before,.search-open::before,.other-grid a::before{
+  --glow:var(--accent);
+  box-shadow:0 16px 34px -14px color-mix(in srgb,var(--accent) 72%,transparent),
+    0 0 26px -5px color-mix(in srgb,var(--accent) 60%,transparent),
+    0 0 54px -14px color-mix(in srgb,var(--accent) 42%,transparent)}
+#modpacks .card::before{box-shadow:var(--halo)}
+/* resting shadow in every state — the pseudo carries the glow */
+.app-row.on,.card:hover,.link-card:hover,
+#modpacks .card:hover,#modpacks .card:focus-within,#modpacks .card:active,
+.btn.primary:hover,.play:hover{box-shadow:var(--shadow)}
+.btn.primary,.btn.primary:hover{box-shadow:inset 0 1px 0 rgba(255,255,255,.5),
+  0 10px 24px -12px color-mix(in srgb,var(--accent) 70%,transparent)}
+.play,.play:hover{box-shadow:inset 0 1px 0 rgba(255,255,255,.55),
+  0 14px 32px -12px rgba(168,85,247,.75)}
+/* lit: fade the halo in; leaving fades it back out on the same clock */
+.app-row.on::before,.app-row:focus-within::before,
+.card:focus-within::before,.card:active::before,
+.link-card:focus-visible::before,.btn.primary:focus-visible::before,
+.play:focus-visible::before,.search-open:focus-visible::before,
+.other-grid a:focus-visible::before{opacity:1}
+@media (hover:hover) and (pointer:fine){
+  .app-row:hover::before,.card:hover::before,.link-card:hover::before,
+  .btn.primary:hover::before,.play:hover::before,
+  .search-open:hover::before,.other-grid a:hover::before{opacity:1}
+  .card:hover,.link-card:hover{transform:translateY(-2px)}
+  .btn:hover,.other-grid a:hover{transform:translateY(-1px)}
+  .btn:active,.other-grid a:active,.card:active,.link-card:active{
+    transform:translateY(0);transition-duration:.12s}
+  .shelf-grid a:hover .mark{
+    box-shadow:0 12px 22px -9px rgba(23,10,46,.5),
+      0 0 26px -4px color-mix(in srgb,var(--glow,var(--accent)) 72%,transparent),
+      0 0 48px -12px color-mix(in srgb,var(--glow,var(--accent)) 50%,transparent)}
+}
+/* shelf icons float gently while the shelf is on screen (live class),
+   staggered by --i; transform only, labels never move */
+@keyframes iconFloat{from{transform:translateY(0)}to{transform:translateY(-4px)}}
+html.js:not(.rm) .shelf.live .shelf-grid .mark{
+  animation:iconFloat 3.4s ease-in-out infinite alternate;
+  animation-delay:calc(var(--i,0)*.3s)}
+/* card buttons: fill crossfades on ::after instead of snapping
+   (gradients cannot transition); ::before is the resting chip */
+.card .go{isolation:isolate;background:transparent;box-shadow:none}
+.card .go::before,.card .go::after{content:"";position:absolute;inset:0;
+  border-radius:inherit;pointer-events:none;z-index:-1}
+.card .go::before{background:var(--chip);
+  box-shadow:inset 0 1px 0 var(--glass-hi)}
+.card .go::after{background:var(--accent);opacity:0;
+  transition:opacity .36s var(--ease)}
+#modpacks .card .go::after{background:linear-gradient(180deg,
+  color-mix(in srgb,var(--glow) 66%,#24103f),
+  color-mix(in srgb,var(--glow) 52%,#120826))}
+.card:hover .go::after,.card .go:focus-visible::after,
+.card:focus-within .go::after,.card:active .go::after{opacity:1}
+#modpacks .card:hover .go,#modpacks .card:focus-within .go,
+#modpacks .card:active .go{background:transparent}
+@media (hover:none){.card:hover .go{background:transparent}
+  .card:hover .go::after{opacity:0}}
+nav .wrap{transition:box-shadow .45s var(--ease)}
+.dlg-search input{transition:border-color .3s var(--ease),
+  box-shadow .36s var(--ease)}
+@media print{.app-row::before,.card::before,.link-card::before,
+  .btn.primary::before,.play::before,.search-open::before,
+  .other-grid a::before{display:none}}
 
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{animation:none!important;transition:none!important}
-  ::view-transition-group(*),::view-transition-old(root),
-  ::view-transition-new(root){animation:none!important}
 }
-@media (prefers-contrast:more){:root{--muted:light-dark(#332a47,#e6def7);--line:light-dark(#b7a6dd,#52427d)}}
+@media (prefers-contrast:more){
+  :root,:root[data-theme="light"]{--muted:#332a47;--line:#b7a6dd}
+  :root[data-theme="dark"]{--muted:#e6def7;--line:#52427d}}
 @media (forced-colors:active){
-  .ambient{display:none}
   #navPill{box-shadow:inset 0 0 0 1px ButtonText}
-  .shelf,.search-open,.app-row,.showcase,.card,.panel,.link-card,.principles,.btn,dialog,nav .wrap,footer{backdrop-filter:none}
 }
 @media print{
-  nav,.search-open,.cta,.shelf,.skip,.ambient,.showcase{display:none!important}
+  nav,.search-open,.cta,.shelf,.skip,.showcase,.bg-fx{display:none!important}
   body{background:#fff;color:#000}
-  .card,.panel,.link-card,.app-row,.principles{background:#fff;backdrop-filter:none;box-shadow:none;break-inside:avoid}
-  footer{background:#fff;backdrop-filter:none}
+  *{text-shadow:none!important}
+  .card,.panel,.link-card,.app-row,.principles{background:#fff;box-shadow:none;break-inside:avoid}
+  footer{background:#fff}
   .hero-grid,.selector{grid-template-columns:1fr;padding:var(--s5) 0}
   .app-row{height:auto}
   .row-more{display:block}
-  .foot-grid{grid-template-columns:repeat(2,1fr)}
+  .foot-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 </style>
 </head>
 <body>
+<div class="bg-fx" aria-hidden="true"><i class="mesh"></i><i class="ribbon rib-a"></i><i class="ribbon rib-b"></i><i class="ribbon rib-c"></i><i class="ribbon rib-d"></i><i class="ribbon rib-e"></i><div class="stars stars-1"></div><div class="stars stars-2"></div><div class="stars stars-3"></div></div>
 <a class="skip" href="#apps">Skip to apps</a>
-<div class="ambient" aria-hidden="true"><span class="glow"></span><span class="dots-fallback"></span><canvas id="dots"></canvas></div>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
 <symbol id="i-dl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v10.5M7.5 10.5 12 15l4.5-4.5M5 19.5h14"/></symbol>
@@ -1070,7 +1140,7 @@ html.js:not(.rm) dialog[open]::backdrop{animation:backdropIn var(--dur-2) var(--
         <a class="btn primary" href="#apps">Explore apps <svg aria-hidden="true"><use href="#i-down"/></svg></a>
         <a class="btn" href="https://github.com/iK4w4" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-github"/></svg>GitHub</a>
       </div>
-      <p class="hero-note fade" style="--i:4"><b>7</b> apps &nbsp;·&nbsp; <b>3</b> modpacks &nbsp;·&nbsp; <b>1</b> mod &nbsp;·&nbsp; Windows 10/11</p>
+      <p class="hero-note fade" style="--i:4"><b>7</b> apps &nbsp;·&nbsp; <b>5</b> modpacks &nbsp;·&nbsp; <b>1</b> mod &nbsp;·&nbsp; Windows 10/11</p>
     </div>
     <div class="shelf fade" style="--i:2">
       <div class="shelf-head"><b>Windows apps</b><span><span class="live-dot" aria-hidden="true"></span>7 · portable</span></div>
@@ -1178,24 +1248,32 @@ html.js:not(.rm) dialog[open]::backdrop{animation:backdropIn var(--dur-2) var(--
 </section>
 
 <section id="modpacks">
-  <div class="sec-head reveal"><h2>Minecraft modpacks &amp; mods</h2><p class="sub">Three packs, three jobs — pure optimization, full visuals, and SkyBlock. Plus one small mod.</p></div>
+  <div class="sec-head reveal"><h2>Minecraft modpacks &amp; mods</h2><p class="sub">Five packs, five jobs — pure optimization, full visuals, SkyBlock, and the old Forge versions. Plus one small mod. On Modrinth and CurseForge where each pack lives.</p></div>
   <div class="grid" id="packGrid">
-    <article class="card" id="app-vulkgod" style="--i:0;--glow:#f43f5e" data-name="VulkGod" data-cat="Minecraft modpack" data-search="vulkgod modpack minecraft optimization vulkan renderer performance no shaders modrinth">
+    <article class="card" id="app-vulkgod" style="--i:0;--glow:#f43f5e" data-name="VulkGod" data-cat="Minecraft modpack" data-search="vulkgod modpack minecraft optimization vulkan renderer performance no shaders modrinth curseforge">
       <div class="card-top"><div class="mark" aria-hidden="true"><img src="assets/icons/vulkgod.webp" width="64" height="64" alt="" loading="lazy" decoding="async"></div><span class="ver mono">Modpack</span></div>
       <h3>VulkGod</h3><div class="cat">Minecraft modpack</div><p>Optimization only — Minecraft on the built-in Vulkan renderer. No shaders, no content, nothing else changed.</p>
-      <a class="go" href="https://modrinth.com/modpack/vulkgod" target="_blank" rel="noopener" aria-label="Get VulkGod on Modrinth">Get on Modrinth <svg aria-hidden="true"><use href="#i-ext"/></svg></a></article>
-    <article class="card" id="app-project-quality" style="--i:1;--glow:#ec4899" data-name="Project Quality" data-cat="Minecraft modpack" data-search="project quality modpack minecraft shaders textures visuals client-side fast modrinth">
+      <div class="go-row"><a class="go" href="https://modrinth.com/modpack/vulkgod" target="_blank" rel="noopener" aria-label="Get VulkGod on Modrinth">Modrinth <svg aria-hidden="true"><use href="#i-ext"/></svg></a><a class="go" href="https://www.curseforge.com/minecraft/modpacks/vulkgod" target="_blank" rel="noopener" aria-label="Get VulkGod on CurseForge">CurseForge <svg aria-hidden="true"><use href="#i-ext"/></svg></a></div></article>
+    <article class="card" id="app-project-quality" style="--i:1;--glow:#ec4899" data-name="Project Quality" data-cat="Minecraft modpack" data-search="project quality modpack minecraft shaders textures visuals client-side fast modrinth curseforge">
       <div class="card-top"><div class="mark" aria-hidden="true"><img src="assets/icons/project-quality.webp" width="64" height="64" alt="" loading="lazy" decoding="async"></div><span class="ver mono">Modpack</span></div>
       <h3>Project Quality</h3><div class="cat">Minecraft modpack</div><p>Minecraft at its best — shaders, 64x textures and a full visual set, tuned before you press play and still fast.</p>
-      <a class="go" href="https://modrinth.com/modpack/project-quality" target="_blank" rel="noopener" aria-label="Get Project Quality on Modrinth">Get on Modrinth <svg aria-hidden="true"><use href="#i-ext"/></svg></a></article>
+      <div class="go-row"><a class="go" href="https://modrinth.com/modpack/project-quality" target="_blank" rel="noopener" aria-label="Get Project Quality on Modrinth">Modrinth <svg aria-hidden="true"><use href="#i-ext"/></svg></a><a class="go" href="https://www.curseforge.com/minecraft/modpacks/project-quality-plus" target="_blank" rel="noopener" aria-label="Get Project Quality on CurseForge">CurseForge <svg aria-hidden="true"><use href="#i-ext"/></svg></a></div></article>
     <article class="card" id="app-hypixel-skyblock-vulkan" style="--i:2;--glow:#d946ef" data-name="Hypixel Skyblock - Vulkan" data-cat="Minecraft modpack" data-search="hypixel skyblock vulkan modpack minecraft skyhanni skyblocker renderer modrinth">
       <div class="card-top"><div class="mark" aria-hidden="true"><img src="assets/icons/hypixel-skyblock-vulkan.webp" width="64" height="64" alt="" loading="lazy" decoding="async"></div><span class="ver mono">Modpack</span></div>
       <h3>Hypixel Skyblock - Vulkan</h3><div class="cat">Minecraft modpack</div><p>SkyBlock on the built-in Vulkan renderer — the core SkyBlock mods, tuned so no two do the same job.</p>
-      <a class="go" href="https://modrinth.com/modpack/hypixel-skyblock-vulkan" target="_blank" rel="noopener" aria-label="Get Hypixel Skyblock - Vulkan on Modrinth">Get on Modrinth <svg aria-hidden="true"><use href="#i-ext"/></svg></a></article>
-    <article class="card" id="app-hermes" style="--i:3;--glow:#22d3ee" data-name="Hermes" data-cat="Fabric mod" data-ver="0.2.0" data-repo="Hermes" data-search="hermes mod fabric minecraft controlling in-game time 0.2.0">
+      <div class="go-row"><a class="go" href="https://modrinth.com/modpack/hypixel-skyblock-vulkan" target="_blank" rel="noopener" aria-label="Get Hypixel Skyblock - Vulkan on Modrinth">Modrinth <svg aria-hidden="true"><use href="#i-ext"/></svg></a></div></article>
+    <article class="card" id="app-project-legacy" style="--i:3;--glow:#ef4444" data-name="Project Legacy" data-cat="Minecraft modpack" data-search="project legacy modpack minecraft forge 1.8.9 fps combat curseforge">
+      <div class="card-top"><div class="mark" aria-hidden="true"><img src="assets/icons/project-legacy.webp" width="64" height="64" alt="" loading="lazy" decoding="async"></div><span class="ver mono">Forge 1.8.9</span></div>
+      <h3>Project Legacy</h3><div class="cat">Minecraft modpack</div><p>Forge 1.8.9, balanced — better FPS, cleaner looks, sharper combat. No new content, works on any server.</p>
+      <div class="go-row"><a class="go" href="https://www.curseforge.com/minecraft/modpacks/project-legacy-plus" target="_blank" rel="noopener" aria-label="Get Project Legacy on CurseForge">CurseForge <svg aria-hidden="true"><use href="#i-ext"/></svg></a></div></article>
+    <article class="card" id="app-project-relic" style="--i:4;--glow:#f59e0b" data-name="Project Relic" data-cat="Minecraft modpack" data-search="project relic modpack minecraft forge 1.12.2 fps combat curseforge">
+      <div class="card-top"><div class="mark" aria-hidden="true"><img src="assets/icons/project-relic.webp" width="64" height="64" alt="" loading="lazy" decoding="async"></div><span class="ver mono">Forge 1.12.2</span></div>
+      <h3>Project Relic</h3><div class="cat">Minecraft modpack</div><p>Forge 1.12.2, balanced — better FPS, cleaner looks, sharper combat. No new content, works on any server.</p>
+      <div class="go-row"><a class="go" href="https://www.curseforge.com/minecraft/modpacks/project-relic-plus" target="_blank" rel="noopener" aria-label="Get Project Relic on CurseForge">CurseForge <svg aria-hidden="true"><use href="#i-ext"/></svg></a></div></article>
+    <article class="card" id="app-hermes" style="--i:5;--glow:#22d3ee" data-name="Hermes" data-cat="Fabric mod" data-ver="0.2.0" data-repo="Hermes" data-search="hermes mod fabric minecraft controlling in-game time 0.2.0 curseforge download">
       <div class="card-top"><div class="mark" aria-hidden="true"><img src="assets/icons/hermes.webp" width="64" height="64" alt="" loading="lazy" decoding="async"></div><span class="ver mono">0.2.0</span></div>
       <h3>Hermes</h3><div class="cat">Fabric mod</div><p>Fabric mod for controlling in-game time.</p>
-      <a class="go" href="https://github.com/iK4w4/Hermes/releases" target="_blank" rel="noopener" aria-label="Download Hermes from GitHub">Download <svg aria-hidden="true"><use href="#i-dl"/></svg></a></article>
+      <div class="go-row"><a class="go" href="https://github.com/iK4w4/Hermes/releases" target="_blank" rel="noopener" aria-label="Download Hermes from GitHub">Download <svg aria-hidden="true"><use href="#i-dl"/></svg></a><a class="go" href="https://www.curseforge.com/minecraft/mc-mods/hermes-time" target="_blank" rel="noopener" aria-label="Get Hermes on CurseForge">CurseForge <svg aria-hidden="true"><use href="#i-ext"/></svg></a></div></article>
   </div>
 </section>
 
@@ -1453,7 +1531,7 @@ html.js:not(.rm) dialog[open]::backdrop{animation:backdropIn var(--dur-2) var(--
     <div>
       <a class="foot-brand" href="#top" aria-label="iK4w4 — back to top"><img src="assets/icons/ik4w4.webp" width="32" height="32" alt="" loading="lazy" decoding="async"><span>iK<b>4</b>w4</span></a>
       <p class="foot-tag">Portable Windows apps, optimized Minecraft modpacks, and anime voice videos.</p>
-      <p class="foot-note"><b>7</b> apps · <b>3</b> modpacks · <b>1</b> mod</p>
+      <p class="foot-note"><b>7</b> apps · <b>5</b> modpacks · <b>1</b> mod</p>
     </div>
     <div class="fcol"><h3>Apps</h3><ul class="cols2">
       <li><a href="#/folio">Folio</a></li><li><a href="#/aethervault">AetherVault</a></li>
@@ -1464,6 +1542,8 @@ html.js:not(.rm) dialog[open]::backdrop{animation:backdropIn var(--dur-2) var(--
       <li><a href="#app-vulkgod">VulkGod</a></li>
       <li><a href="#app-project-quality">Project Quality</a></li>
       <li><a href="#app-hypixel-skyblock-vulkan">Hypixel Skyblock - Vulkan</a></li>
+      <li><a href="#app-project-legacy">Project Legacy</a></li>
+      <li><a href="#app-project-relic">Project Relic</a></li>
       <li><a href="#app-hermes">Hermes</a></li></ul></div>
     <div class="fcol"><h3>Follow</h3><ul>
       <li><a href="https://github.com/iK4w4" target="_blank" rel="noopener">GitHub</a></li>
@@ -1491,25 +1571,40 @@ var FINE=matchMedia("(hover:hover) and (pointer:fine)").matches;
 var nav=document.getElementById("nav");
 var themeBtn=document.getElementById("theme");
 function effectiveDark(){
-  var t=document.documentElement.getAttribute("data-theme");
-  return t?t==="dark":matchMedia("(prefers-color-scheme: dark)").matches;
+  return document.documentElement.getAttribute("data-theme")==="dark";
+}
+function storedTheme(){
+  try{var t=localStorage.getItem("ik4w4-theme");
+    return(t==="light"||t==="dark")?t:null;}catch(e){return null;}
 }
 function syncThemeBtn(){
   var dark=effectiveDark();
   themeBtn.setAttribute("aria-pressed",dark?"true":"false");
-  document.querySelectorAll('meta[name="theme-color"]').forEach(function(m){
-    m.setAttribute("content",dark?"#0a0714":"#f4f0fc");
-  });
+  themeBtn.setAttribute("aria-label",dark?"Switch to light theme":"Switch to dark theme");
+  var m=document.querySelector('meta[name="theme-color"]');
+  if(m)m.setAttribute("content",dark?"#0a0714":"#f3eefa");
+}
+function applyTheme(next,persist){
+  var root=document.documentElement;
+  root.classList.add("theme-switching");
+  root.setAttribute("data-theme",next);
+  requestAnimationFrame(function(){requestAnimationFrame(function(){
+    root.classList.remove("theme-switching");});});
+  if(persist){try{localStorage.setItem("ik4w4-theme",next);}catch(e){}}
+  syncThemeBtn();
 }
 syncThemeBtn();
 themeBtn.addEventListener("click",function(){
-  var next=effectiveDark()?"light":"dark";
-  var apply=function(){
-    document.documentElement.setAttribute("data-theme",next);
-    syncThemeBtn();
-    document.dispatchEvent(new Event("themechange"));
-  };
-  if(document.startViewTransition&&!RM)document.startViewTransition(apply);else apply();
+  applyTheme(effectiveDark()?"light":"dark",true);
+});
+/* system flips only steer the page until the user picks a theme */
+var sysDark=matchMedia("(prefers-color-scheme: dark)");
+if(sysDark.addEventListener)sysDark.addEventListener("change",function(e){
+  if(!storedTheme())applyTheme(e.matches?"dark":"light",false);
+});
+addEventListener("storage",function(e){
+  if(e.key==="ik4w4-theme"&&(e.newValue==="light"||e.newValue==="dark"))
+    applyTheme(e.newValue,false);
 });
 
 /* reveal once, pre-triggered below the fold so it never flashes */
@@ -1571,9 +1666,9 @@ function enterHero(){
    Screenshots preload + decode ahead of time (sequentially, low
    priority, once the apps section nears the viewport — kind to slow
    connections), so the swap is instant with no blank gap and no
-   decode jank. Hover picks with NO animation; click / keyboard get
-   one short opacity fade of the whole panel. Nothing tracks the
-   pointer, nothing transitions shadows or backgrounds. */
+   decode jank. Hover picks get a soft opacity crossfade of the
+   panel; click / keyboard get a slightly deeper one. Nothing tracks the
+   pointer; the row glow and showcase tint crossfade in CSS. */
 var rows=Array.prototype.slice.call(document.querySelectorAll(".app-row"));
 var showInner=document.getElementById("showInner");
 var showEl={
@@ -1681,11 +1776,11 @@ function pick(row,animate){
     if(on)b.setAttribute("aria-current","true");else b.removeAttribute("aria-current");
   });
   fillShowcase(appData[rows.indexOf(row)]);
-  if(!animate||RM||innerWidth<=900||!showInner.animate)return;
+  if(RM||innerWidth<=900||!showInner.animate)return;
   if(showInner.getAnimations)
     showInner.getAnimations().forEach(function(a){a.cancel();});
-  showInner.animate([{opacity:.35},{opacity:1}],
-    {duration:160,easing:"cubic-bezier(.22,1,.36,1)"});
+  showInner.animate([{opacity:animate?.35:.82},{opacity:1}],
+    {duration:animate?180:220,easing:"cubic-bezier(.22,1,.36,1)"});
 }
 rows.forEach(function(row,idx){
   var btn=row.querySelector(".row-pick");
@@ -2104,303 +2199,6 @@ if(location.hash){
   if(fromHash)setActive(fromHash);
 }
 
-/* No pointer-tracking sheen: the sheen is a fixed top pool that
-   fades by opacity on hover (see CSS), so moving the mouse across
-   panels costs zero repaints. */
-
-/* Dot field — remastered: calmer, cleaner, deeper.
-   Three depth layers (far = tiny, sharp, slow; near = larger, soft
-   halo, a touch more parallax) on a jittered grid, so coverage is
-   even with no clumps and no empty corners. Each dot drifts slowly
-   and floats on its own gentle sway; twinkle is one smooth sine, so
-   the field breathes instead of sparkling. A few huge, faint colour
-   pools drift behind everything — that is what the glossy panels
-   soften. The pointer is a soft light: dots near it brighten and
-   grow a little and ease a few px away, with a faint glow under the
-   cursor. Click / tap sends one quiet ripple ring through the field.
-   Scrolling shifts the layers a touch; nothing lags or springs.
-   Fast: pre-rendered sprites + drawImage in a single pass, one
-   canvas, DPR capped, and a governor that steps quality down only
-   if the device actually struggles. Paused off-tab and behind the
-   search dialog; reduced motion / data saver get one still frame;
-   theme and resize keep the same dots, never a reshuffle. Alphas
-   stay low and a CSS vignette calms the edges, so text over the
-   field stays readable. */
-(function(){
-  var cv=document.getElementById("dots");
-  if(!cv||!cv.getContext)return;
-  var ctx=cv.getContext("2d",{alpha:true,desynchronized:true});
-  if(!ctx)return;
-  document.documentElement.classList.add("dots-live");
-  var darkQ=matchMedia("(prefers-color-scheme: dark)");
-  var rmq=matchMedia("(prefers-reduced-motion: reduce)");
-  var saveData=!!(navigator.connection&&navigator.connection.saveData);
-  var TAU=Math.PI*2;
-  /* layer: core radius, drift px/s, scroll parallax, share of field */
-  var LAYERS=[
-    {r:.8,drift:2.2,par:.014,share:.5},
-    {r:1.28,drift:4.2,par:.04,share:.34},
-    {r:1.95,drift:7,par:.075,share:.16}
-  ];
-  var W=0,H=0,dots=[],orbs=[],sprites=[],spritesSharp=[],orbSprites=[],glowSprite=null;
-  var alphas=[],orbAlpha=1,lineRGB="192,132,252";
-  var raf=0,running=false,last=0,lastRaw=0,lastDraw=0,born=performance.now();
-  var mx=-9999,my=-9999,tx=-9999,ty=-9999,pAlpha=0;
-  var camX=0,camY=0,ripples=[];
-  var quality=(navigator.hardwareConcurrency&&navigator.hardwareConcurrency<=4)?1:2;
-  var frameEMA=16,frameCount=0,slowStreak=0,skipFrame=false;
-
-  /* one sprite, smooth falloff: solid core, long soft halo */
-  function sprite(rgb,core,halo){
-    var c=document.createElement("canvas");c.width=c.height=64;
-    var g=c.getContext("2d");
-    var gr=g.createRadialGradient(32,32,0,32,32,32);
-    gr.addColorStop(0,"rgba("+rgb+",1)");
-    gr.addColorStop(core,"rgba("+rgb+",.92)");
-    gr.addColorStop(core+(1-core)*.32,"rgba("+rgb+","+(.3*halo)+")");
-    gr.addColorStop(core+(1-core)*.68,"rgba("+rgb+","+(.09*halo)+")");
-    gr.addColorStop(1,"rgba("+rgb+",0)");
-    g.fillStyle=gr;g.fillRect(0,0,64,64);
-    return c;
-  }
-  function setSprites(){
-    var dark=effectiveDark();
-    /* mostly violet, a little magenta and indigo for depth */
-    var tints=dark?["196,141,252","168,85,247","232,121,249","129,140,248"]
-                  :["124,58,237","147,51,234","192,38,211","79,70,229"];
-    var halo=dark?1:.5;
-    sprites=tints.map(function(rgb){return sprite(rgb,.16,halo);});
-    spritesSharp=tints.map(function(rgb){return sprite(rgb,.3,halo*.55);});
-    orbSprites=tints.map(function(rgb){return sprite(rgb,.02,1.5);});
-    glowSprite=sprite(dark?"168,85,247":"147,51,234",.02,1.2);
-    alphas=dark?[.3,.5,.78]:[.18,.3,.44];
-    orbAlpha=dark?.85:.45;
-    lineRGB=dark?"196,141,252":"124,58,237";
-  }
-  function pickLayer(){
-    var p=Math.random(),acc=0;
-    for(var i=0;i<LAYERS.length;i++){acc+=LAYERS[i].share;if(p<acc)return i;}
-    return 0;
-  }
-  function build(keep){
-    var oldW=W,oldH=H;
-    var dpr=1; /* fixed: soft sprites gain nothing from retina DPR */
-    W=innerWidth;H=innerHeight;
-    var px=W*H*dpr*dpr;
-    if(px>3600000)dpr*=Math.sqrt(3600000/px);
-    cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);
-    ctx.setTransform(dpr,0,0,dpr,0,0);
-    setSprites();
-    if(keep&&dots.length&&oldW){
-      var ratio=(W*H)/(oldW*oldH);
-      if(ratio>.45&&ratio<2.2){
-        dots.forEach(function(d){d.x*=W/oldW;d.y*=H/oldH;});
-        orbs.forEach(function(o){o.x*=W/oldW;o.y*=H/oldH;});
-        return;
-      }
-    }
-    /* calm density: ~1 dot per 5600px², capped for big screens */
-    var target=Math.max(110,Math.min(300,Math.round(W*H/5600)));
-    var cell=Math.sqrt(W*H/target);
-    var cols=Math.ceil(W/cell),rows=Math.ceil(H/cell);
-    dots=[];
-    for(var row=0;row<rows;row++)for(var col=0;col<cols;col++){
-      var layer=pickLayer(),tint=Math.random();
-      var ang=Math.random()*TAU,sp=LAYERS[layer].drift*(.55+Math.random()*.7);
-      dots.push({
-        x:(col+.5)*cell+(Math.random()-.5)*cell*.92,
-        y:(row+.5)*cell+(Math.random()-.5)*cell*.92,
-        layer:layer,depth:layer/2,
-        r:LAYERS[layer].r*(.85+Math.random()*.35),
-        aMul:.75+Math.random()*.45,
-        spr:tint<.68?0:(tint<.88?1:(tint<.95?2:3)),
-        vx:Math.cos(ang)*sp,vy:Math.sin(ang)*sp-LAYERS[layer].drift*.18,
-        ph:Math.random()*TAU,
-        tw:TAU/(3400+Math.random()*3800),
-        sway:2.5+layer*2.2+Math.random()*2,
-        swayF:TAU/(9000+Math.random()*9000),
-        ox:0,oy:0,delay:Math.random()*.3
-      });
-    }
-    /* colour pools: few, huge, faint, very slow */
-    var orbCount=Math.max(6,Math.min(10,Math.round(W*H/220000)));
-    orbs=[];
-    for(var oi=0;oi<orbCount;oi++){
-      var oa=Math.random()*TAU,os=2+Math.random()*4;
-      orbs.push({x:Math.random()*W,y:Math.random()*H,
-        r:110+Math.random()*170,spr:Math.floor(Math.random()*4),
-        a:.04+Math.random()*.05,vx:Math.cos(oa)*os,vy:Math.sin(oa)*os-1.2,
-        ph:Math.random()*TAU,depth:Math.random()});
-    }
-  }
-  function draw(t,dt){
-    ctx.clearRect(0,0,W,H);
-    var sy=scrollY||0;
-    /* pointer: smoothed position, soft fade in and out */
-    var ease=dt>0?1-Math.exp(-dt*9):1;
-    if(tx>-9000){
-      if(mx<-9000){mx=tx;my=ty;}
-      mx+=(tx-mx)*ease;my+=(ty-my)*ease;
-      pAlpha+=(1-pAlpha)*(dt>0?1-Math.exp(-dt*6):1);
-    }else{
-      pAlpha+=(0-pAlpha)*(dt>0?1-Math.exp(-dt*4):1);
-    }
-    var camEase=dt>0?1-Math.exp(-dt*2.2):1;
-    var camTX=(mx>-9000&&W)?(mx/W-.5)*2:0,camTY=(my>-9000&&H)?(my/H-.5)*2:0;
-    camX+=(camTX*pAlpha-camX)*camEase;
-    camY+=(camTY*pAlpha-camY)*camEase;
-    var intro=Math.min(1,(performance.now()-born)/1100);
-    var R=Math.max(120,Math.min(180,Math.min(W,H)*.23)),R2=R*R;
-    var span=H+48,wide=W+48;
-    /* colour pools behind everything */
-    for(var ob=0;ob<orbs.length;ob++){
-      var o=orbs[ob];
-      if(dt>0){
-        o.x+=o.vx*dt;o.y+=o.vy*dt;
-        var m=o.r*.7;
-        if(o.x<-m)o.x+=W+2*m;else if(o.x>W+m)o.x-=W+2*m;
-        if(o.y<-m)o.y+=H+2*m;else if(o.y>H+m)o.y-=H+2*m;
-      }
-      var pulse=.8+.2*Math.sin(t*.00018+o.ph);
-      var osize=o.r*2;
-      ctx.globalAlpha=o.a*orbAlpha*pulse*intro;
-      ctx.drawImage(orbSprites[o.spr],
-        o.x-camX*(3+o.depth*7)-osize/2,
-        o.y-camY*(2+o.depth*5)-osize/2,osize,osize);
-    }
-    /* faint light under the cursor */
-    if(pAlpha>.01&&glowSprite){
-      var gs=R*2.1;
-      ctx.globalAlpha=.1*pAlpha*intro;
-      ctx.drawImage(glowSprite,mx-gs/2,my-gs/2,gs,gs);
-    }
-    /* dots: drift, float, twinkle, pointer light, ripple — one pass */
-    for(var i=0;i<dots.length;i++){
-      var d=dots[i],L=LAYERS[d.layer];
-      if(dt>0){
-        d.x+=d.vx*dt;d.y+=d.vy*dt;
-        if(d.x<-24)d.x+=wide;else if(d.x>W+24)d.x-=wide;
-        if(d.y<-24)d.y+=span;else if(d.y>H+24)d.y-=span;
-      }
-      var yy=((d.y-sy*L.par+24)%span+span)%span-24;
-      var px=d.x+Math.sin(t*d.swayF+d.ph)*d.sway-camX*(1.5+d.layer*3.5);
-      var py=yy+Math.cos(t*d.swayF*.82+d.ph*1.31)*d.sway*.7-camY*(1+d.layer*2.5);
-      var twk=.5+.5*Math.sin(t*d.tw+d.ph);
-      var a=alphas[d.layer]*d.aMul*(.58+.42*twk);
-      a*=1-Math.max(0,py)/H*.14;
-      var size=d.r*(.92+.16*twk);
-      var inn=Math.max(0,Math.min(1,intro*1.4-d.delay));
-      a*=.35+.65*(inn*inn*(3-2*inn));
-      /* pointer light: brighten, grow slightly, ease a few px away */
-      var tox=0,toy=0,dx=px-mx,dy=py-my,dist2=dx*dx+dy*dy;
-      if(dist2<R2&&pAlpha>.01){
-        var dist=Math.sqrt(dist2)||1;
-        var u=1-dist/R,f=u*u*(3-2*u)*pAlpha;
-        a=Math.min(1,a+f*.42);
-        size*=1+f*.45;
-        var push=f*(3+d.depth*6);
-        tox=dx/dist*push;toy=dy/dist*push;
-      }
-      /* ripple band from click / tap: brighten only, no kick */
-      for(var k=ripples.length-1;k>=0;k--){
-        var rp=ripples[k],age=(t-rp.t0)/1000;
-        if(age>1.2){ripples.splice(k,1);continue;}
-        var rdx=px-rp.x,rdy=py-rp.y,rd=Math.sqrt(rdx*rdx+rdy*rdy)||1;
-        var band=rd-age*420;
-        var rf=Math.exp(-(band*band)/3600)*(1-age/1.2);
-        if(rf>.02){a=Math.min(1,a+rf*.45);size*=1+rf*.5;}
-      }
-      /* eased offset toward the push target, settles on its own */
-      if(dt>0){
-        var k2=1-Math.exp(-dt*7);
-        d.ox+=(tox-d.ox)*k2;d.oy+=(toy-d.oy)*k2;
-        if(!tox&&!toy&&Math.abs(d.ox)<.02&&Math.abs(d.oy)<.02)d.ox=d.oy=0;
-      }
-      if(a<=.004)continue;
-      var drawSize=size*(d.layer>=1?7:5);
-      ctx.globalAlpha=Math.min(1,a);
-      ctx.drawImage((d.layer>=1?sprites:spritesSharp)[d.spr],
-        px+d.ox-drawSize/2,py+d.oy-drawSize/2,drawSize,drawSize);
-    }
-    /* ripple rings */
-    for(var r2=0;r2<ripples.length;r2++){
-      var rp2=ripples[r2],age2=(t-rp2.t0)/1000;
-      if(age2>1.2)continue;
-      ctx.globalAlpha=(1-age2/1.2)*.13;
-      ctx.strokeStyle="rgb("+lineRGB+")";ctx.lineWidth=1.5;
-      ctx.beginPath();ctx.arc(rp2.x,rp2.y,age2*420,0,TAU);ctx.stroke();
-    }
-    ctx.globalAlpha=1;
-  }
-  function frame(t){
-    if(!running)return;
-    raf=requestAnimationFrame(frame);
-    var raw=lastRaw?t-lastRaw:16.7;lastRaw=t;
-    if(raw>0&&raw<100)frameEMA=frameEMA*.94+raw*.06;
-    /* governor: step down only on sustained struggle */
-    if(++frameCount>=90){
-      frameCount=0;
-      if(frameEMA>24&&quality>0){
-        if(++slowStreak>=2){quality--;slowStreak=0;build(true);}
-      }else slowStreak=0;
-    }
-    if(t-lastDraw<33)return; /* 30fps: slow drift stays smooth, half the work */
-    if(quality===0){skipFrame=!skipFrame;if(skipFrame)return;}
-    lastDraw=t;
-    var dt=Math.min(.033,Math.max(0,(t-last)/1000)||.016);
-    last=t;draw(t,dt);
-  }
-  function still(){pAlpha=0;ripples.length=0;born=performance.now()-2000;build(true);draw(performance.now(),0);}
-  function start(){
-    if(running||RM||saveData||document.hidden)return;
-    var dlg=document.getElementById("searchDlg");
-    if(dlg&&dlg.open)return;
-    running=true;last=performance.now();lastRaw=0;lastDraw=0;raf=requestAnimationFrame(frame);
-  }
-  function stop(){running=false;cancelAnimationFrame(raf);}
-
-  build();draw(performance.now(),0);
-  if(!RM&&!saveData)requestAnimationFrame(function(){requestAnimationFrame(start);});
-  document.addEventListener("visibilitychange",function(){
-    if(document.hidden)stop();else start();
-  });
-  /* no point animating (or repainting the blur) behind the search dialog */
-  var dlgEl=document.getElementById("searchDlg");
-  if(dlgEl&&window.MutationObserver){
-    new MutationObserver(function(){
-      if(dlgEl.open)stop();else start();
-    }).observe(dlgEl,{attributes:true,attributeFilter:["open"]});
-  }
-  if(rmq.addEventListener)rmq.addEventListener("change",function(e){
-    RM=e.matches;document.documentElement.classList.toggle("rm",RM);
-    if(RM){stop();still();
-      revealEls.forEach(function(el){el.classList.add("in");});
-    }else{born=performance.now();start();}
-  });
-  function retheme(){setSprites();if(!running)still();}
-  if(darkQ.addEventListener)darkQ.addEventListener("change",function(){
-    if(!document.documentElement.getAttribute("data-theme"))retheme();
-    syncThemeBtn();
-  });
-  document.addEventListener("themechange",retheme);
-  var rz=0;
-  addEventListener("resize",function(){
-    clearTimeout(rz);
-    rz=setTimeout(function(){if(running)build(true);else still();},150);
-  },{passive:true});
-  if(FINE){
-    addEventListener("pointermove",function(e){tx=e.clientX;ty=e.clientY;},{passive:true});
-    document.documentElement.addEventListener("pointerleave",function(){tx=-9999;ty=-9999;});
-    addEventListener("blur",function(){tx=-9999;ty=-9999;});
-  }
-  if(!RM&&!saveData){
-    addEventListener("pointerdown",function(e){
-      if(ripples.length>=2)ripples.shift();
-      ripples.push({x:e.clientX,y:e.clientY,t0:performance.now()});
-      start();
-    },{passive:true});
-  }
-})();
 
 document.getElementById("yr").textContent=new Date().getFullYear();
 </script>

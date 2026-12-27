@@ -83,7 +83,7 @@ document.querySelector('meta[name="theme-color"]').setAttribute("content",t==="d
   
   
   --s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:24px;--s6:32px;
-  --s7:48px;--s8:64px;--s9:80px;
+  --s7:48px;--s8:64px;
   --gutter:clamp(16px,4vw,24px);
   --r-s:12px;--r-m:18px;--r-l:24px;--r-pill:999px;
 }
@@ -94,7 +94,6 @@ document.querySelector('meta[name="theme-color"]').setAttribute("content",t==="d
   --line:#ddd0f6;--chip:#f0e9fd;
   --accent:#7c3aed;--accent-text:#6d28d9;--accent-ink:#fff;
   --nav-bg:#ffffff;
-  --icon-shadow:rgba(76,29,149,.28);
   --glass:#ffffff;--glass-strong:#ffffff;
   --glass-soft:#faf8fe;--glass-edge:#ddd0f6;
   --glass-hi:#ffffff;
@@ -117,7 +116,6 @@ document.querySelector('meta[name="theme-color"]').setAttribute("content",t==="d
   --line:#382a5e;--chip:#261b45;
   --accent:#a855f7;--accent-text:#d8b4fe;--accent-ink:#160a2e;
   --nav-bg:#1d1536;
-  --icon-shadow:rgba(0,0,0,.45);
   --glass:#1a1230;--glass-strong:#211741;
   --glass-soft:#150e28;--glass-edge:#382a5e;
   --glass-hi:rgba(255,255,255,.14);
@@ -508,8 +506,8 @@ background:linear-gradient(165deg,color-mix(in srgb,var(--a) 13%,var(--panel)),v
    every spare pixel of the list-height box */
 .show-shot{flex:1 1 auto;min-height:0;display:block;overflow:hidden;
   border:1px solid var(--glass-edge);border-radius:var(--r-m);
-  box-shadow:inset 0 1px 0 var(--glass-hi),0 12px 24px -16px rgba(23,10,46,.45)}
-.show-shot{background:linear-gradient(165deg,
+  box-shadow:inset 0 1px 0 var(--glass-hi),0 12px 24px -16px rgba(23,10,46,.45);
+  background:linear-gradient(165deg,
     color-mix(in srgb,var(--a) 18%,transparent),transparent 72%),var(--glass-soft)}
 .show-shot img{display:block;width:100%;height:100%;object-fit:cover;
   object-position:top center}
@@ -522,9 +520,8 @@ background:linear-gradient(165deg,color-mix(in srgb,var(--a) 13%,var(--panel)),v
 .show-shot-empty .mark{width:64px}
 .show-shot-empty b{font-size:var(--t-title);letter-spacing:-.02em;line-height:28px}
 .show-shot-empty span{color:var(--muted);font-size:var(--t-small);font-weight:600;line-height:20px}
-.show-feats{list-style:none;margin:0;padding:0;display:grid;
+.show-feats{flex:none;list-style:none;margin:0;padding:0;display:grid;
   grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s2)}
-.show-feats{flex:none}
 .show-feats li{display:flex;align-items:center;gap:6px;height:58px;overflow:hidden;
   padding:10px var(--s3);border:1px solid var(--glass-edge);
   border-radius:var(--r-s);background:var(--chip);
@@ -706,24 +703,40 @@ html:not(.js) .app-page{display:block}
   line-height:20px;text-decoration:none}
 .back-home:hover{border-color:var(--accent)}
 .page-path{color:var(--muted);font-size:var(--t-caption);font-weight:600;line-height:18px}
-.page-hero{display:grid;grid-template-columns:auto minmax(0,1fr);gap:var(--s6);align-items:center;
-  padding:var(--s5);border:1px solid color-mix(in srgb,var(--glow) 34%,var(--glass-edge));
+/* page hero — one standard header for every app and pack page:
+   row 1 icon + title on one axis, row 2 description full measure,
+   row 3 meta chips left and actions right on one baseline, edges
+   aligned with the panel. No floating icon, no dead right side. */
+.page-hero{display:grid;grid-template-columns:auto minmax(0,1fr) auto;
+  column-gap:var(--s5);row-gap:var(--s4);align-items:center;
+  padding:var(--s6);border:1px solid color-mix(in srgb,var(--glow) 34%,var(--glass-edge));
   border-radius:var(--r-l);overflow:hidden;
 background:linear-gradient(165deg,color-mix(in srgb,var(--glow) 12%,var(--panel)),var(--panel) 72%);
   box-shadow:var(--glass-shadow)}
-.page-hero .mark{width:112px;box-shadow:0 20px 40px -20px color-mix(in srgb,var(--glow) 50%,transparent),0 10px 20px -10px rgba(23,10,46,.4)}
-.page-hero h2{font-size:clamp(30px,4.4vw,36px)}
-.page-hero h2:focus{outline:none}
-.page-desc{margin:var(--s3) 0 0;max-width:52ch;color:var(--muted);font-size:var(--t-lead);line-height:28px}
-.page-meta{display:flex;flex-wrap:wrap;gap:var(--s2);margin-top:var(--s4)}
+.page-hero>div{display:contents}
+.page-hero .mark{grid-column:1;grid-row:1;width:80px;
+  box-shadow:0 16px 32px -16px color-mix(in srgb,var(--glow) 55%,transparent),0 8px 16px -8px rgba(23,10,46,.4)}
+.page-hero h2{grid-column:2/-1;grid-row:1;justify-self:start;min-width:0;
+  font-size:clamp(30px,4.4vw,36px);line-height:1.1}
+/* the title takes programmatic focus on route change — it is a
+   heading, not a control, so no focus plate around it */
+.page-hero h2:focus,.page-hero h2:focus-visible{outline:none;box-shadow:none}
+.page-desc{grid-column:1/-1;grid-row:2;margin:0;max-width:72ch;
+  color:var(--muted);font-size:var(--t-lead);line-height:28px}
+.page-meta{grid-column:1/3;grid-row:3;display:flex;flex-wrap:wrap;gap:var(--s2);margin:0}
 .page-meta .ver{font-size:var(--t-caption)}
-.page-cta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s3);width:min(100%,364px);margin-top:var(--s5)}
-.page-feats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s4);margin:var(--s4) 0 0;padding:0;list-style:none}
-.page-feats li{border:1px solid var(--glass-edge);border-radius:var(--r-m);padding:var(--s5);
-  background:var(--glass);
-  box-shadow:var(--glass-shadow);
-  font-size:var(--t-body);font-weight:600;line-height:24px}
-.page-feats svg{display:block;width:22px;height:22px;color:var(--glow,var(--accent));margin-bottom:var(--s3)}
+.page-cta{grid-column:3;grid-row:3;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:var(--s3);width:320px;margin:0}
+.page-cta .btn:only-child{grid-column:1/-1}
+@media (max-width:1024px){
+  .page-meta{grid-column:1/-1}
+  .page-cta{grid-column:1/-1;grid-row:4;width:100%}
+}
+/* pack cards open their page on tap; platform buttons stay tappable */
+#modpacks .card{cursor:pointer}
+.card-open{position:absolute;inset:0;z-index:1;border-radius:inherit}
+.card-open:focus-visible{outline:2px solid var(--glow,var(--accent));outline-offset:3px}
+#modpacks .card .go-row{position:relative;z-index:2}
 .page-cols{display:grid;grid-template-columns:1fr 1fr;gap:var(--s4);margin-top:var(--s4)}
 .page-box{border:1px solid var(--glass-edge);border-radius:var(--r-m);padding:var(--s5);
   background:var(--glass);
@@ -748,12 +761,11 @@ background:linear-gradient(165deg,color-mix(in srgb,var(--glow) 12%,var(--panel)
 .show-ctas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s3);
   width:100%;margin:0}
 .show-inner .show-ctas .btn{margin-top:0;min-width:0;padding:0 var(--s3);font-size:var(--t-small);white-space:nowrap}
-@media (max-width:900px){.page-feats{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:640px){
-  .page-hero{grid-template-columns:1fr;justify-items:start;gap:var(--s5);padding:var(--s5)}
-  .page-hero .mark{width:96px}
+  .page-hero{column-gap:var(--s4);padding:var(--s5)}
+  .page-hero .mark{width:64px}
+  .page-hero h2{font-size:28px}
   .page-cols{grid-template-columns:1fr}
-  .page-feats{grid-template-columns:1fr;gap:var(--s3)}
   .page-cta{width:100%}
   .row-dl,.row-open{width:44px;height:44px}
   .row-main{gap:var(--s2);padding:10px var(--s3)}
@@ -1003,7 +1015,7 @@ background:color-mix(in srgb,var(--glow) 7%,var(--panel))}
 nav a,.icon-btn,.btn,.shelf-grid a,.search-open,.app-row,.row-dl,.row-open,
 .card,.card .go,.card .cat,.card .ver,.link-card,.fcol a,.foot-base a,
 .back-home,.other-grid a,.faq summary,.showcase,.show-feats li::before,
-#res a,.page-feats li,.feat-grid li,.faq{
+#res a,.feat-grid li,.faq{
   transition:color .28s var(--ease),background-color .3s var(--ease),
     border-color .34s var(--ease)}
 .card,.link-card,.btn,.other-grid a{
@@ -1107,6 +1119,138 @@ nav .wrap{transition:box-shadow .45s var(--ease)}
   .row-more{display:block}
   .foot-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
+
+/* platform buttons — NEUTRAL at rest, brand only while lit.
+   Modrinth green / CurseForge orange never paint the resting
+   button: at rest every platform button is the same quiet chip
+   as the other buttons (glass fill, hairline border, ink text,
+   no coloured shadow). Hovering, focusing or pressing the
+   button itself lights it: the brand gradient crossfades in on
+   ::after, text and border crossfade to the brand ink/edge, and
+   a layered brand glow blooms around it — box-shadow fading on
+   the element plus a halo pseudo fading/scaling on page buttons.
+   Everything runs on one ~.42s ease, in and out, so the glow
+   arrives and leaves smoothly, never snaps. Hovering the card
+   alone lights nothing: only the button under the pointer.
+   Fixed geometry: no size or position change in any state. */
+.btn[href*="modrinth.com"],#modpacks .card .go.go[href*="modrinth.com"]{
+  --brand:#1bd96a;--brand-hi:#3ce884;--brand-lo:#14b857;
+  --brand-edge:#0e9f4c;--brand-ink:#052e16}
+.btn[href*="curseforge.com"],#modpacks .card .go.go[href*="curseforge.com"]{
+  --brand:#f16436;--brand-hi:#f97a45;--brand-lo:#d94f22;
+  --brand-edge:#c2431a;--brand-ink:#fff}
+/* resting: neutral, identical to the plain buttons beside them */
+.btn[href*="modrinth.com"],.btn[href*="curseforge.com"],
+#modpacks .card .go.go[href*="modrinth.com"],
+#modpacks .card .go.go[href*="curseforge.com"]{
+  isolation:isolate;color:var(--ink);border-color:var(--glass-edge);
+  transition:color .34s var(--ease),background-color .34s var(--ease),
+    border-color .4s var(--ease),transform .34s var(--ease-spring),
+    box-shadow .44s var(--ease)}
+.btn[href*="modrinth.com"],.btn[href*="curseforge.com"]{
+  background:var(--glass-strong);
+  box-shadow:inset 0 1px 0 var(--glass-hi),
+    0 10px 26px -18px rgba(23,10,46,.5)}
+#modpacks .card .go.go[href*="modrinth.com"],
+#modpacks .card .go.go[href*="curseforge.com"]{
+  background:transparent;box-shadow:none}
+/* brand fill layer: hidden at rest, crossfades in when lit */
+.btn[href*="modrinth.com"]::after,.btn[href*="curseforge.com"]::after,
+#modpacks .card .go.go[href*="modrinth.com"]::after,
+#modpacks .card .go.go[href*="curseforge.com"]::after{
+  content:"";position:absolute;inset:0;border-radius:inherit;
+  pointer-events:none;z-index:-1;opacity:0;
+  transition:opacity .42s var(--ease);
+  background:linear-gradient(180deg,var(--brand-hi),
+    var(--brand) 55%,var(--brand-lo));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.45)}
+/* page buttons: outer brand halo on ::before, blooms as it fades */
+.btn[href*="modrinth.com"]::before,.btn[href*="curseforge.com"]::before{
+  content:"";position:absolute;inset:0;border-radius:inherit;
+  pointer-events:none;z-index:-1;opacity:0;transform:scale(.96);
+  transition:opacity .44s var(--ease),transform .44s var(--ease);
+  box-shadow:0 16px 34px -14px color-mix(in srgb,var(--brand) 80%,transparent),
+    0 0 26px -5px color-mix(in srgb,var(--brand) 65%,transparent),
+    0 0 54px -14px color-mix(in srgb,var(--brand) 45%,transparent)}
+/* card hover/focus alone lights no button — only the button itself.
+   Same rule for the Hermes Download button, so the row is uniform. */
+#modpacks .card:hover .go,#modpacks .card:focus-within .go,
+#modpacks .card:active .go{background:transparent;color:var(--ink);
+  border-color:var(--glass-edge)}
+#modpacks .card:hover .go::after,#modpacks .card:focus-within .go::after,
+#modpacks .card:active .go::after{opacity:0}
+/* lit: focus and press (every input), hover added below */
+.btn[href*="modrinth.com"]:focus-visible,.btn[href*="curseforge.com"]:focus-visible,
+.btn[href*="modrinth.com"]:active,.btn[href*="curseforge.com"]:active,
+#modpacks .card .go.go[href*="modrinth.com"]:focus-visible,
+#modpacks .card .go.go[href*="curseforge.com"]:focus-visible,
+#modpacks .card .go.go[href*="modrinth.com"]:active,
+#modpacks .card .go.go[href*="curseforge.com"]:active{
+  color:var(--brand-ink);border-color:var(--brand-edge);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.45),
+    0 12px 28px -12px color-mix(in srgb,var(--brand) 80%,transparent),
+    0 0 22px -5px color-mix(in srgb,var(--brand) 62%,transparent),
+    0 0 48px -14px color-mix(in srgb,var(--brand) 44%,transparent)}
+.btn[href*="modrinth.com"]:focus-visible::after,
+.btn[href*="curseforge.com"]:focus-visible::after,
+.btn[href*="modrinth.com"]:active::after,
+.btn[href*="curseforge.com"]:active::after,
+#modpacks .card .go.go[href*="modrinth.com"]:focus-visible::after,
+#modpacks .card .go.go[href*="curseforge.com"]:focus-visible::after,
+#modpacks .card .go.go[href*="modrinth.com"]:active::after,
+#modpacks .card .go.go[href*="curseforge.com"]:active::after{opacity:1}
+.btn[href*="modrinth.com"]:focus-visible::before,
+.btn[href*="curseforge.com"]:focus-visible::before,
+.btn[href*="modrinth.com"]:active::before,
+.btn[href*="curseforge.com"]:active::before{opacity:1;transform:scale(1)}
+/* keyboard focus ring in the brand colour, not purple */
+.btn[href*="modrinth.com"]:focus-visible,
+.btn[href*="curseforge.com"]:focus-visible,
+#modpacks .card .go.go[href*="modrinth.com"]:focus-visible,
+#modpacks .card .go.go[href*="curseforge.com"]:focus-visible{
+  outline-color:var(--brand)}
+/* Hermes Download: pack glow, own hover/focus/press only */
+#modpacks .card .go:focus-visible,#modpacks .card .go:active{
+  color:#fff;border-color:var(--glow)}
+#modpacks .card .go:focus-visible::after,
+#modpacks .card .go:active::after{opacity:1}
+@media (hover:hover) and (pointer:fine){
+  .btn[href*="modrinth.com"]:hover,.btn[href*="curseforge.com"]:hover,
+  #modpacks .card .go.go[href*="modrinth.com"]:hover,
+  #modpacks .card .go.go[href*="curseforge.com"]:hover{
+    color:var(--brand-ink);border-color:var(--brand-edge);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.45),
+      0 12px 28px -12px color-mix(in srgb,var(--brand) 80%,transparent),
+      0 0 22px -5px color-mix(in srgb,var(--brand) 62%,transparent),
+      0 0 48px -14px color-mix(in srgb,var(--brand) 44%,transparent)}
+  .btn[href*="modrinth.com"]:hover::after,
+  .btn[href*="curseforge.com"]:hover::after,
+  #modpacks .card .go.go[href*="modrinth.com"]:hover::after,
+  #modpacks .card .go.go[href*="curseforge.com"]:hover::after{opacity:1}
+  .btn[href*="modrinth.com"]:hover::before,
+  .btn[href*="curseforge.com"]:hover::before{opacity:1;transform:scale(1)}
+  #modpacks .card .go:hover{color:#fff;border-color:var(--glow)}
+  #modpacks .card .go:hover::after{opacity:1}
+  /* platform text/border win over the generic Download rule above */
+  #modpacks .card .go.go[href*="modrinth.com"]:hover,
+  #modpacks .card .go.go[href*="curseforge.com"]:hover{
+    color:var(--brand-ink);border-color:var(--brand-edge)}
+}
+@media (prefers-reduced-motion:reduce){
+  .btn[href*="modrinth.com"],.btn[href*="curseforge.com"],
+  #modpacks .card .go.go[href*="modrinth.com"],
+  #modpacks .card .go.go[href*="curseforge.com"],
+  .btn[href*="modrinth.com"]::before,.btn[href*="curseforge.com"]::before,
+  .btn[href*="modrinth.com"]::after,.btn[href*="curseforge.com"]::after,
+  #modpacks .card .go.go[href*="modrinth.com"]::after,
+  #modpacks .card .go.go[href*="curseforge.com"]::after{transition:none}
+}
+@media print{
+  .btn[href*="modrinth.com"]::before,.btn[href*="curseforge.com"]::before,
+  .btn[href*="modrinth.com"]::after,.btn[href*="curseforge.com"]::after,
+  #modpacks .card .go.go[href*="modrinth.com"]::after,
+  #modpacks .card .go.go[href*="curseforge.com"]::after{display:none}
+}
 </style>
 </head>
 <body>
@@ -1146,7 +1290,7 @@ nav .wrap{transition:box-shadow .45s var(--ease)}
     <div class="shelf fade" style="--i:2">
       <div class="shelf-head"><b>Windows apps</b><span><span class="live-dot" aria-hidden="true"></span>7 · portable</span></div>
       <div class="shelf-grid">
-        <a href="#/folio" style="--glow:#f97316;--i:0" aria-label="Open the Folio page"><span class="mark" aria-hidden="true"><img src="assets/icons/folio.webp" width="192" height="192" alt="" fetchpriority="high"></span><span class="lbl">Folio</span></a>
+        <a href="#/folio" style="--glow:#f97316;--i:0" aria-label="Open the Folio page"><span class="mark" aria-hidden="true"><img src="assets/icons/folio.webp" width="192" height="192" alt="" decoding="async"></span><span class="lbl">Folio</span></a>
         <a href="#/aethervault" style="--glow:#a855f7;--i:1" aria-label="Open the AetherVault page"><span class="mark" aria-hidden="true"><img src="assets/icons/aethervault.webp" width="192" height="192" alt=""></span><span class="lbl">AetherVault</span></a>
         <a href="#/pico" style="--glow:#2dd4bf;--i:2" aria-label="Open the Pico page"><span class="mark" aria-hidden="true"><img src="assets/icons/pico.webp" width="192" height="192" alt=""></span><span class="lbl">Pico</span></a>
         <a href="#/airo" style="--glow:#8b5cf6;--i:3" aria-label="Open the Airo page"><span class="mark" aria-hidden="true"><img src="assets/icons/airo.webp" width="192" height="192" alt=""></span><span class="lbl">Airo</span></a>
@@ -1249,29 +1393,29 @@ nav .wrap{transition:box-shadow .45s var(--ease)}
 </section>
 
 <section id="modpacks">
-  <div class="sec-head reveal"><h2>Minecraft modpacks &amp; mods</h2><p class="sub">Five packs, five jobs — pure optimization, full visuals, SkyBlock, and the old Forge versions. Plus one small mod. On Modrinth and CurseForge where each pack lives.</p></div>
+  <div class="sec-head reveal"><h2>Minecraft modpacks &amp; mods</h2><p class="sub">Five packs, five jobs — pure optimization, full visuals, SkyBlock, and the old Forge versions. Plus one small mod. Tap a pack to preview it — downloads on Modrinth and CurseForge where each pack lives.</p></div>
   <div class="grid" id="packGrid">
-    <article class="card" id="app-vulkgod" style="--i:0;--glow:#f43f5e" data-name="VulkGod" data-cat="Minecraft modpack" data-search="vulkgod modpack minecraft optimization vulkan renderer performance no shaders modrinth curseforge">
+    <article class="card" id="app-vulkgod" style="--i:0;--glow:#f43f5e" data-name="VulkGod" data-cat="Minecraft modpack" data-search="vulkgod modpack minecraft optimization vulkan renderer performance no shaders modrinth curseforge"><a class="card-open" href="#/vulkgod" aria-label="Open the VulkGod page"></a>
       <div class="card-top"><div class="mark" aria-hidden="true"><img src="assets/icons/vulkgod.webp" width="64" height="64" alt="" loading="lazy" decoding="async"></div><span class="ver mono">Modpack</span></div>
       <h3>VulkGod</h3><div class="cat">Minecraft modpack</div><p>Optimization only — Minecraft on the built-in Vulkan renderer. No shaders, no content, nothing else changed.</p>
       <div class="go-row"><a class="go" href="https://modrinth.com/modpack/vulkgod" target="_blank" rel="noopener" aria-label="Get VulkGod on Modrinth">Modrinth <svg aria-hidden="true"><use href="#i-ext"/></svg></a><a class="go" href="https://www.curseforge.com/minecraft/modpacks/vulkgod" target="_blank" rel="noopener" aria-label="Get VulkGod on CurseForge">CurseForge <svg aria-hidden="true"><use href="#i-ext"/></svg></a></div></article>
-    <article class="card" id="app-project-quality" style="--i:1;--glow:#ec4899" data-name="Project Quality" data-cat="Minecraft modpack" data-search="project quality modpack minecraft shaders textures visuals client-side fast modrinth curseforge">
+    <article class="card" id="app-project-quality" style="--i:1;--glow:#ec4899" data-name="Project Quality" data-cat="Minecraft modpack" data-search="project quality modpack minecraft shaders textures visuals client-side fast modrinth curseforge"><a class="card-open" href="#/project-quality" aria-label="Open the Project Quality page"></a>
       <div class="card-top"><div class="mark" aria-hidden="true"><img src="assets/icons/project-quality.webp" width="64" height="64" alt="" loading="lazy" decoding="async"></div><span class="ver mono">Modpack</span></div>
       <h3>Project Quality</h3><div class="cat">Minecraft modpack</div><p>Minecraft at its best — shaders, 64x textures and a full visual set, tuned before you press play and still fast.</p>
       <div class="go-row"><a class="go" href="https://modrinth.com/modpack/project-quality" target="_blank" rel="noopener" aria-label="Get Project Quality on Modrinth">Modrinth <svg aria-hidden="true"><use href="#i-ext"/></svg></a><a class="go" href="https://www.curseforge.com/minecraft/modpacks/project-quality-plus" target="_blank" rel="noopener" aria-label="Get Project Quality on CurseForge">CurseForge <svg aria-hidden="true"><use href="#i-ext"/></svg></a></div></article>
-    <article class="card" id="app-hypixel-skyblock-vulkan" style="--i:2;--glow:#d946ef" data-name="Hypixel Skyblock - Vulkan" data-cat="Minecraft modpack" data-search="hypixel skyblock vulkan modpack minecraft skyhanni skyblocker renderer modrinth">
+    <article class="card" id="app-hypixel-skyblock-vulkan" style="--i:2;--glow:#d946ef" data-name="Hypixel Skyblock - Vulkan" data-cat="Minecraft modpack" data-search="hypixel skyblock vulkan modpack minecraft skyhanni skyblocker renderer modrinth"><a class="card-open" href="#/hypixel-skyblock-vulkan" aria-label="Open the Hypixel Skyblock - Vulkan page"></a>
       <div class="card-top"><div class="mark" aria-hidden="true"><img src="assets/icons/hypixel-skyblock-vulkan.webp" width="64" height="64" alt="" loading="lazy" decoding="async"></div><span class="ver mono">Modpack</span></div>
       <h3>Hypixel Skyblock - Vulkan</h3><div class="cat">Minecraft modpack</div><p>SkyBlock on the built-in Vulkan renderer — the core SkyBlock mods, tuned so no two do the same job.</p>
       <div class="go-row"><a class="go" href="https://modrinth.com/modpack/hypixel-skyblock-vulkan" target="_blank" rel="noopener" aria-label="Get Hypixel Skyblock - Vulkan on Modrinth">Modrinth <svg aria-hidden="true"><use href="#i-ext"/></svg></a></div></article>
-    <article class="card" id="app-project-legacy" style="--i:3;--glow:#ef4444" data-name="Project Legacy" data-cat="Minecraft modpack" data-search="project legacy modpack minecraft forge 1.8.9 fps combat curseforge">
+    <article class="card" id="app-project-legacy" style="--i:3;--glow:#ef4444" data-name="Project Legacy" data-cat="Minecraft modpack" data-search="project legacy modpack minecraft forge 1.8.9 fps combat curseforge"><a class="card-open" href="#/project-legacy" aria-label="Open the Project Legacy page"></a>
       <div class="card-top"><div class="mark" aria-hidden="true"><img src="assets/icons/project-legacy.webp" width="64" height="64" alt="" loading="lazy" decoding="async"></div><span class="ver mono">Forge 1.8.9</span></div>
       <h3>Project Legacy</h3><div class="cat">Minecraft modpack</div><p>Forge 1.8.9, balanced — better FPS, cleaner looks, sharper combat. No new content, works on any server.</p>
       <div class="go-row"><a class="go" href="https://www.curseforge.com/minecraft/modpacks/project-legacy-plus" target="_blank" rel="noopener" aria-label="Get Project Legacy on CurseForge">CurseForge <svg aria-hidden="true"><use href="#i-ext"/></svg></a></div></article>
-    <article class="card" id="app-project-relic" style="--i:4;--glow:#f59e0b" data-name="Project Relic" data-cat="Minecraft modpack" data-search="project relic modpack minecraft forge 1.12.2 fps combat curseforge">
+    <article class="card" id="app-project-relic" style="--i:4;--glow:#f59e0b" data-name="Project Relic" data-cat="Minecraft modpack" data-search="project relic modpack minecraft forge 1.12.2 fps combat curseforge"><a class="card-open" href="#/project-relic" aria-label="Open the Project Relic page"></a>
       <div class="card-top"><div class="mark" aria-hidden="true"><img src="assets/icons/project-relic.webp" width="64" height="64" alt="" loading="lazy" decoding="async"></div><span class="ver mono">Forge 1.12.2</span></div>
       <h3>Project Relic</h3><div class="cat">Minecraft modpack</div><p>Forge 1.12.2, balanced — better FPS, cleaner looks, sharper combat. No new content, works on any server.</p>
       <div class="go-row"><a class="go" href="https://www.curseforge.com/minecraft/modpacks/project-relic-plus" target="_blank" rel="noopener" aria-label="Get Project Relic on CurseForge">CurseForge <svg aria-hidden="true"><use href="#i-ext"/></svg></a></div></article>
-    <article class="card" id="app-hermes" style="--i:5;--glow:#22d3ee" data-name="Hermes" data-cat="Fabric mod" data-ver="0.2.0" data-repo="Hermes" data-search="hermes mod fabric minecraft controlling in-game time 0.2.0 curseforge download">
+    <article class="card" id="app-hermes" style="--i:5;--glow:#22d3ee" data-name="Hermes" data-cat="Fabric mod" data-ver="0.2.0" data-repo="Hermes" data-search="hermes mod fabric minecraft controlling in-game time 0.2.0 curseforge download"><a class="card-open" href="#/hermes" aria-label="Open the Hermes page"></a>
       <div class="card-top"><div class="mark" aria-hidden="true"><img src="assets/icons/hermes.webp" width="64" height="64" alt="" loading="lazy" decoding="async"></div><span class="ver mono">0.2.0</span></div>
       <h3>Hermes</h3><div class="cat">Fabric mod</div><p>Fabric mod for controlling in-game time.</p>
       <div class="go-row"><a class="go" href="https://github.com/iK4w4/Hermes/releases" target="_blank" rel="noopener" aria-label="Download Hermes from GitHub">Download <svg aria-hidden="true"><use href="#i-dl"/></svg></a><a class="go" href="https://www.curseforge.com/minecraft/mc-mods/hermes-time" target="_blank" rel="noopener" aria-label="Get Hermes on CurseForge">CurseForge <svg aria-hidden="true"><use href="#i-ext"/></svg></a></div></article>
@@ -1525,6 +1669,156 @@ nav .wrap{transition:box-shadow .45s var(--ease)}
   <div class="page-others"><h3>Other apps</h3><div class="other-grid"><a href="#/folio" style="--glow:#f97316"><span class="mark" aria-hidden="true"><img src="assets/icons/folio.webp" width="36" height="36" alt="" loading="lazy" decoding="async"></span>Folio</a><a href="#/aethervault" style="--glow:#a855f7"><span class="mark" aria-hidden="true"><img src="assets/icons/aethervault.webp" width="36" height="36" alt="" loading="lazy" decoding="async"></span>AetherVault</a><a href="#/pico" style="--glow:#2dd4bf"><span class="mark" aria-hidden="true"><img src="assets/icons/pico.webp" width="36" height="36" alt="" loading="lazy" decoding="async"></span>Pico</a><a href="#/airo" style="--glow:#8b5cf6"><span class="mark" aria-hidden="true"><img src="assets/icons/airo.webp" width="36" height="36" alt="" loading="lazy" decoding="async"></span>Airo</a><a href="#/klick" style="--glow:#34d399"><span class="mark" aria-hidden="true"><img src="assets/icons/klick.webp" width="36" height="36" alt="" loading="lazy" decoding="async"></span>Klick</a><a href="#/aethermode" style="--glow:#38bdf8"><span class="mark" aria-hidden="true"><img src="assets/icons/aethermode.webp" width="36" height="36" alt="" loading="lazy" decoding="async"></span>AetherMode</a></div></div>
   <div class="page-top" style="margin:var(--s7) 0 0"><a class="back-home" href="#top">← Back to iK4w4 home</a></div>
 </section>
+
+<section class="app-page" id="page-vulkgod" data-slug="vulkgod" data-title="VulkGod — Vulkan Optimization Modpack for Minecraft | iK4w4" style="--glow:#f43f5e" hidden aria-labelledby="page-vulkgod-title">
+  <div class="page-top"><a class="back-home" href="#modpacks">← All modpacks</a><span class="page-path mono">ik4w4.github.io/vulkgod/</span></div>
+  <div class="page-hero">
+    <span class="mark" aria-hidden="true"><img src="assets/icons/vulkgod.webp" width="112" height="112" alt=""></span>
+    <div>
+      <h2 id="page-vulkgod-title" tabindex="-1">VulkGod</h2>
+      <p class="page-desc">Optimization only. Minecraft on the Vulkan renderer with every setting pre-tuned — no shaders in the plain edition, no new content, nothing else changed. Pick your Minecraft version and loader, install, play.</p>
+      <div class="page-meta"><span class="ver mono">Minecraft 26.3 – 26.4.1</span><span class="ver mono">Fabric · NeoForge · Forge</span><span class="ver mono">Plain + Shaders editions</span><span class="ver mono">Client-side only</span></div>
+      <div class="page-cta"><a class="btn primary" href="https://modrinth.com/modpack/vulkgod" target="_blank" rel="noopener" aria-label="Get VulkGod on Modrinth">Modrinth <svg aria-hidden="true"><use href="#i-ext"/></svg></a><a class="btn" href="https://www.curseforge.com/minecraft/modpacks/vulkgod" target="_blank" rel="noopener" aria-label="Get VulkGod on CurseForge">CurseForge <svg aria-hidden="true"><use href="#i-ext"/></svg></a></div>
+    </div>
+  </div>
+  <div class="page-sec"><h3>Features</h3><ul class="feat-grid"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5 9.5 17.5 19.5 6.5"/></svg><span><b>Vulkan renderer</b><span>The whole point: Minecraft rendered through Vulkan for smoother, steadier frame times.</span></span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5 9.5 17.5 19.5 6.5"/></svg><span><b>Optimization only</b><span>No content mods, no gameplay changes. Vanilla stays vanilla — just faster.</span></span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5 9.5 17.5 19.5 6.5"/></svg><span><b>One mod per job</b><span>Zero overlapping mods. Every feature has exactly one owner, so nothing fights.</span></span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5 9.5 17.5 19.5 6.5"/></svg><span><b>Settings pre-done</b><span>Configs are tuned before you press play. No setup screens, no guesswork.</span></span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5 9.5 17.5 19.5 6.5"/></svg><span><b>Shaders when you want them</b><span>Plain for pure FPS, or +Shaders Low / High — High is tuned to look great and stay fast, not maxed for its own sake.</span></span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5 9.5 17.5 19.5 6.5"/></svg><span><b>Smooth lighting stays on</b><span>Even the Low shader edition keeps smooth lighting and cloud shadows. Light is never gutted for FPS.</span></span></li></ul></div>
+  <div class="page-cols">
+    <div class="page-box"><h3>Versions &amp; editions</h3><ul class="plain-list"><li>26.4.1 — Fabric 5.1.5 · NeoForge 5.1.2 · Forge 5.0.6 (beta, still missing a few mods)</li><li>26.4 — Fabric 5.1.4 · NeoForge 5.1.1 · Forge 5.0.4 (beta)</li><li>26.3 — 4.1.5 Fabric and NeoForge, each as plain, +Shaders-Low and +Shaders-High</li><li>Older Minecraft versions stay on Modrinth and CurseForge — pick the file that matches your version and loader.</li></ul></div>
+    <div class="page-box"><h3>Install</h3><ol class="steps"><li>Open VulkGod on Modrinth or CurseForge and pick your Minecraft version, loader and edition.</li><li>Install it as a new profile in your launcher — updating an old profile keeps its old options and config.</li><li>Press play. Everything is already tuned; change nothing unless you want to.</li></ol></div>
+  </div>
+  <div class="page-sec"><h3>Questions</h3><div class="faq-list"><details class="faq"><summary>Plain or +Shaders?</summary><p>Plain is pure optimization and the fastest. +Shaders-Low adds shader looks with a small cost; +Shaders-High is the pretty one, tuned for good FPS instead of maximum settings.</p></details><details class="faq"><summary>Does it change gameplay?</summary><p>No. No new blocks, items or mechanics — it is client-side optimization only, so it works in singleplayer and on servers.</p></details><details class="faq"><summary>Why install as a new profile?</summary><p>Launchers keep your old options and config when you update a profile in place, which quietly undoes the tuning. A fresh profile gets the pack exactly as tuned.</p></details><details class="faq"><summary>Forge is marked beta — why?</summary><p>A complete edition is a release; beta only means some mods have not updated to that Minecraft version yet. It still runs — it is just not the full set.</p></details></div></div>
+  <div class="page-cols">
+    <div class="page-box"><h3>Support</h3><p>Questions or bugs: <a href="https://t.me/AskKawaBot" target="_blank" rel="noopener">@AskKawaBot on Telegram</a>. Downloads live on <a href="https://modrinth.com/modpack/vulkgod" target="_blank" rel="noopener">Modrinth</a> and <a href="https://www.curseforge.com/minecraft/modpacks/vulkgod" target="_blank" rel="noopener">CurseForge</a>.</p></div>
+    <div class="page-box"><h3>How packs are made</h3><p>One mod per job, zero overlap, every config pre-done. A complete edition is a release — beta or alpha only while mods are still catching up to a new Minecraft version.</p></div>
+  </div>
+  <div class="page-others"><h3>Other modpacks &amp; mods</h3><div class="other-grid"><a href="#/project-quality" style="--glow:#ec4899"><span class="mark" aria-hidden="true"><img src="assets/icons/project-quality.webp" width="36" height="36" alt="" loading="lazy" decoding="async"></span>Project Quality</a><a href="#/hypixel-skyblock-vulkan" style="--glow:#d946ef"><span class="mark" aria-hidden="true"><img src="assets/icons/hypixel-skyblock-vulkan.webp" width="36" height="36" alt="" loading="lazy" decoding="async"></span>Hypixel Skyblock - Vulkan</a><a href="#/project-legacy" style="--glow:#ef4444"><span class="mark" aria-hidden="true"><img src="assets/icons/project-legacy.webp" width="36" height="36" alt="" loading="lazy" decoding="async"></span>Project Legacy</a><a href="#/project-relic" style="--glow:#f59e0b"><span class="mark" aria-hidden="true"><img src="assets/icons/project-relic.webp" width="36" height="36" alt="" loading="lazy" decoding="async"></span>Project Relic</a><a href="#/hermes" style="--glow:#22d3ee"><span class="mark" aria-hidden="true"><img src="assets/icons/hermes.webp" width="36" height="36" alt="" loading="lazy" decoding="async"></span>Hermes</a></div></div>
+  <div class="page-top" style="margin:var(--s7) 0 0"><a class="back-home" href="#top">← Back to iK4w4 home</a></div>
+</section>
+
+<section class="app-page" id="page-project-quality" data-slug="project-quality" data-title="Project Quality — Shaders & Visuals Modpack for Minecraft | iK4w4" style="--glow:#ec4899" hidden aria-labelledby="page-project-quality-title">
+  <div class="page-top"><a class="back-home" href="#modpacks">← All modpacks</a><span class="page-path mono">ik4w4.github.io/project-quality/</span></div>
+  <div class="page-hero">
+    <span class="mark" aria-hidden="true"><img src="assets/icons/project-quality.webp" width="112" height="112" alt=""></span>
+    <div>
+      <h2 id="page-project-quality-title" tabindex="-1">Project Quality</h2>
+      <p class="page-desc">Minecraft at its best: shaders, 64x textures and a full visual set, tuned before you press play and still fast. Fully client-side, for Minecraft 1.20.1 all the way to 26.4.1.</p>
+      <div class="page-meta"><span class="ver mono">Minecraft 1.20.1 – 26.4.1</span><span class="ver mono">Fabric · NeoForge · Forge</span><span class="ver mono">Shaders + 64x textures</span><span class="ver mono">Client-side only</span></div>
+      <div class="page-cta"><a class="btn primary" href="https://modrinth.com/modpack/project-quality" target="_blank" rel="noopener" aria-label="Get Project Quality on Modrinth">Modrinth <svg aria-hidden="true"><use href="#i-ext"/></svg></a><a class="btn" href="https://www.curseforge.com/minecraft/modpacks/project-quality-plus" target="_blank" rel="noopener" aria-label="Get Project Quality on CurseForge">CurseForge <svg aria-hidden="true"><use href="#i-ext"/></svg></a></div>
+    </div>
+  </div>
+  <div class="page-sec"><h3>Features</h3><ul class="feat-grid"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5 9.5 17.5 19.5 6.5"/></svg><span><b>Shaders, tuned</b><span>Iris with Complementary shaders, matched to Sodium and configured for looks and FPS together — never maxed blindly.</span></span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5 9.5 17.5 19.5 6.5"/></svg><span><b>64x textures</b><span>Faithful 64x keeps the vanilla look, just sharper at every distance.</span></span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5 9.5 17.5 19.5 6.5"/></svg><span><b>Fresh Animations</b><span>Mobs and blocks move like they always should have.</span></span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5 9.5 17.5 19.5 6.5"/></svg><span><b>Full visual set</b><span>Lighting, particles, capes, crosshair and the small details — one owner per job, zero overlap.</span></span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5 9.5 17.5 19.5 6.5"/></svg><span><b>Still fast</b><span>Performance mods underneath everything, so the visuals do not cost you the frame rate.</span></span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5 9.5 17.5 19.5 6.5"/></svg><span><b>Every version covered</b><span>Editions from Minecraft 1.20.1 to 26.4.1 across Fabric, NeoForge and Forge.</span></span></li></ul></div>
+  <div class="page-cols">
+    <div class="page-box"><h3>Versions &amp; editions</h3><ul class="plain-list"><li>26.4.1 — Fabric and NeoForge 3.1.1 (alpha while mods catch up)</li><li>26.4 — Fabric 3.0.8 · NeoForge 3.0.7 (alpha)</li><li>26.3 — Fabric 2.2.5 · NeoForge 2.2.4 · Forge 2.2.3</li><li>1.20.1 – 26.2 — full edition lines on Modrinth and CurseForge (as Project Quality+ there).</li></ul></div>
+    <div class="page-box"><h3>Install</h3><ol class="steps"><li>Open Project Quality on Modrinth (Project Quality+ on CurseForge) and pick your Minecraft version and loader.</li><li>Install it as a new profile — updating an old profile keeps its old options and config.</li><li>Press play. Shaders and textures are already on and tuned.</li></ol></div>
+  </div>
+  <div class="page-sec"><h3>Questions</h3><div class="faq-list"><details class="faq"><summary>Will it run on my PC?</summary><p>It is built to stay fast: performance mods under the visuals and shader settings chosen for good FPS, not maximum. If needed, lower the shader profile in Iris settings.</p></details><details class="faq"><summary>Does the server need it too?</summary><p>No — fully client-side. Join any server; only your screen changes.</p></details><details class="faq"><summary>Why is Forge different?</summary><p>Forge has no Sodium or Iris, so Forge editions honestly skip shaders and lean on the rest of the visual set. Fabric and NeoForge get the full look.</p></details><details class="faq"><summary>Why alpha on the newest versions?</summary><p>Alpha means some visual mods have not updated to that Minecraft version yet. The pack runs; missing pieces return as they update.</p></details></div></div>
+  <div class="page-cols">
+    <div class="page-box"><h3>Support</h3><p>Questions or bugs: <a href="https://t.me/AskKawaBot" target="_blank" rel="noopener">@AskKawaBot on Telegram</a>. Downloads live on <a href="https://modrinth.com/modpack/project-quality" target="_blank" rel="noopener">Modrinth</a> and <a href="https://www.curseforge.com/minecraft/modpacks/project-quality-plus" target="_blank" rel="noopener">CurseForge</a>.</p></div>
+    <div class="page-box"><h3>How packs are made</h3><p>One mod per job, zero overlap, every config pre-done. A complete edition is a release — beta or alpha only while mods are still catching up to a new Minecraft version.</p></div>
+  </div>
+  <div class="page-others"><h3>Other modpacks &amp; mods</h3><div class="other-grid"><a href="#/vulkgod" style="--glow:#f43f5e"><span class="mark" aria-hidden="true"><img src="assets/icons/vulkgod.webp" width="36" height="36" alt="" loading="lazy" decoding="async"></span>VulkGod</a><a href="#/hypixel-skyblock-vulkan" style="--glow:#d946ef"><span class="mark" aria-hidden="true"><img src="assets/icons/hypixel-skyblock-vulkan.webp" width="36" height="36" alt="" loading="lazy" decoding="async"></span>Hypixel Skyblock - Vulkan</a><a href="#/project-legacy" style="--glow:#ef4444"><span class="mark" aria-hidden="true"><img src="assets/icons/project-legacy.webp" width="36" height="36" alt="" loading="lazy" decoding="async"></span>Project Legacy</a><a href="#/project-relic" style="--glow:#f59e0b"><span class="mark" aria-hidden="true"><img src="assets/icons/project-relic.webp" width="36" height="36" alt="" loading="lazy" decoding="async"></span>Project Relic</a><a href="#/hermes" style="--glow:#22d3ee"><span class="mark" aria-hidden="true"><img src="assets/icons/hermes.webp" width="36" height="36" alt="" loading="lazy" decoding="async"></span>Hermes</a></div></div>
+  <div class="page-top" style="margin:var(--s7) 0 0"><a class="back-home" href="#top">← Back to iK4w4 home</a></div>
+</section>
+
+<section class="app-page" id="page-hypixel-skyblock-vulkan" data-slug="hypixel-skyblock-vulkan" data-title="Hypixel Skyblock - Vulkan — SkyBlock Modpack for Minecraft | iK4w4" style="--glow:#d946ef" hidden aria-labelledby="page-hypixel-skyblock-vulkan-title">
+  <div class="page-top"><a class="back-home" href="#modpacks">← All modpacks</a><span class="page-path mono">ik4w4.github.io/hypixel-skyblock-vulkan/</span></div>
+  <div class="page-hero">
+    <span class="mark" aria-hidden="true"><img src="assets/icons/hypixel-skyblock-vulkan.webp" width="112" height="112" alt=""></span>
+    <div>
+      <h2 id="page-hypixel-skyblock-vulkan-title" tabindex="-1">Hypixel Skyblock - Vulkan</h2>
+      <p class="page-desc">SkyBlock on the Vulkan renderer: the core SkyBlock mods, tuned so no two do the same job, with editions matched to your screen — 1080p, 1440p or 4K.</p>
+      <div class="page-meta"><span class="ver mono">Minecraft 26.2 – 26.3</span><span class="ver mono">Fabric</span><span class="ver mono">1080p · 1440p · 4K editions</span><span class="ver mono">Modrinth</span></div>
+      <div class="page-cta"><a class="btn primary" href="https://modrinth.com/modpack/hypixel-skyblock-vulkan" target="_blank" rel="noopener" aria-label="Get Hypixel Skyblock - Vulkan on Modrinth">Modrinth <svg aria-hidden="true"><use href="#i-ext"/></svg></a></div>
+    </div>
+  </div>
+  <div class="page-sec"><h3>Features</h3><ul class="feat-grid"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5 9.5 17.5 19.5 6.5"/></svg><span><b>Vulkan renderer</b><span>SkyBlock rendered through Vulkan for steadier frames in busy hubs and dungeons.</span></span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5 9.5 17.5 19.5 6.5"/></svg><span><b>Core SkyBlock mods</b><span>SkyHanni, Skyblocker, NoFrills and friends — the set you actually need, nothing duplicated.</span></span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5 9.5 17.5 19.5 6.5"/></svg><span><b>One owner per feature</b><span>Overlapping features are decided once and configured, so overlays never stack on each other.</span></span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5 9.5 17.5 19.5 6.5"/></svg><span><b>Matched to your screen</b><span>1080p, 1440p and 4K editions differ only in resolution tuning: GUI scale, overlay size, FPS cap and render distance.</span></span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5 9.5 17.5 19.5 6.5"/></svg><span><b>Shaders edition</b><span>+Shaders adds the shader look on 26.3 while keeping the same mods and features.</span></span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5 9.5 17.5 19.5 6.5"/></svg><span><b>Settings pre-done</b><span>Configs ship tuned. Install and play SkyBlock, not a settings menu.</span></span></li></ul></div>
+  <div class="page-cols">
+    <div class="page-box"><h3>Versions &amp; editions</h3><ul class="plain-list"><li>26.3 — plain 1.1.9 and +Shaders 1.1.10 (beta), each in 1080p, 1440p and 4K</li><li>26.2 — 1.0.13 in 1080p, 1440p and 4K</li><li>Same mods and features in every resolution — only the tuning changes.</li></ul></div>
+    <div class="page-box"><h3>Install</h3><ol class="steps"><li>Open the pack on Modrinth and pick your Minecraft version and screen resolution.</li><li>Install it as a new profile — updating an old profile keeps its old options and config.</li><li>Join SkyBlock. Overlays and features are already configured.</li></ol></div>
+  </div>
+  <div class="page-sec"><h3>Questions</h3><div class="faq-list"><details class="faq"><summary>Which resolution edition?</summary><p>The one matching your monitor. It only changes GUI scale, overlay size, FPS cap and render distance — mods and features are identical.</p></details><details class="faq"><summary>Plain or +Shaders?</summary><p>Plain is fastest. +Shaders (26.3) adds shader looks with the same SkyBlock setup.</p></details><details class="faq"><summary>Why install as a new profile?</summary><p>Updating a profile in place keeps old options and config, which undoes the tuning. A fresh profile gets the pack exactly as tuned.</p></details><details class="faq"><summary>Is it only for SkyBlock?</summary><p>Yes — this is the one server-specific pack. For general play, VulkGod and Project Quality are the ones.</p></details></div></div>
+  <div class="page-cols">
+    <div class="page-box"><h3>Support</h3><p>Questions or bugs: <a href="https://t.me/AskKawaBot" target="_blank" rel="noopener">@AskKawaBot on Telegram</a>. Downloads live on <a href="https://modrinth.com/modpack/hypixel-skyblock-vulkan" target="_blank" rel="noopener">Modrinth</a>.</p></div>
+    <div class="page-box"><h3>How packs are made</h3><p>One mod per job, zero overlap, every config pre-done. A complete edition is a release — beta or alpha only while mods are still catching up to a new Minecraft version.</p></div>
+  </div>
+  <div class="page-others"><h3>Other modpacks &amp; mods</h3><div class="other-grid"><a href="#/vulkgod" style="--glow:#f43f5e"><span class="mark" aria-hidden="true"><img src="assets/icons/vulkgod.webp" width="36" height="36" alt="" loading="lazy" decoding="async"></span>VulkGod</a><a href="#/project-quality" style="--glow:#ec4899"><span class="mark" aria-hidden="true"><img src="assets/icons/project-quality.webp" width="36" height="36" alt="" loading="lazy" decoding="async"></span>Project Quality</a><a href="#/project-legacy" style="--glow:#ef4444"><span class="mark" aria-hidden="true"><img src="assets/icons/project-legacy.webp" width="36" height="36" alt="" loading="lazy" decoding="async"></span>Project Legacy</a><a href="#/project-relic" style="--glow:#f59e0b"><span class="mark" aria-hidden="true"><img src="assets/icons/project-relic.webp" width="36" height="36" alt="" loading="lazy" decoding="async"></span>Project Relic</a><a href="#/hermes" style="--glow:#22d3ee"><span class="mark" aria-hidden="true"><img src="assets/icons/hermes.webp" width="36" height="36" alt="" loading="lazy" decoding="async"></span>Hermes</a></div></div>
+  <div class="page-top" style="margin:var(--s7) 0 0"><a class="back-home" href="#top">← Back to iK4w4 home</a></div>
+</section>
+
+<section class="app-page" id="page-project-legacy" data-slug="project-legacy" data-title="Project Legacy — Forge 1.8.9 FPS Modpack for Minecraft | iK4w4" style="--glow:#ef4444" hidden aria-labelledby="page-project-legacy-title">
+  <div class="page-top"><a class="back-home" href="#modpacks">← All modpacks</a><span class="page-path mono">ik4w4.github.io/project-legacy/</span></div>
+  <div class="page-hero">
+    <span class="mark" aria-hidden="true"><img src="assets/icons/project-legacy.webp" width="112" height="112" alt=""></span>
+    <div>
+      <h2 id="page-project-legacy-title" tabindex="-1">Project Legacy</h2>
+      <p class="page-desc">Forge 1.8.9, balanced: better FPS, cleaner looks, sharper combat. No new content, works on any server — pick Low for pure speed or High for the full look.</p>
+      <div class="page-meta"><span class="ver mono">Minecraft 1.8.9</span><span class="ver mono">Forge</span><span class="ver mono">Low + High editions</span><span class="ver mono">CurseForge</span></div>
+      <div class="page-cta"><a class="btn primary" href="https://www.curseforge.com/minecraft/modpacks/project-legacy-plus" target="_blank" rel="noopener" aria-label="Get Project Legacy on CurseForge">CurseForge <svg aria-hidden="true"><use href="#i-ext"/></svg></a></div>
+    </div>
+  </div>
+  <div class="page-sec"><h3>Features</h3><ul class="feat-grid"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5 9.5 17.5 19.5 6.5"/></svg><span><b>Better FPS</b><span>Performance mods and tuned settings for the version that never dies.</span></span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5 9.5 17.5 19.5 6.5"/></svg><span><b>Cleaner looks</b><span>Visual fixes and quality-of-life polish without changing the game.</span></span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5 9.5 17.5 19.5 6.5"/></svg><span><b>Sharper combat</b><span>Hit feedback and combat feel cleaned up, exactly as 1.8.9 should play.</span></span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5 9.5 17.5 19.5 6.5"/></svg><span><b>Low or High</b><span>Low is pure speed for weaker PCs; High is the full balanced set.</span></span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5 9.5 17.5 19.5 6.5"/></svg><span><b>No new content</b><span>Nothing added to the game itself — client-side only, any server.</span></span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5 9.5 17.5 19.5 6.5"/></svg><span><b>Settings pre-done</b><span>Configs ship tuned; the menu tells you the one manual step.</span></span></li></ul></div>
+  <div class="page-cols">
+    <div class="page-box"><h3>Versions &amp; editions</h3><ul class="plain-list"><li>1.8.9 Forge — Low 1.0.0 and High 1.0.0 on CurseForge (as Project Legacy+)</li><li>Low: lightest set, maximum FPS. High: full set, balanced looks and speed.</li></ul></div>
+    <div class="page-box"><h3>Install</h3><ol class="steps"><li>Open Project Legacy+ on CurseForge and install the Low or High edition with the CurseForge app.</li><li>Add OptiFine (and Entity Culling) manually — the pack menu shows an on-screen notice with the exact step.</li><li>Launch the Forge 1.8.9 profile and play on any server.</li></ol></div>
+  </div>
+  <div class="page-sec"><h3>Questions</h3><div class="faq-list"><details class="faq"><summary>Low or High?</summary><p>Low if your PC struggles or you want every frame. High if you want the cleaner looks and full feature set with FPS still well above vanilla.</p></details><details class="faq"><summary>Why is OptiFine manual?</summary><p>OptiFine cannot be bundled in packs, so it is the one file you add yourself. The in-game menu walks you through it.</p></details><details class="faq"><summary>Does it work on any server?</summary><p>Yes — client-side only, no new content, not made for any specific server.</p></details><details class="faq"><summary>Which Java?</summary><p>The CurseForge app handles the right Java for 1.8.9 automatically.</p></details></div></div>
+  <div class="page-cols">
+    <div class="page-box"><h3>Support</h3><p>Questions or bugs: <a href="https://t.me/AskKawaBot" target="_blank" rel="noopener">@AskKawaBot on Telegram</a>. Downloads live on <a href="https://www.curseforge.com/minecraft/modpacks/project-legacy-plus" target="_blank" rel="noopener">CurseForge</a>.</p></div>
+    <div class="page-box"><h3>How packs are made</h3><p>One mod per job, zero overlap, every config pre-done. A complete edition is a release — beta or alpha only while mods are still catching up to a new Minecraft version.</p></div>
+  </div>
+  <div class="page-others"><h3>Other modpacks &amp; mods</h3><div class="other-grid"><a href="#/vulkgod" style="--glow:#f43f5e"><span class="mark" aria-hidden="true"><img src="assets/icons/vulkgod.webp" width="36" height="36" alt="" loading="lazy" decoding="async"></span>VulkGod</a><a href="#/project-quality" style="--glow:#ec4899"><span class="mark" aria-hidden="true"><img src="assets/icons/project-quality.webp" width="36" height="36" alt="" loading="lazy" decoding="async"></span>Project Quality</a><a href="#/hypixel-skyblock-vulkan" style="--glow:#d946ef"><span class="mark" aria-hidden="true"><img src="assets/icons/hypixel-skyblock-vulkan.webp" width="36" height="36" alt="" loading="lazy" decoding="async"></span>Hypixel Skyblock - Vulkan</a><a href="#/project-relic" style="--glow:#f59e0b"><span class="mark" aria-hidden="true"><img src="assets/icons/project-relic.webp" width="36" height="36" alt="" loading="lazy" decoding="async"></span>Project Relic</a><a href="#/hermes" style="--glow:#22d3ee"><span class="mark" aria-hidden="true"><img src="assets/icons/hermes.webp" width="36" height="36" alt="" loading="lazy" decoding="async"></span>Hermes</a></div></div>
+  <div class="page-top" style="margin:var(--s7) 0 0"><a class="back-home" href="#top">← Back to iK4w4 home</a></div>
+</section>
+
+<section class="app-page" id="page-project-relic" data-slug="project-relic" data-title="Project Relic — Forge 1.12.2 FPS Modpack for Minecraft | iK4w4" style="--glow:#f59e0b" hidden aria-labelledby="page-project-relic-title">
+  <div class="page-top"><a class="back-home" href="#modpacks">← All modpacks</a><span class="page-path mono">ik4w4.github.io/project-relic/</span></div>
+  <div class="page-hero">
+    <span class="mark" aria-hidden="true"><img src="assets/icons/project-relic.webp" width="112" height="112" alt=""></span>
+    <div>
+      <h2 id="page-project-relic-title" tabindex="-1">Project Relic</h2>
+      <p class="page-desc">Forge 1.12.2, balanced: better FPS, cleaner looks, sharper combat. No new content, works on any server — pick Low for pure speed or High for the full look.</p>
+      <div class="page-meta"><span class="ver mono">Minecraft 1.12.2</span><span class="ver mono">Forge</span><span class="ver mono">Low + High editions</span><span class="ver mono">CurseForge</span></div>
+      <div class="page-cta"><a class="btn primary" href="https://www.curseforge.com/minecraft/modpacks/project-relic-plus" target="_blank" rel="noopener" aria-label="Get Project Relic on CurseForge">CurseForge <svg aria-hidden="true"><use href="#i-ext"/></svg></a></div>
+    </div>
+  </div>
+  <div class="page-sec"><h3>Features</h3><ul class="feat-grid"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5 9.5 17.5 19.5 6.5"/></svg><span><b>Better FPS</b><span>Performance mods and tuned settings for 1.12.2.</span></span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5 9.5 17.5 19.5 6.5"/></svg><span><b>Cleaner looks</b><span>Visual fixes and quality-of-life polish without changing the game.</span></span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5 9.5 17.5 19.5 6.5"/></svg><span><b>Sharper combat</b><span>Hit feedback and combat feel cleaned up for the classic version.</span></span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5 9.5 17.5 19.5 6.5"/></svg><span><b>Low or High</b><span>Low is pure speed for weaker PCs; High is the full balanced set.</span></span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5 9.5 17.5 19.5 6.5"/></svg><span><b>No new content</b><span>Nothing added to the game itself — client-side only, any server.</span></span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5 9.5 17.5 19.5 6.5"/></svg><span><b>Settings pre-done</b><span>Configs ship tuned; the menu tells you the one manual step.</span></span></li></ul></div>
+  <div class="page-cols">
+    <div class="page-box"><h3>Versions &amp; editions</h3><ul class="plain-list"><li>1.12.2 Forge — Low 1.0.0 and High 1.0.0 on CurseForge (as Project Relic+)</li><li>Low: lightest set, maximum FPS. High: full set, balanced looks and speed.</li></ul></div>
+    <div class="page-box"><h3>Install</h3><ol class="steps"><li>Open Project Relic+ on CurseForge and install the Low or High edition with the CurseForge app.</li><li>Add OptiFine manually — the pack menu shows an on-screen notice with the exact step.</li><li>Launch the Forge 1.12.2 profile and play on any server.</li></ol></div>
+  </div>
+  <div class="page-sec"><h3>Questions</h3><div class="faq-list"><details class="faq"><summary>Low or High?</summary><p>Low if your PC struggles or you want every frame. High if you want the cleaner looks and full feature set with FPS still well above vanilla.</p></details><details class="faq"><summary>Why is OptiFine manual?</summary><p>OptiFine cannot be bundled in packs, so it is the one file you add yourself. The in-game menu walks you through it.</p></details><details class="faq"><summary>Does it work on any server?</summary><p>Yes — client-side only, no new content, not made for any specific server.</p></details><details class="faq"><summary>Which Java?</summary><p>The CurseForge app handles the right Java for 1.12.2 automatically.</p></details></div></div>
+  <div class="page-cols">
+    <div class="page-box"><h3>Support</h3><p>Questions or bugs: <a href="https://t.me/AskKawaBot" target="_blank" rel="noopener">@AskKawaBot on Telegram</a>. Downloads live on <a href="https://www.curseforge.com/minecraft/modpacks/project-relic-plus" target="_blank" rel="noopener">CurseForge</a>.</p></div>
+    <div class="page-box"><h3>How packs are made</h3><p>One mod per job, zero overlap, every config pre-done. A complete edition is a release — beta or alpha only while mods are still catching up to a new Minecraft version.</p></div>
+  </div>
+  <div class="page-others"><h3>Other modpacks &amp; mods</h3><div class="other-grid"><a href="#/vulkgod" style="--glow:#f43f5e"><span class="mark" aria-hidden="true"><img src="assets/icons/vulkgod.webp" width="36" height="36" alt="" loading="lazy" decoding="async"></span>VulkGod</a><a href="#/project-quality" style="--glow:#ec4899"><span class="mark" aria-hidden="true"><img src="assets/icons/project-quality.webp" width="36" height="36" alt="" loading="lazy" decoding="async"></span>Project Quality</a><a href="#/hypixel-skyblock-vulkan" style="--glow:#d946ef"><span class="mark" aria-hidden="true"><img src="assets/icons/hypixel-skyblock-vulkan.webp" width="36" height="36" alt="" loading="lazy" decoding="async"></span>Hypixel Skyblock - Vulkan</a><a href="#/project-legacy" style="--glow:#ef4444"><span class="mark" aria-hidden="true"><img src="assets/icons/project-legacy.webp" width="36" height="36" alt="" loading="lazy" decoding="async"></span>Project Legacy</a><a href="#/hermes" style="--glow:#22d3ee"><span class="mark" aria-hidden="true"><img src="assets/icons/hermes.webp" width="36" height="36" alt="" loading="lazy" decoding="async"></span>Hermes</a></div></div>
+  <div class="page-top" style="margin:var(--s7) 0 0"><a class="back-home" href="#top">← Back to iK4w4 home</a></div>
+</section>
+
+<section class="app-page" id="page-hermes" data-slug="hermes" data-title="Hermes — Control In-Game Time, Fabric Mod for Minecraft | iK4w4" style="--glow:#22d3ee" hidden aria-labelledby="page-hermes-title">
+  <div class="page-top"><a class="back-home" href="#modpacks">← All modpacks</a><span class="page-path mono">ik4w4.github.io/hermes/</span></div>
+  <div class="page-hero">
+    <span class="mark" aria-hidden="true"><img src="assets/icons/hermes.webp" width="112" height="112" alt=""></span>
+    <div>
+      <h2 id="page-hermes-title" tabindex="-1">Hermes</h2>
+      <p class="page-desc">A small Fabric mod for controlling in-game time on your screen only. Hold a key to scrub the sky, or open the wheel and jump to sunrise, noon, sunset or midnight. The world itself never changes.</p>
+      <div class="page-meta"><span class="ver mono">Version <span data-page-repo="Hermes">0.2.0</span></span><span class="ver mono">Fabric mod</span><span class="ver mono">Minecraft 26.3</span><span class="ver mono">Screen only</span></div>
+      <div class="page-cta"><a class="btn primary" href="https://github.com/iK4w4/Hermes/releases" target="_blank" rel="noopener" aria-label="Download Hermes from GitHub">Download <svg aria-hidden="true"><use href="#i-dl"/></svg></a><a class="btn" href="https://www.curseforge.com/minecraft/mc-mods/hermes-time" target="_blank" rel="noopener" aria-label="Get Hermes on CurseForge">CurseForge <svg aria-hidden="true"><use href="#i-ext"/></svg></a></div>
+    </div>
+  </div>
+  <div class="page-sec"><h3>Features</h3><ul class="feat-grid"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5 9.5 17.5 19.5 6.5"/></svg><span><b>Scrub the sky</b><span>Hold ↑ or ↓ and watch the sun move — set the light exactly where you want it.</span></span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5 9.5 17.5 19.5 6.5"/></svg><span><b>Time wheel</b><span>Middle mouse (rebindable) opens the wheel: Sunrise, Noon, Sunset, Midnight.</span></span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5 9.5 17.5 19.5 6.5"/></svg><span><b>Real Sky</b><span>One pill below the wheel returns you to the world's real time.</span></span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5 9.5 17.5 19.5 6.5"/></svg><span><b>Freeze on set</b><span>The sky stays where you put it, on by default — perfect light for screenshots and building.</span></span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5 9.5 17.5 19.5 6.5"/></svg><span><b>Clock on screen</b><span>A small HUD clock shows the time you set, then fades after a few seconds.</span></span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5 9.5 17.5 19.5 6.5"/></svg><span><b>Screen only</b><span>Only your view changes. The server, the world and other players see normal time — and pick block never breaks.</span></span></li></ul></div>
+  <div class="page-cols">
+    <div class="page-box"><h3>Versions &amp; editions</h3><ul class="plain-list"><li>0.2.0 — current release, same jar on GitHub and CurseForge (as Hermes Time)</li><li>Fabric, Minecraft 26.3. One small jar, no extra dependencies beyond Fabric.</li></ul></div>
+    <div class="page-box"><h3>Install</h3><ol class="steps"><li>Download the Hermes jar from GitHub releases or CurseForge.</li><li>Drop it into the mods folder of a Fabric 26.3 profile.</li><li>In game: hold ↑ / ↓ to scrub, middle mouse for the wheel.</li></ol></div>
+  </div>
+  <div class="page-sec"><h3>Questions</h3><div class="faq-list"><details class="faq"><summary>Does it change the world time?</summary><p>No — screen only. It fakes the sky for your client; the world and everyone else keep real time.</p></details><details class="faq"><summary>Is it safe on servers?</summary><p>It changes nothing on the server and sends nothing. As always, a server's own rules about client mods are theirs to set.</p></details><details class="faq"><summary>Can I rebind the keys?</summary><p>Yes — the wheel key and scrub keys are rebindable in Minecraft's controls.</p></details><details class="faq"><summary>How do I get real time back?</summary><p>Open the wheel and pick Real Sky, or turn freeze off and let the sky move again.</p></details></div></div>
+  <div class="page-cols">
+    <div class="page-box"><h3>Support</h3><p>Questions or bugs: <a href="https://t.me/AskKawaBot" target="_blank" rel="noopener">@AskKawaBot on Telegram</a>. Source and releases: <a href="https://github.com/iK4w4/Hermes" target="_blank" rel="noopener">github.com/iK4w4/Hermes</a> · CC0-1.0 license.</p></div>
+    <div class="page-box"><h3>How packs are made</h3><p>One mod per job, zero overlap, every config pre-done. A complete edition is a release — beta or alpha only while mods are still catching up to a new Minecraft version.</p></div>
+  </div>
+  <div class="page-others"><h3>Other modpacks &amp; mods</h3><div class="other-grid"><a href="#/vulkgod" style="--glow:#f43f5e"><span class="mark" aria-hidden="true"><img src="assets/icons/vulkgod.webp" width="36" height="36" alt="" loading="lazy" decoding="async"></span>VulkGod</a><a href="#/project-quality" style="--glow:#ec4899"><span class="mark" aria-hidden="true"><img src="assets/icons/project-quality.webp" width="36" height="36" alt="" loading="lazy" decoding="async"></span>Project Quality</a><a href="#/hypixel-skyblock-vulkan" style="--glow:#d946ef"><span class="mark" aria-hidden="true"><img src="assets/icons/hypixel-skyblock-vulkan.webp" width="36" height="36" alt="" loading="lazy" decoding="async"></span>Hypixel Skyblock - Vulkan</a><a href="#/project-legacy" style="--glow:#ef4444"><span class="mark" aria-hidden="true"><img src="assets/icons/project-legacy.webp" width="36" height="36" alt="" loading="lazy" decoding="async"></span>Project Legacy</a><a href="#/project-relic" style="--glow:#f59e0b"><span class="mark" aria-hidden="true"><img src="assets/icons/project-relic.webp" width="36" height="36" alt="" loading="lazy" decoding="async"></span>Project Relic</a></div></div>
+  <div class="page-top" style="margin:var(--s7) 0 0"><a class="back-home" href="#top">← Back to iK4w4 home</a></div>
+</section>
 </main>
 
 <footer><div class="wrap">
@@ -1540,12 +1834,12 @@ nav .wrap{transition:box-shadow .45s var(--ease)}
       <li><a href="#/klick">Klick</a></li><li><a href="#/aethermode">AetherMode</a></li>
       <li><a href="#/mpv-cinema">mpv-cinema</a></li></ul></div>
     <div class="fcol"><h3>Modpacks</h3><ul>
-      <li><a href="#app-vulkgod">VulkGod</a></li>
-      <li><a href="#app-project-quality">Project Quality</a></li>
-      <li><a href="#app-hypixel-skyblock-vulkan">Hypixel Skyblock - Vulkan</a></li>
-      <li><a href="#app-project-legacy">Project Legacy</a></li>
-      <li><a href="#app-project-relic">Project Relic</a></li>
-      <li><a href="#app-hermes">Hermes</a></li></ul></div>
+      <li><a href="#/vulkgod">VulkGod</a></li>
+      <li><a href="#/project-quality">Project Quality</a></li>
+      <li><a href="#/hypixel-skyblock-vulkan">Hypixel Skyblock - Vulkan</a></li>
+      <li><a href="#/project-legacy">Project Legacy</a></li>
+      <li><a href="#/project-relic">Project Relic</a></li>
+      <li><a href="#/hermes">Hermes</a></li></ul></div>
     <div class="fcol"><h3>Follow</h3><ul>
       <li><a href="https://github.com/iK4w4" target="_blank" rel="noopener">GitHub</a></li>
       <li><a href="https://t.me/iK4w4" target="_blank" rel="noopener">Telegram</a></li>
@@ -1559,7 +1853,7 @@ nav .wrap{transition:box-shadow .45s var(--ease)}
 <dialog id="searchDlg" aria-label="Search apps and modpacks">
   <div class="dlg-search">
     <svg aria-hidden="true"><use href="#i-search"/></svg>
-    <input id="q" type="search" placeholder="Search apps &amp; modpacks…" aria-label="Search apps and modpacks" autocomplete="off" role="combobox" aria-expanded="true" aria-controls="res" aria-autocomplete="list">
+    <input id="q" type="search" placeholder="Search apps &amp; modpacks…" aria-label="Search apps and modpacks" autocomplete="off" role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-controls="res" aria-autocomplete="list">
   </div>
   <div id="res" role="listbox" aria-label="Search results"></div>
   <div class="dlg-foot"><span><kbd>↑</kbd> <kbd>↓</kbd> navigate</span><span><kbd>Enter</kbd> open</span><span><kbd>Esc</kbd> close</span></div>
@@ -1833,9 +2127,6 @@ function goHash(hash){
   if(t.classList.contains("app-row"))pick(t,true);
   t.classList.add("in");
 }
-document.querySelectorAll('a[href^="#app-"]').forEach(function(a){
-  a.addEventListener("click",function(){goHash(a.hash);});
-});
 addEventListener("hashchange",function(){goHash(location.hash);});
 goHash(location.hash);
 
@@ -1854,7 +2145,7 @@ function route(){
     var h=pg.querySelector("h2");if(h){try{h.focus({preventScroll:true});}catch(e){}}
     var els=[];
     Array.prototype.forEach.call(pg.children,function(ch){
-      if(ch.classList.contains("page-feats")||ch.classList.contains("page-cols")){
+      if(ch.classList.contains("page-cols")){
         Array.prototype.forEach.call(ch.children,function(c){els.push(c);});
       }else els.push(ch);
     });
@@ -1887,13 +2178,13 @@ document.querySelectorAll("details.faq").forEach(function(d){
   });
 });
 
-/* search dialog: all 11, token match, arrows + enter */
+/* search dialog: all 13, token match, arrows + enter */
 var dlg=document.getElementById("searchDlg"),qInput=document.getElementById("q"),
     resBox=document.getElementById("res"),sel=0,visible=[];
 var items=rows.concat(Array.prototype.slice.call(document.querySelectorAll("#packGrid .card")))
   .map(function(el){
     var ver=el.getAttribute("data-ver")||"";
-    return{id:el.id,slug:el.classList.contains("app-row")?el.id.slice(4):null,name:el.getAttribute("data-name"),cat:el.getAttribute("data-cat"),ver:ver,
+    return{id:el.id,slug:el.id.slice(4),name:el.getAttribute("data-name"),cat:el.getAttribute("data-cat"),ver:ver,
       icon:el.querySelector(".mark img").getAttribute("src"),
       glow:el.style.getPropertyValue("--glow").trim(),
       hay:((el.getAttribute("data-search")||"")+(ver?" v"+ver:"")).toLowerCase()};
@@ -1963,16 +2254,34 @@ function markSel(n){
     a.setAttribute("aria-selected",i===sel?"true":"false");
   });
   qInput.setAttribute("aria-activedescendant",links[sel].id);
-  links[sel].scrollIntoView({block:"nearest"});
+  if(dlg.open)links[sel].scrollIntoView({block:"nearest"});
 }
 function openSearch(){
   if(dlg.open)return;
   qInput.value="";renderResults(true);
   if(dlg.showModal)dlg.showModal();else dlg.setAttribute("open","");
+  qInput.setAttribute("aria-expanded","true");
   qInput.focus();
 }
-document.getElementById("searchOpen").addEventListener("click",openSearch);
-document.getElementById("navSearch").addEventListener("click",openSearch);
+dlg.addEventListener("close",function(){
+  qInput.setAttribute("aria-expanded","false");
+  qInput.removeAttribute("aria-activedescendant");
+});
+/* Enter that picks a result must not reopen the dialog: closing
+   returns focus to the search button and the same press can
+   re-click it (a keyboard click, detail 0). Block that one click;
+   any real pointer or later key press clears the flag. */
+var enterPick=false;
+function searchBtnClick(e){
+  if(enterPick&&e.detail===0){enterPick=false;return;}
+  enterPick=false;openSearch();
+}
+document.getElementById("searchOpen").addEventListener("click",searchBtnClick);
+document.getElementById("navSearch").addEventListener("click",searchBtnClick);
+document.addEventListener("pointerdown",function(){enterPick=false;},true);
+document.addEventListener("keydown",function(e){
+  if(e.key!=="Enter")enterPick=false;
+},true);
 qInput.addEventListener("input",function(){renderResults(false);});
 qInput.addEventListener("keydown",function(e){
   if(e.key==="ArrowDown"||e.key==="ArrowUp"){
@@ -1980,7 +2289,10 @@ qInput.addEventListener("keydown",function(e){
   }else if(e.key==="Enter"){
     e.preventDefault();
     var a=resBox.querySelector("a.sel")||resBox.querySelector("a");
-    if(a)a.click();
+    if(a){enterPick=true;a.click();
+      /* closing returns focus to the search button; without this
+         blur the same Enter press re-clicks it and reopens empty */
+      if(document.activeElement)document.activeElement.blur();}
   }
 });
 dlg.addEventListener("click",function(e){if(e.target===dlg)dlg.close();});

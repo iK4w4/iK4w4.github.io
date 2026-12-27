@@ -9,22 +9,22 @@
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0a0714">
 <link rel="icon" type="image/webp" sizes="192x192" href="assets/icons/ik4w4.webp">
 <link rel="apple-touch-icon" sizes="180x180" href="assets/icons/apple-touch-icon.png">
-<title>AetherMode — iK4w4</title>
-<meta name="description" content="Smart power plans for Windows laptops.">
+<title>AetherMode — Smart Power Plans for Windows | iK4w4</title>
+<meta name="description" content="One switch for your whole machine. Maximum for plugged-in performance, Efficient for battery or a quiet desktop. One portable exe — no installer, no account, no telemetry.">
 <meta name="author" content="iK4w4">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://ik4w4.github.io/aethermode/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="iK4w4">
-<meta property="og:title" content="iK4w4 — Portable Windows Apps, Minecraft Modpacks &amp; Anime Videos">
-<meta property="og:description" content="Portable Windows apps with no account and no telemetry, optimized Minecraft modpacks, and anime voice videos.">
-<meta property="og:url" content="https://ik4w4.github.io/">
+<meta property="og:title" content="AetherMode — Smart Power Plans for Windows | iK4w4">
+<meta property="og:description" content="One switch for your whole machine. Maximum for plugged-in performance, Efficient for battery or a quiet desktop. One portable exe — no installer, no account, no telemetry.">
+<meta property="og:url" content="https://ik4w4.github.io/aethermode/">
 <meta property="og:image" content="https://ik4w4.github.io/assets/icons/ik4w4-320.webp">
 <meta property="og:image:width" content="320"><meta property="og:image:height" content="320">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:image" content="https://ik4w4.github.io/assets/icons/ik4w4-320.webp">
-<meta name="twitter:title" content="iK4w4 — Portable Windows Apps, Minecraft Modpacks &amp; Anime Videos">
-<meta name="twitter:description" content="Portable Windows apps with no account and no telemetry, optimized Minecraft modpacks, and anime voice videos.">
+<meta name="twitter:title" content="AetherMode — Smart Power Plans for Windows | iK4w4">
+<meta name="twitter:description" content="One switch for your whole machine. Maximum for plugged-in performance, Efficient for battery or a quiet desktop. One portable exe — no installer, no account, no telemetry.">
 <script>document.documentElement.classList.add("js");if(matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("rm");</script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
@@ -49,16 +49,23 @@
    Type scale (px): 12 caption-xs · 13 caption · 14 small · 15 body ·
    16 lead · 17 title-sm · 20 title · 32 display-sm · 40 h2 · 72 h1.
    Weights: 400 / 600 / 700 / 800 only. Spacing: 4·8·12·16·24·32·48·64·80.
-   Radii: 12 · 16 · 20 · pill. One 1120 grid, same edges everywhere.
-   Signature: clean glossy panels over a remastered purple dot field —
-   translucent frosted surfaces, one bright top edge, a soft sheen that
-   follows the pointer, and standard hover/press motion. No refraction,
-   no distortion: text stays crisp, dots glow through softly.
-   Opaque fallback for no-blur / reduced-transparency / print.
-   Motion: transform + opacity only, one easing, nothing hides content. */
+   Radii: 12 · 16 · 20 · pill. Standard fixed scale at every width:
+   1160px container dead center, compact 72px app rows, no giant
+   scaling on large screens — only fewer columns on small ones.
+   Signature: clean glossy panels over a purple dot field — translucent
+   surfaces, one bright top edge, a fixed top sheen. No backdrop blur
+   over the animated field (that repainted every panel every frame),
+   no pointer-tracking gradients.
+   FIXED GEOMETRY: hover / selected / press never resize or move
+   anything — no lift, no scale, no expanding rows. Feedback is glow,
+   border, background and an opacity sheen only, applied instantly
+   (no box-shadow / background transitions to repaint). Entrance and
+   tab motion is transform + opacity only, nothing hides content. Text: layered drop shadow on every
+   text via --tsh on body, stronger --tsh-lg on display type, tuned per
+   surface (accent buttons, dark stage) so depth never muddies copy. */
 @property --a{syntax:"<color>";inherits:true;initial-value:#f97316}
 :root{
-  color-scheme:light dark;--a:#f97316;transition:--a .45s ease;
+  color-scheme:light dark;--a:#f97316;
   /* color */
   --bg:light-dark(#f4f0fc,#0a0714);--panel:light-dark(#fff,#151021);
   --ink:light-dark(#171126,#f6f2fe);--muted:light-dark(#4c4266,#c9bde0);
@@ -69,14 +76,14 @@
   /* glossy material: frosted, fairly solid so copy stays readable,
      one specular top edge. Modest blur keeps compositing over the
      animated dots cheap; the field shows through, softened. */
-  --glass:light-dark(rgba(255,255,255,.6),rgba(30,22,56,.54));
-  --glass-strong:light-dark(rgba(255,255,255,.74),rgba(38,28,70,.68));
-  --glass-soft:light-dark(rgba(255,255,255,.44),rgba(30,22,56,.4));
+  --glass:light-dark(rgba(255,255,255,.8),rgba(30,22,56,.74));
+  --glass-strong:light-dark(rgba(255,255,255,.9),rgba(38,28,70,.86));
+  --glass-soft:light-dark(rgba(255,255,255,.64),rgba(30,22,56,.6));
   --glass-edge:light-dark(rgba(124,58,237,.16),rgba(216,180,254,.26));
   --glass-hi:light-dark(rgba(255,255,255,.95),rgba(255,255,255,.24));
   --sheen:light-dark(rgba(255,255,255,.42),rgba(255,255,255,.09));
   --spec:light-dark(rgba(255,255,255,.8),rgba(255,255,255,.32));
-  --blur:blur(14px) saturate(1.45) brightness(1.02);
+  --blur:blur(10px) saturate(1.35) brightness(1.02);
   --glow:light-dark(rgba(124,58,237,.15),rgba(168,85,247,.24));
   --glow-mag:light-dark(rgba(217,70,239,.11),rgba(217,70,239,.18));
   --glow-indigo:light-dark(rgba(99,102,241,.12),rgba(99,102,241,.2));
@@ -87,24 +94,43 @@
   --shadow-hover:inset 0 1px 0 var(--glass-hi),
     0 2px 4px rgba(23,10,46,.06),0 22px 42px -24px rgba(23,10,46,.5),
     0 0 18px -10px color-mix(in srgb,var(--accent) 40%,transparent);
-  --ease:cubic-bezier(.22,1,.36,1);--dur-1:.16s;--dur-2:.24s;--dur-3:.36s;
+  --ease:cubic-bezier(.22,1,.36,1);--ease-spring:cubic-bezier(.34,1.25,.4,1);
+  --dur-1:.16s;--dur-2:.24s;--dur-3:.36s;--dur-4:.55s;
   /* type */
-  --t-caption-xs:12px;--t-caption:13px;--t-small:14px;--t-body:15px;
-  --t-lead:16px;--t-title-sm:17px;--t-title:20px;
+  --t-caption-xs:12px;--t-caption:13px;--t-small:14px;
+  --t-body:15px;--t-lead:16px;--t-title-sm:17px;--t-title:20px;
+  --tsh:0 1px 2px rgba(76,29,149,.24),0 3px 10px rgba(76,29,149,.15);
+  --tsh-lg:0 2px 3px rgba(76,29,149,.28),0 8px 28px rgba(76,29,149,.25);
+  --tsh-accent:0 1px 3px rgba(46,16,101,.55);
+  --tsh-stage:0 1px 3px rgba(0,0,0,.78),0 3px 12px rgba(0,0,0,.52);
   /* spacing */
   --s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:24px;--s6:32px;
   --s7:48px;--s8:64px;--s9:80px;
+  --gutter:clamp(16px,4vw,24px);
   /* radius */
   --r-s:12px;--r-m:18px;--r-l:24px;--r-pill:999px;
 }
 :root[data-theme="light"]{color-scheme:light}
 :root[data-theme="dark"]{color-scheme:dark}
+/* shadow tokens are not colors, so light-dark() cannot switch them */
+@media (prefers-color-scheme:dark){:root{
+  --tsh:0 1px 3px rgba(0,0,0,.74),0 3px 12px rgba(0,0,0,.48);
+  --tsh-lg:0 2px 5px rgba(0,0,0,.7),0 10px 32px rgba(0,0,0,.58);
+  --tsh-accent:0 1px 2px rgba(255,255,255,.42)}}
+:root[data-theme="light"]{
+  --tsh:0 1px 2px rgba(76,29,149,.24),0 3px 10px rgba(76,29,149,.15);
+  --tsh-lg:0 2px 3px rgba(76,29,149,.28),0 8px 28px rgba(76,29,149,.25);
+  --tsh-accent:0 1px 3px rgba(46,16,101,.55)}
+:root[data-theme="dark"]{
+  --tsh:0 1px 3px rgba(0,0,0,.74),0 3px 12px rgba(0,0,0,.48);
+  --tsh-lg:0 2px 5px rgba(0,0,0,.7),0 10px 32px rgba(0,0,0,.58);
+  --tsh-accent:0 1px 2px rgba(255,255,255,.42)}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:92px;overflow-x:clip;scrollbar-gutter:stable}
+html{scroll-behavior:smooth;scroll-padding-top:92px;overflow-x:clip}
 body{margin:0;background:var(--bg);color:var(--ink);overflow-x:clip;
   font:400 var(--t-lead)/1.6 "Segoe UI Variable",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
   padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
-  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;text-shadow:var(--tsh)}
 main,footer,header{position:relative;z-index:1}
 a{color:inherit}
 a,button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
@@ -112,8 +138,9 @@ button{font:inherit;color:inherit}
 img{-webkit-user-drag:none;user-select:none}
 p{text-wrap:pretty}
 ::selection{background:color-mix(in srgb,var(--accent) 30%,transparent)}
-:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
-.wrap{width:min(1120px,calc(100% - 48px));margin-inline:auto}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px;
+  box-shadow:0 0 0 5px color-mix(in srgb,var(--accent) 26%,transparent)}
+.wrap{width:min(1160px,calc(100% - 2*var(--gutter)));margin-inline:auto}
 .mono{font-family:ui-monospace,"Cascadia Mono",Consolas,monospace}
 .ver,.row-ver,.hero-note,.show-chip,.foot-note{font-variant-numeric:tabular-nums}
 ::-webkit-scrollbar{width:10px;height:10px}
@@ -157,18 +184,22 @@ html.dots-live .ambient .dots-fallback{display:none}
 nav{position:sticky;top:var(--s3);z-index:30;margin-top:var(--s3)}
 nav .wrap{display:flex;align-items:center;gap:var(--s1);
   padding:var(--s2) var(--s2) var(--s2) var(--s4);
-  background:linear-gradient(180deg,var(--sheen),transparent 55%),var(--glass-strong);
-  -webkit-backdrop-filter:blur(14px) saturate(1.45) brightness(1.02);backdrop-filter:blur(14px) saturate(1.45) brightness(1.02);
+  background:linear-gradient(180deg,var(--sheen),transparent 55%),
+    light-dark(rgba(255,255,255,.95),rgba(34,25,64,.95));
   border:1px solid var(--glass-edge);border-radius:var(--r-pill);
   box-shadow:inset 0 1px 0 var(--glass-hi),0 14px 36px -20px rgba(23,10,46,.5);
-  transition:box-shadow var(--dur-2) var(--ease)}
+}
 nav.scrolled .wrap{box-shadow:inset 0 1px 0 var(--glass-hi),
   0 18px 44px -20px rgba(23,10,46,.62),0 0 22px -10px color-mix(in srgb,var(--accent) 50%,transparent)}
 .nav-links{position:relative;display:flex;align-items:center;gap:var(--s1);margin-left:auto}
+@media (min-width:901px){
+  .nav-links{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);margin:0}
+  #navSearch{margin-left:auto}
+}
 nav a{position:relative;z-index:1;display:inline-flex;align-items:center;gap:var(--s2);
-  min-height:40px;padding:0 var(--s4);border-radius:var(--r-pill);white-space:nowrap;
+  min-height:44px;padding:0 var(--s4);border-radius:var(--r-pill);white-space:nowrap;
   color:var(--muted);font-size:var(--t-small);font-weight:600;line-height:20px;
-  text-decoration:none;transition:color var(--dur-1) var(--ease)}
+  text-decoration:none}
 @media (hover:hover){nav a:hover{color:var(--ink)}}
 nav a[aria-current="true"]{color:var(--ink)}
 nav a.brand{flex:none;padding:0 var(--s2) 0 0;font-size:var(--t-lead);font-weight:800;
@@ -176,7 +207,7 @@ nav a.brand{flex:none;padding:0 var(--s2) 0 0;font-size:var(--t-lead);font-weigh
 nav a.brand img,.foot-brand img{width:32px;height:32px;flex:none;display:block;object-fit:cover;
   border-radius:22.5%;outline:1px solid rgba(127,127,127,.28);outline-offset:-1px}
 nav a.brand b,.foot-brand b{color:var(--accent);
-  text-shadow:0 0 8px color-mix(in srgb,var(--accent) 45%,transparent)}
+  text-shadow:var(--tsh),0 0 10px color-mix(in srgb,var(--accent) 50%,transparent)}
 #navPill{position:absolute;z-index:0;top:0;left:0;width:100px;height:40px;border-radius:var(--r-pill);
   opacity:0;pointer-events:none;
   background:linear-gradient(180deg,var(--sheen),transparent),
@@ -184,46 +215,47 @@ nav a.brand b,.foot-brand b{color:var(--accent);
   box-shadow:inset 0 1px 0 var(--glass-hi),inset 0 0 0 1px var(--glass-edge);
   transform-origin:0 0;will-change:transform;
   transition:transform var(--dur-3) var(--ease),opacity var(--dur-1) var(--ease)}
-.icon-btn{flex:none;width:40px;height:40px;border:0;border-radius:var(--r-pill);
-  background:transparent;color:var(--muted);cursor:pointer;display:grid;place-items:center;
-  transition:background-color var(--dur-1) var(--ease),color var(--dur-1) var(--ease)}
+.icon-btn{flex:none;width:44px;height:44px;border:0;border-radius:var(--r-pill);
+  background:transparent;color:var(--muted);cursor:pointer;display:grid;place-items:center;}
 .icon-btn:hover{background:var(--chip);color:var(--ink)}
 .icon-btn svg{display:block;width:20px;height:20px}
 
 /* hero — clean type, glowy purple only on the 4 and full stops */
-.hero-grid{display:grid;grid-template-columns:1fr 1fr;gap:var(--s7);align-items:center;
-  padding:var(--s8) 0 var(--s7)}
+.hero-grid{display:grid;grid-template-columns:1fr 1fr;gap:var(--s6);align-items:center;
+  padding:var(--s7) 0 40px}
 .hero-grid>*{min-width:0}
-h1{margin:0;font-size:clamp(56px,6.4vw,72px);line-height:1;letter-spacing:-.04em;font-weight:800}
-h1 .four{color:var(--accent);text-shadow:0 0 18px color-mix(in srgb,var(--accent) 42%,transparent)}
-.tagline{margin:var(--s5) 0 0;font-size:clamp(26px,3vw,32px);font-weight:800;
+h1{margin:0;font-size:clamp(40px,5.4vw,56px);line-height:1.02;letter-spacing:-.03em;font-weight:800;text-shadow:var(--tsh-lg)}
+h1 .four{color:var(--accent);text-shadow:var(--tsh-lg),0 0 20px color-mix(in srgb,var(--accent) 46%,transparent)}
+.tagline{margin:var(--s4) 0 0;font-size:clamp(22px,3vw,28px);text-shadow:var(--tsh-lg);font-weight:800;
   letter-spacing:-.03em;line-height:1.2;text-wrap:balance}
 .lede{margin:var(--s4) 0 0;max-width:52ch;color:var(--muted);
   font-size:var(--t-lead);line-height:28px}
-.cta{display:flex;flex-wrap:wrap;gap:var(--s3);margin-top:var(--s6)}
+.cta{display:flex;flex-wrap:wrap;gap:var(--s3);margin-top:var(--s5)}
+/* button pairs: one standard — two equal columns, same width,
+   edges aligned, never wrap to mismatched widths */
+.hero .cta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:min(100%,364px)}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--s2);
   min-height:48px;padding:0 var(--s5);border-radius:var(--r-pill);
   border:1px solid var(--glass-edge);
   background:linear-gradient(180deg,var(--sheen),transparent 55%),var(--glass-strong);
-  -webkit-backdrop-filter:blur(6px) saturate(1.35) brightness(1.02);backdrop-filter:blur(6px) saturate(1.35) brightness(1.02);
   box-shadow:inset 0 1px 0 var(--glass-hi),0 10px 26px -18px rgba(23,10,46,.5);
-  font-size:var(--t-body);font-weight:700;line-height:20px;text-decoration:none;cursor:pointer;
-  transition:transform var(--dur-1) var(--ease),border-color var(--dur-1) var(--ease),
-    background-color var(--dur-1) var(--ease),color var(--dur-1) var(--ease),box-shadow var(--dur-1) var(--ease)}
-.btn:hover{transform:translateY(-1px);border-color:var(--accent)}
-.btn:active{transform:translateY(0)}
+  font-size:var(--t-body);font-weight:700;line-height:20px;text-decoration:none;cursor:pointer;}
+.btn:hover{border-color:var(--accent)}
 .btn.primary{background:linear-gradient(180deg,
     color-mix(in srgb,#fff 24%,var(--accent)),var(--accent) 55%,
     color-mix(in srgb,#000 9%,var(--accent)));
   border-color:color-mix(in srgb,#fff 28%,var(--accent));color:var(--accent-ink);
+  text-shadow:var(--tsh-accent);
   box-shadow:inset 0 1px 0 rgba(255,255,255,.5),
     0 10px 24px -12px color-mix(in srgb,var(--accent) 70%,transparent),
     0 0 16px -8px color-mix(in srgb,var(--accent) 45%,transparent)}
 .btn.primary:hover{box-shadow:0 14px 30px -12px color-mix(in srgb,var(--accent) 78%,transparent),
     0 0 22px -6px color-mix(in srgb,var(--accent) 52%,transparent)}
 .btn svg{display:block;width:18px;height:18px;flex:none}
+.btn svg,.icon-btn svg,.row-dl svg,.row-open svg,.card .go svg,.back-home svg{
+  filter:drop-shadow(0 1px 2px light-dark(rgba(76,29,149,.4),rgba(0,0,0,.65)))}
 .btn svg.yt{width:24px;height:24px;margin:-4px 0}
-.hero-note{margin:var(--s5) 0 0;color:var(--muted);
+.hero-note{margin:var(--s4) 0 0;color:var(--muted);
   font-size:var(--t-caption);font-weight:600;line-height:18px}
 .hero-note b{color:var(--ink)}
 
@@ -231,18 +263,13 @@ h1 .four{color:var(--accent);text-shadow:0 0 18px color-mix(in srgb,var(--accent
 .mark{position:relative;flex:none;width:64px;aspect-ratio:1;border-radius:22.5%;overflow:hidden;
   background:var(--chip);display:grid;place-items:center;color:#fff;
   box-shadow:0 8px 16px -8px rgba(23,10,46,.45),
-    0 12px 24px -12px color-mix(in srgb,var(--glow,var(--accent)) 30%,transparent);
-  transition:transform var(--dur-2) var(--ease)}
+    0 12px 24px -12px color-mix(in srgb,var(--glow,var(--accent)) 30%,transparent)}
 .mark::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
   box-shadow:inset 0 0 0 1px rgba(127,127,127,.22)}
 .mark img{width:100%;height:100%;object-fit:cover;display:block}
 .mark svg{display:block;width:52%;height:52%}
 .mark.brand-github{background:#24292f}
 .mark.brand-telegram{background:linear-gradient(180deg,#37aee2,#1e96c8)}
-@media (hover:hover){
-  .card:hover .mark,.link-card:hover .mark,.shelf-grid a:hover .mark{transform:translateY(-2px)}
-}
-
 /* shelf */
 .shelf{border:1px solid var(--line);border-radius:var(--r-l);padding:var(--s5);
   background:var(--panel);box-shadow:var(--shadow)}
@@ -252,12 +279,12 @@ h1 .four{color:var(--accent);text-shadow:0 0 18px color-mix(in srgb,var(--accent
 .shelf-head .live-dot{display:inline-block;width:8px;height:8px;border-radius:99px;
   background:var(--accent);margin-right:var(--s2);vertical-align:1px;
   box-shadow:0 0 7px color-mix(in srgb,var(--accent) 65%,transparent)}
-.shelf-grid{display:flex;flex-wrap:wrap;justify-content:center;gap:var(--s5) var(--s4);margin-top:var(--s5)}
+.shelf-grid{display:flex;flex-wrap:wrap;justify-content:center;gap:var(--s4);margin-top:var(--s5)}
 .shelf-grid a{flex:0 0 calc((100% - 3*var(--s4))/4);display:flex;flex-direction:column;align-items:center;gap:var(--s2);min-width:0;
   font-size:var(--t-caption);font-weight:600;line-height:18px;color:var(--muted);
-  text-align:center;text-decoration:none;transition:color var(--dur-1) var(--ease)}
+  text-align:center;text-decoration:none}
 .shelf-grid a:hover{color:var(--ink)}
-.shelf-grid .mark{width:min(100%,96px)}
+.shelf-grid .mark{width:min(100%,64px)}
 .shelf-grid .lbl{max-width:100%;white-space:nowrap}
 
 /* principles */
@@ -265,49 +292,62 @@ h1 .four{color:var(--accent);text-shadow:0 0 18px color-mix(in srgb,var(--accent
   padding:0 var(--s5);list-style:none;border:1px solid var(--glass-edge);
   border-radius:var(--r-l);box-shadow:var(--glass-shadow);
   background:linear-gradient(180deg,var(--sheen),transparent 44%),var(--glass-soft);
-  -webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur)}
-.principles li{display:flex;gap:var(--s3);align-items:flex-start;padding:var(--s5) 0}
+}
+.principles li{display:flex;gap:var(--s3);align-items:flex-start;padding:20px 0}
 .principles svg{display:block;width:22px;height:22px;flex:none;color:var(--accent);margin-top:1px}
 .principles b{display:block;font-size:var(--t-body);line-height:20px}
 .principles span span{display:block;color:var(--muted);font-size:var(--t-small);
   line-height:20px;margin-top:var(--s1)}
 
 /* sections — head, then content 32 below, every section the same */
-section{padding:var(--s9) 0 0}
+section{padding:var(--s8) 0 0}
 section:focus{outline:none}
-.sec-head{max-width:720px}
-h2{margin:0;font-size:clamp(30px,3.6vw,40px);letter-spacing:-.03em;font-weight:800;
+.sec-head{max-width:min(820px,100%)}
+h2{margin:0;font-size:clamp(26px,3.6vw,32px);text-shadow:var(--tsh-lg);letter-spacing:-.03em;font-weight:800;
   line-height:1.12;text-wrap:balance}
 .sub{margin:var(--s3) 0 0;color:var(--muted);
   font-size:var(--t-lead);line-height:28px}
 
 /* search trigger — looks like a field, opens the dialog */
 html:not(.js) .search-open,html:not(.js) #navSearch,html:not(.js) #theme{display:none}
-.search-open{display:flex;align-items:center;gap:var(--s3);width:100%;min-height:56px;
-  margin-top:var(--s6);padding:0 var(--s5);border-radius:var(--r-m);
+.search-open{display:flex;align-items:center;gap:var(--s3);width:100%;min-height:50px;
+  margin-top:var(--s5);padding:0 var(--s5);border-radius:var(--r-m);
   border:1px solid var(--line);background:var(--panel);color:var(--muted);
-  font-size:var(--t-lead);line-height:24px;text-align:left;cursor:pointer;box-shadow:var(--shadow);
-  transition:border-color var(--dur-1) var(--ease),color var(--dur-1) var(--ease)}
+  font-size:var(--t-lead);line-height:24px;text-align:left;cursor:pointer;box-shadow:var(--shadow);}
 .search-open:hover{border-color:var(--accent);color:var(--ink)}
 .search-open svg{display:block;width:22px;height:22px;flex:none}
 .search-open .hint{margin-left:auto;display:flex;align-items:center;gap:6px;
   font-size:var(--t-caption);font-weight:600;line-height:18px}
 
-/* app selector: list + sticky showcase */
-.selector{display:grid;grid-template-columns:1fr 1fr;gap:var(--s4);align-items:start;margin-top:var(--s4)}
+/* app selector: one centered measure for head, search and grid —
+   equal margins both sides, two equal columns so the divider sits
+   dead center; both columns stretch so the showcase is exactly the
+   list's height, top and bottom edges aligned with the first and
+   last app rows at every width. */
+#apps .sec-head,#apps .search-open{width:min(1104px,100%);margin-inline:auto}
+#apps .sec-head{max-width:none}
+.selector{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  gap:var(--s5);align-items:stretch;justify-content:center;
+  width:min(1104px,100%);margin:var(--s5) auto 0}
+@media (min-width:901px){.selector{height:664px}}
 .app-list{list-style:none;margin:0;padding:0;display:grid;gap:var(--s2)}
-.app-row{position:relative;border:1px solid var(--line);border-radius:var(--r-m);
-  background:var(--panel);box-shadow:var(--shadow);scroll-margin-top:100px;
-  transition:border-color var(--dur-2) var(--ease),background-color var(--dur-2) var(--ease),transform var(--dur-3) var(--ease)}
-.app-row.on{border-color:color-mix(in srgb,var(--glow) 55%,var(--glass-edge));
+.app-row{position:relative;height:88px;border:1px solid var(--line);border-radius:var(--r-m);
+  background:var(--panel);box-shadow:var(--shadow);scroll-margin-top:100px}
+.app-row.on{border-color:color-mix(in srgb,var(--glow) 62%,var(--glass-edge));
   background:linear-gradient(180deg,var(--sheen),transparent 44%),
-    color-mix(in srgb,var(--glow) 17%,var(--glass))}
-@media (min-width:901px){.app-row.on{transform:translateX(4px)}}
+    color-mix(in srgb,var(--glow) 17%,var(--glass));
+  box-shadow:inset 0 1px 0 var(--glass-hi),
+    inset 0 0 0 1px color-mix(in srgb,var(--glow) 34%,transparent),
+    0 0 24px -6px color-mix(in srgb,var(--glow) 62%,transparent),
+    0 0 56px -18px color-mix(in srgb,var(--glow) 48%,transparent)}
+@media (hover:hover){
+  .app-row:hover{border-color:color-mix(in srgb,var(--glow) 62%,var(--glass-edge))}
+}
 .app-row:target{border-color:var(--accent);
   box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 28%,transparent),var(--shadow)}
-.row-main{display:flex;align-items:center;gap:var(--s2);padding:var(--s3) var(--s4)}
+.row-main{display:flex;align-items:center;gap:var(--s2);height:88px;padding:10px var(--s4)}
 .row-pick{flex:1;min-width:0;display:grid;grid-template-columns:52px minmax(0,1fr);
-  column-gap:var(--s4);align-items:center;padding:0;border:0;background:none;
+  column-gap:var(--s3);align-items:center;padding:0;border:0;background:none;
   cursor:pointer;text-align:left;border-radius:var(--r-s)}
 .row-pick .mark{width:52px;grid-row:span 2}
 .row-pick b{display:block;font-size:var(--t-title-sm);line-height:24px;letter-spacing:-.01em;
@@ -317,61 +357,101 @@ html:not(.js) .search-open,html:not(.js) #navSearch,html:not(.js) #theme{display
 .row-pick small .cat{color:var(--accent-text);font-weight:700}
 .row-dl{flex:none;width:44px;height:44px;border-radius:var(--r-pill);display:grid;place-items:center;
   border:1px solid var(--glass-edge);background:var(--chip);text-decoration:none;
-  box-shadow:inset 0 1px 0 var(--glass-hi);
-  transition:background-color var(--dur-1) var(--ease),color var(--dur-1) var(--ease),
-    border-color var(--dur-1) var(--ease),transform var(--dur-1) var(--ease)}
+  box-shadow:inset 0 1px 0 var(--glass-hi);}
 .row-dl svg{display:block;width:18px;height:18px}
-.row-dl:hover{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);
-  transform:translateY(-1px)}
-.row-more{display:grid;grid-template-rows:0fr;visibility:hidden;
-  transition:grid-template-rows var(--dur-3) var(--ease),visibility 0s var(--dur-3)}
-.row-more>div{overflow:hidden;min-height:0}
+.row-dl:hover{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.row-more{display:none}
 .row-more p{margin:0;padding:0 var(--s4) var(--s4);color:var(--muted);
   font-size:var(--t-body);line-height:24px}
 @media (max-width:900px){
   .selector{grid-template-columns:1fr}
   .showcase{display:none}
-  .app-row.on .row-more{grid-template-rows:1fr;visibility:visible;transition-delay:0s}
+  /* fixed rows on phones too: description always shown, selecting a
+     row changes only its glow — nothing below it ever moves */
+  .app-row{height:116px}
+  .row-main{height:64px;padding:10px var(--s4)}
+  .row-more{display:block}
+  .row-more p{height:52px;padding:0 var(--s4) 12px;font-size:var(--t-caption);
+    line-height:20px;overflow:hidden;display:-webkit-box;
+    -webkit-line-clamp:2;-webkit-box-orient:vertical}
 }
-html:not(.js) .selector{grid-template-columns:1fr}
+html:not(.js) .selector{grid-template-columns:1fr;height:auto}
 html:not(.js) .showcase{display:none}
-html:not(.js) .row-more{grid-template-rows:1fr;visibility:visible}
+html:not(.js) .app-row{height:auto}
+html:not(.js) .row-more{display:block}
 
-/* showcase — accent tint follows the selected app */
-.showcase{position:sticky;top:92px;min-height:min(580px,calc(100vh - 112px));
-  display:grid;place-content:center;justify-items:center;text-align:center;
-  padding:var(--s6);border-radius:var(--r-l);
+/* showcase — accent tint follows the selected app. Height is the
+   list's height exactly (grid stretch); inside, the screenshot is
+   the flexible row and absorbs all spare height, so there is no
+   dead space above, below, or between blocks for any app. */
+.showcase{position:relative;align-self:stretch;justify-self:stretch;
+  width:100%;height:100%;min-height:0;
+  display:flex;padding:20px;border-radius:var(--r-l);
   border:1px solid color-mix(in srgb,var(--a) 34%,var(--glass-edge));
   background:linear-gradient(180deg,var(--sheen),transparent 40%),
     linear-gradient(165deg,color-mix(in srgb,var(--a) 21%,transparent),transparent 70%),
     var(--glass);
   overflow:hidden}
 @media (max-width:900px){.showcase{display:none}}
-.show-inner{display:grid;justify-items:center}
-.show-inner .mark{width:168px;--glow:var(--a);border-radius:22.5%;
-  box-shadow:0 20px 40px -20px color-mix(in srgb,var(--a) 50%,transparent),
-    0 10px 20px -10px rgba(23,10,46,.4)}
-.show-chip{margin-top:var(--s6);font-size:var(--t-caption);font-weight:600;line-height:18px;
-  color:var(--muted);background:var(--chip);
-  border:1px solid var(--glass-edge);border-radius:var(--r-pill);padding:6px var(--s4);
+.show-inner{display:flex;flex-direction:column;gap:10px;width:100%;
+  min-height:0;text-align:left}
+.show-head{display:flex;align-items:center;gap:var(--s4);min-width:0;height:60px;flex:none}
+.show-inner .mark{width:60px;--glow:var(--a);border-radius:22.5%;
+  box-shadow:0 14px 28px -14px color-mix(in srgb,var(--a) 55%,transparent),
+    0 8px 16px -8px rgba(23,10,46,.4)}
+.show-title{flex:1;min-width:0}
+.show-inner h3{margin:0;font-size:28px;letter-spacing:-.02em;line-height:32px;
+  text-shadow:var(--tsh-lg);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.show-chip{display:inline-block;margin-top:var(--s1);white-space:nowrap;font-size:var(--t-caption);
+  font-weight:600;line-height:18px;color:var(--muted);background:var(--chip);
+  border:1px solid var(--glass-edge);border-radius:var(--r-pill);padding:3px var(--s3);
   box-shadow:inset 0 1px 0 var(--glass-hi)}
 .show-chip b{color:var(--accent-text)}
-.show-inner h3{margin:var(--s4) 0 0;font-size:32px;letter-spacing:-.03em;line-height:1.12}
-.show-desc{margin:var(--s3) 0 0;max-width:38ch;color:var(--muted);
-  font-size:var(--t-lead);line-height:26px}
-.show-meta{margin:var(--s4) 0 0;color:var(--muted);
+/* two lines reserved so the screenshot never jumps between apps */
+.show-desc{margin:0;height:48px;flex:none;overflow:hidden;color:var(--muted);
+  font-size:var(--t-body);line-height:24px;display:-webkit-box;
+  -webkit-line-clamp:2;-webkit-box-orient:vertical}
+/* the flexible row: real screenshot, cropped from the top, takes
+   every spare pixel of the list-height box */
+.show-shot{flex:1 1 auto;min-height:0;display:block;overflow:hidden;
+  border:1px solid var(--glass-edge);border-radius:var(--r-m);
+  box-shadow:inset 0 1px 0 var(--glass-hi),0 12px 24px -16px rgba(23,10,46,.45)}
+.show-shot{background:linear-gradient(165deg,
+    color-mix(in srgb,var(--a) 18%,transparent),transparent 72%),var(--glass-soft)}
+.show-shot img{display:block;width:100%;height:100%;object-fit:cover;
+  object-position:top center}
+.show-shot img[hidden]{display:none}
+/* app without a screenshot: same fixed box, icon panel inside —
+   every block keeps its exact size for every app */
+.show-shot-empty{height:100%;display:flex;flex-direction:column;align-items:center;
+  justify-content:center;gap:var(--s3);text-align:center;padding:var(--s5)}
+.show-shot-empty[hidden]{display:none}
+.show-shot-empty .mark{width:64px}
+.show-shot-empty b{font-size:var(--t-title);letter-spacing:-.02em;line-height:28px}
+.show-shot-empty span{color:var(--muted);font-size:var(--t-small);font-weight:600;line-height:20px}
+.show-feats{list-style:none;margin:0;padding:0;display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s2)}
+.show-feats{flex:none}
+.show-feats li{display:flex;align-items:center;gap:6px;height:58px;overflow:hidden;
+  padding:10px var(--s3);border:1px solid var(--glass-edge);
+  border-radius:var(--r-s);background:var(--chip);
+  box-shadow:inset 0 1px 0 var(--glass-hi);
   font-size:var(--t-caption);font-weight:600;line-height:18px}
-.show-inner .btn{margin-top:var(--s5);min-width:220px}
+.show-feats li::before{content:"\2713";flex:none;font-weight:800;color:var(--a)}
+.show-meta{margin:0;height:18px;flex:none;overflow:hidden;white-space:nowrap;
+  text-overflow:ellipsis;text-align:center;color:var(--muted);
+  font-size:var(--t-caption);font-weight:600;line-height:18px}
+.show-ctas{flex:none}
+.show-inner .show-ctas .btn{height:48px}
 
 /* cards — modpacks, uniform grid, titles reserve two lines so
    category, copy and buttons line up across the row */
-.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--s4);margin-top:var(--s6)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--s4);margin-top:var(--s5)}
 .card{position:relative;display:flex;flex-direction:column;border:1px solid var(--line);
   border-radius:var(--r-l);padding:var(--s5);background:var(--panel);box-shadow:var(--shadow);
-  scroll-margin-top:100px;
-  transition:transform var(--dur-2) var(--ease),border-color var(--dur-1) var(--ease),box-shadow var(--dur-2) var(--ease)}
+  scroll-margin-top:100px}
 @media (hover:hover){
-  .card:hover{transform:translateY(-2px);box-shadow:var(--shadow-hover);
+  .card:hover{box-shadow:var(--shadow-hover);
     border-color:color-mix(in srgb,var(--glow,var(--accent)) 45%,var(--line))}
 }
 .card:target{border-color:var(--accent);
@@ -386,27 +466,27 @@ html:not(.js) .row-more{grid-template-rows:1fr;visibility:visible}
   color:var(--accent-text)}
 .card p{flex:1;margin:var(--s3) 0 0;color:var(--muted);
   font-size:var(--t-body);line-height:24px}
-.card .go{align-self:flex-start;display:inline-flex;align-items:center;gap:var(--s2);
+.card .go{align-self:stretch;justify-content:center;display:inline-flex;align-items:center;gap:var(--s2);
   min-height:44px;margin-top:var(--s5);padding:0 var(--s5);border-radius:var(--r-pill);
   border:1px solid var(--glass-edge);background:var(--chip);text-decoration:none;
   box-shadow:inset 0 1px 0 var(--glass-hi);
-  font-size:var(--t-small);font-weight:700;line-height:20px;
-  transition:background-color var(--dur-1) var(--ease),color var(--dur-1) var(--ease),border-color var(--dur-1) var(--ease)}
+  font-size:var(--t-small);font-weight:700;line-height:20px;}
 .card .go svg{display:block;width:16px;height:16px}
 .card:hover .go,.card .go:focus-visible{background:var(--accent);
   color:var(--accent-ink);border-color:var(--accent)}
 
 /* video panel */
 .panel{display:grid;grid-template-columns:1fr 1fr;gap:var(--s6);align-items:center;
-  margin-top:var(--s6);padding:var(--s6);border:1px solid var(--line);
+  margin-top:var(--s5);padding:28px;border:1px solid var(--line);
   border-radius:var(--r-l);background:var(--panel);box-shadow:var(--shadow)}
-.panel .big{margin:0;color:var(--ink);font-size:clamp(26px,3vw,32px);font-weight:800;
+.panel .big{margin:0;color:var(--ink);font-size:clamp(24px,3vw,30px);text-shadow:var(--tsh-lg);font-weight:800;
   letter-spacing:-.03em;line-height:1.2;text-wrap:balance}
 .panel .big-dim{color:var(--muted)}
 .panel p{margin:var(--s4) 0 0;max-width:52ch;color:var(--muted);
   font-size:var(--t-lead);line-height:26px}
 .panel .cta{margin-top:var(--s5)}
 .stage{--wave-c:76px;position:relative;overflow:hidden;padding:var(--s6) var(--s5);
+  text-shadow:var(--tsh-stage);
   border:1px solid var(--glass-edge);border-radius:var(--r-m);
   background:linear-gradient(160deg,rgba(255,255,255,.1),transparent 45%),var(--stage);
   box-shadow:inset 0 1px 0 rgba(255,255,255,.16),inset 0 0 44px rgba(168,85,247,.14)}
@@ -414,25 +494,21 @@ html:not(.js) .row-more{grid-template-rows:1fr;visibility:visible}
 .wave i{width:4px;border-radius:99px;height:calc(var(--h)*1.4px);background:#c084fc;opacity:.8}
 .play{position:absolute;left:50%;top:var(--wave-c);width:64px;height:64px;margin:-32px 0 0 -32px;
   border-radius:var(--r-pill);display:grid;place-items:center;background:#a855f7;color:#160a2e;
-  box-shadow:0 14px 32px -12px rgba(168,85,247,.75),0 0 18px -6px rgba(168,85,247,.5);
-  transition:transform var(--dur-2) var(--ease)}
+  box-shadow:0 14px 32px -12px rgba(168,85,247,.75),0 0 18px -6px rgba(168,85,247,.5)}
 .play svg{display:block;width:24px;height:24px;margin-left:4px}
-.play:hover{transform:scale(1.04)}
-.play:active{transform:scale(.96)}
+.play:hover{box-shadow:0 14px 32px -10px rgba(168,85,247,.9),0 0 30px -4px rgba(168,85,247,.75)}
 .stage .stage-note{margin:var(--s4) 0 0;max-width:none;text-align:center;color:#c0b5d6;
   font-size:var(--t-caption);font-weight:600;line-height:18px}
 
 /* follow */
-.links{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--s4);margin-top:var(--s6)}
+.links{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--s4);margin-top:var(--s5)}
 .link-card{position:relative;display:flex;align-items:center;gap:var(--s4);
   border:1px solid var(--line);border-radius:var(--r-l);padding:var(--s5);
-  background:var(--panel);box-shadow:var(--shadow);text-decoration:none;
-  transition:transform var(--dur-2) var(--ease),border-color var(--dur-1) var(--ease),box-shadow var(--dur-2) var(--ease)}
+  background:var(--panel);box-shadow:var(--shadow);text-decoration:none}
 @media (hover:hover){
-  .link-card:hover{transform:translateY(-2px);box-shadow:var(--shadow-hover);
+  .link-card:hover{box-shadow:var(--shadow-hover);
     border-color:color-mix(in srgb,var(--glow,var(--accent)) 45%,var(--line))}
 }
-.link-card:active{transform:translateY(-1px)}
 .link-card .mark{width:56px}
 .link-card .txt{flex:1;min-width:0}
 .link-card .txt b{display:block;font-size:var(--t-title-sm);line-height:24px;letter-spacing:-.01em}
@@ -443,13 +519,12 @@ html:not(.js) .row-more{grid-template-rows:1fr;visibility:visible}
 .link-card .ext-arrow svg{display:block;width:16px;height:16px}
 
 /* footer — same 4 columns as the cards */
-footer{margin-top:var(--s9);border-top:1px solid var(--glass-edge);color:var(--muted);
+footer{margin-top:var(--s8);border-top:1px solid var(--glass-edge);color:var(--muted);
   font-size:var(--t-small);line-height:20px;
   background:linear-gradient(180deg,var(--sheen),transparent 34%),var(--glass-soft);
-  -webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);
   box-shadow:inset 0 1px 0 var(--glass-hi)}
 .foot-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--s4);
-  align-items:start;padding:var(--s8) 0 var(--s7)}
+  align-items:start;padding:var(--s7) 0 var(--s6)}
 .foot-brand{display:inline-flex;align-items:center;gap:var(--s3);color:var(--ink);
   font-size:var(--t-title);font-weight:800;letter-spacing:-.02em;line-height:28px;
   text-decoration:none}
@@ -461,33 +536,33 @@ footer{margin-top:var(--s9);border-top:1px solid var(--glass-edge);color:var(--m
 .fcol ul{margin:0;padding:0;list-style:none}
 .fcol .cols2{display:grid;grid-template-rows:repeat(4,auto);grid-auto-flow:column;grid-auto-columns:max-content;column-gap:var(--s6)}
 .fcol a{display:inline-block;padding:6px 0;color:var(--muted);font-weight:600;line-height:20px;
-  text-decoration:none;transition:color var(--dur-1) var(--ease)}
+  text-decoration:none}
 .fcol a:hover{color:var(--accent-text)}
-.foot-base{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:var(--s2) var(--s6);
+.foot-base{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;text-align:center;gap:var(--s2) var(--s6);
   padding:var(--s5) 0 var(--s7);border-top:1px solid var(--line);
   font-size:var(--t-caption);line-height:18px}
+.foot-base>:first-child{justify-self:start;text-align:left}
 .foot-base a{justify-self:end;color:var(--muted);font-weight:600;text-decoration:none}
 .foot-base a:hover{color:var(--accent-text)}
 
 /* search dialog */
-dialog{width:min(560px,calc(100% - 32px));margin:min(12vh,96px) auto auto;
+dialog{width:min(640px,calc(100% - 32px));margin:min(12vh,96px) auto auto;
   margin-top:min(12dvh,96px);padding:var(--s3);
   border:1px solid var(--glass-edge);border-radius:var(--r-l);color:var(--ink);
   background:linear-gradient(180deg,var(--sheen),transparent 40%),var(--glass-strong);
-  -webkit-backdrop-filter:blur(16px) saturate(1.45) brightness(1.02);backdrop-filter:blur(16px) saturate(1.45) brightness(1.02);
+  -webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);
   box-shadow:inset 0 1px 0 var(--glass-hi),0 32px 64px -24px rgba(23,10,46,.55)}
 dialog::backdrop{background:rgba(10,5,20,.42);
   -webkit-backdrop-filter:blur(6px) saturate(1.3);backdrop-filter:blur(6px) saturate(1.3)}
 dialog[open]{animation:dlgIn var(--dur-2) var(--ease)}
-@keyframes dlgIn{from{opacity:0;transform:translateY(8px) scale(.99)}}
+@keyframes dlgIn{from{opacity:0;transform:translateY(8px)}}
 .dlg-search{position:relative}
 .dlg-search svg{position:absolute;left:var(--s4);top:50%;width:20px;height:20px;
   color:var(--muted);pointer-events:none;transform:translateY(-50%)}
 .dlg-search input{width:100%;min-height:52px;padding:0 var(--s4) 0 48px;
   border-radius:var(--r-m);border:1px solid var(--glass-edge);background:var(--glass-soft);color:var(--ink);
-  font:inherit;font-size:var(--t-lead);line-height:24px;outline:none;
-  transition:border-color var(--dur-1) var(--ease),box-shadow var(--dur-1) var(--ease)}
-.dlg-search input::placeholder{color:var(--muted)}
+  font:inherit;font-size:var(--t-lead);line-height:24px;outline:none;}
+.dlg-search input::placeholder{color:var(--muted);opacity:1;text-shadow:var(--tsh)}
 .dlg-search input:focus{border-color:var(--accent);
   box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 25%,transparent)}
 #res{max-height:52vh;max-height:52dvh;overflow:auto;margin-top:var(--s2);display:grid;gap:2px}
@@ -501,11 +576,10 @@ dialog[open]{animation:dlgIn var(--dur-2) var(--ease)}
 .dlg-foot{display:flex;gap:var(--s4);padding:var(--s3) var(--s3) var(--s1);color:var(--muted);
   font-size:var(--t-caption-xs);font-weight:600;line-height:18px}
 
-/* glossy material — every panel frosted over the dot field: one
-   shared rule, modest blur so the animated background stays cheap
-   to composite, dots glowing through softened. */
+/* glossy material — translucent panels over the dot field, no
+   backdrop blur: the field animates, and blur over it would force
+   every panel to repaint on every frame. */
 .shelf,.search-open,.app-row,.showcase,.card,.panel,.link-card{
-  -webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);
   box-shadow:var(--glass-shadow)}
 .shelf,.search-open,.app-row,.card,.panel,.link-card{
   border-color:var(--glass-edge);
@@ -526,11 +600,12 @@ dialog[open]{animation:dlgIn var(--dur-2) var(--ease)}
     -webkit-backdrop-filter:none;backdrop-filter:none}
 }
 
-/* glossy finish — one clean specular rim + a soft pointer sheen.
+/* glossy finish — one clean specular rim + a soft sheen.
    ::before = 1px rim, bright along the top, fading down the sides.
-   ::after  = gentle sheen pool at the pointer (--mx/--my from JS)
-   over a faint top gloss band. Standard motion, nothing morphs. */
-nav .wrap,.shelf,.principles,.search-open,.app-row,.showcase,.card,.panel,
+   ::after  = fixed sheen pool at the top, opacity fade only — it
+   never tracks the pointer, so hover costs no repaint per move. */
+/* .showcase stays sticky (also a containing block for its rim/sheen) */
+nav .wrap,.shelf,.principles,.search-open,.app-row,.card,.panel,
 .link-card,.btn,.icon-btn,.row-dl,.card .go{position:relative}
 nav .wrap::before,.shelf::before,.principles::before,.search-open::before,
 .app-row::before,.showcase::before,.card::before,.panel::before,
@@ -550,7 +625,7 @@ nav .wrap::after,.shelf::after,.principles::after,.search-open::after,
   content:"";position:absolute;inset:0;border-radius:inherit;
   pointer-events:none;z-index:2;opacity:0;transition:opacity var(--dur-2) var(--ease);
   background:
-    radial-gradient(340px circle at var(--mx,50%) var(--my,0%),
+    radial-gradient(340px circle at 50% 0%,
       color-mix(in srgb,var(--sheen) 55%,transparent),transparent 65%),
     linear-gradient(180deg,color-mix(in srgb,var(--spec) 16%,transparent),transparent 38%)}
 @media (hover:hover){
@@ -565,38 +640,17 @@ nav .wrap::after,.shelf::after,.principles::after,.search-open::after,
     0 4px 14px -8px rgba(23,10,46,.4);
   transition:transform var(--dur-3) var(--ease),opacity var(--dur-1) var(--ease)}
 .icon-btn{background:var(--glass-soft);border:1px solid var(--glass-edge);
-  -webkit-backdrop-filter:blur(8px) saturate(1.35);backdrop-filter:blur(8px) saturate(1.35);
   box-shadow:inset 0 1px 0 var(--glass-hi)}
 .icon-btn:hover{background:var(--glass-strong)}
 .play{background:linear-gradient(180deg,rgba(255,255,255,.38),transparent 52%),#a855f7;
   box-shadow:inset 0 1px 0 rgba(255,255,255,.55),
     0 14px 32px -12px rgba(168,85,247,.75),0 0 18px -6px rgba(168,85,247,.5)}
-/* standard control motion: 1px lift on hover, gentle press */
-.btn,.icon-btn,.row-dl,.card .go,.play{
-  transition:transform var(--dur-1) var(--ease),border-color var(--dur-1) var(--ease),
-    background-color var(--dur-1) var(--ease),color var(--dur-1) var(--ease),
-    box-shadow var(--dur-2) var(--ease)}
-.btn:hover,.icon-btn:hover,.row-dl:hover,.card .go:hover{transform:translateY(-1px)}
-.btn:active,.card .go:active{transform:translateY(0) scale(.98)}
-.icon-btn:active,.row-dl:active{transform:scale(.95)}
-.play:hover{transform:scale(1.04)}
-.play:active{transform:scale(.97)}
-nav a{transition:color var(--dur-1) var(--ease)}
-nav a:active{transform:scale(.97)}
-.mark{transition:transform var(--dur-2) var(--ease)}
-@media (hover:hover){
-  .card:hover .mark,.link-card:hover .mark,.shelf-grid a:hover .mark{
-    transform:translateY(-2px)}
-  .card:hover,.link-card:hover{transform:translateY(-2px)}
-}
-.card,.link-card{transition:transform var(--dur-2) var(--ease),
-  border-color var(--dur-1) var(--ease),box-shadow var(--dur-2) var(--ease)}
-.card:active,.link-card:active{transform:translateY(-1px)}
-.app-row{transition:border-color var(--dur-2) var(--ease),
-  background-color var(--dur-2) var(--ease),transform var(--dur-2) var(--ease)}
-.shelf-grid a:active .mark{transform:scale(.96)}
+/* fixed controls: hover/press change colour and glow only —
+   nothing lifts, scales or moves, so nothing ever reflows */
+.btn:active,.icon-btn:active,.row-dl:active,.row-open:active,
+.card .go:active,.play:active{filter:brightness(.94)}
 dialog[open]{animation:dlgIn var(--dur-2) var(--ease)}
-@keyframes dlgIn{from{opacity:0;transform:translateY(6px) scale(.985)}}
+@keyframes dlgIn{from{opacity:0;transform:translateY(6px)}}
 /* glossy fallbacks: no blur / reduced transparency / forced colors /
    print drop the rim and sheen, keep opaque panels */
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
@@ -647,33 +701,33 @@ html:not(.js) .app-page{display:block}
   line-height:20px;text-decoration:none}
 .back-home:hover{border-color:var(--accent)}
 .page-path{color:var(--muted);font-size:var(--t-caption);font-weight:600;line-height:18px}
-.page-hero{display:grid;grid-template-columns:168px minmax(0,1fr);gap:var(--s6);align-items:center;
-  padding:var(--s6);border:1px solid color-mix(in srgb,var(--glow) 34%,var(--glass-edge));
+.page-hero{display:grid;grid-template-columns:auto minmax(0,1fr);gap:var(--s6);align-items:center;
+  padding:var(--s5);border:1px solid color-mix(in srgb,var(--glow) 34%,var(--glass-edge));
   border-radius:var(--r-l);overflow:hidden;
   background:linear-gradient(180deg,var(--sheen),transparent 40%),
     linear-gradient(165deg,color-mix(in srgb,var(--glow) 20%,transparent),transparent 70%),var(--glass);
-  -webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);box-shadow:var(--glass-shadow)}
-.page-hero .mark{width:168px;box-shadow:0 20px 40px -20px color-mix(in srgb,var(--glow) 50%,transparent),0 10px 20px -10px rgba(23,10,46,.4)}
-.page-hero h2{font-size:clamp(36px,5vw,52px)}
+  box-shadow:var(--glass-shadow)}
+.page-hero .mark{width:112px;box-shadow:0 20px 40px -20px color-mix(in srgb,var(--glow) 50%,transparent),0 10px 20px -10px rgba(23,10,46,.4)}
+.page-hero h2{font-size:clamp(30px,4.4vw,36px)}
 .page-hero h2:focus{outline:none}
 .page-desc{margin:var(--s3) 0 0;max-width:52ch;color:var(--muted);font-size:var(--t-lead);line-height:28px}
 .page-meta{display:flex;flex-wrap:wrap;gap:var(--s2);margin-top:var(--s4)}
 .page-meta .ver{font-size:var(--t-caption)}
-.page-cta{display:flex;flex-wrap:wrap;gap:var(--s3);margin-top:var(--s5)}
+.page-cta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s3);width:min(100%,364px);margin-top:var(--s5)}
 .page-feats{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--s4);margin:var(--s4) 0 0;padding:0;list-style:none}
 .page-feats li{border:1px solid var(--glass-edge);border-radius:var(--r-m);padding:var(--s5);
   background:linear-gradient(180deg,var(--sheen),transparent 44%),var(--glass);
-  -webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);box-shadow:var(--glass-shadow);
+  box-shadow:var(--glass-shadow);
   font-size:var(--t-body);font-weight:600;line-height:24px}
 .page-feats svg{display:block;width:22px;height:22px;color:var(--glow,var(--accent));margin-bottom:var(--s3)}
 .page-cols{display:grid;grid-template-columns:1fr 1fr;gap:var(--s4);margin-top:var(--s4)}
 .page-box{border:1px solid var(--glass-edge);border-radius:var(--r-m);padding:var(--s5);
   background:linear-gradient(180deg,var(--sheen),transparent 44%),var(--glass);
-  -webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);box-shadow:var(--glass-shadow)}
+  box-shadow:var(--glass-shadow)}
 .page-box h3{margin:0;font-size:var(--t-title);letter-spacing:-.02em;line-height:28px}
 .page-box p{margin:var(--s2) 0 0;color:var(--muted);font-size:var(--t-body);line-height:24px}
 .page-box a{color:var(--accent-text);font-weight:700}
-.page-others{margin-top:var(--s7)}
+.page-others{margin-top:var(--s6)}
 .page-others h3{margin:0 0 var(--s4);font-size:var(--t-title);letter-spacing:-.02em;line-height:28px}
 .other-grid{display:flex;flex-wrap:wrap;gap:var(--s3)}
 .other-grid a{display:inline-flex;align-items:center;gap:var(--s3);min-height:52px;padding:var(--s2) var(--s4) var(--s2) var(--s2);
@@ -687,27 +741,29 @@ html:not(.js) .app-page{display:block}
   box-shadow:inset 0 1px 0 var(--glass-hi)}
 .row-open svg{display:block;width:18px;height:18px}
 .row-open:hover{border-color:var(--glow,var(--accent));color:var(--accent-text)}
-.show-ctas{display:flex;flex-wrap:wrap;justify-content:center;gap:var(--s3);margin-top:var(--s5)}
-.show-inner .show-ctas .btn{margin-top:0;min-width:0}
+.show-ctas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s3);
+  width:100%;margin:0}
+.show-inner .show-ctas .btn{margin-top:0;min-width:0;padding:0 var(--s3);font-size:var(--t-small);white-space:nowrap}
 @media (max-width:900px){.page-feats{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:640px){
   .page-hero{grid-template-columns:1fr;justify-items:start;gap:var(--s5);padding:var(--s5)}
-  .page-hero .mark{width:112px}
+  .page-hero .mark{width:96px}
   .page-cols{grid-template-columns:1fr}
   .page-feats{grid-template-columns:1fr;gap:var(--s3)}
-  .page-cta .btn{flex:1 1 100%}
-  .row-dl,.row-open{width:40px;height:40px}
-  .row-main{gap:var(--s2);padding:var(--s3)}
+  .page-cta{width:100%}
+  .row-dl,.row-open{width:44px;height:44px}
+  .row-main{gap:var(--s2);padding:10px var(--s3)}
+  .row-more p{padding-inline:var(--s3)}
   .row-pick{grid-template-columns:44px minmax(0,1fr);column-gap:var(--s3)}
   .row-pick .mark{width:44px}
   .row-pick small{font-size:var(--t-caption)}
 }
-.page-sec{margin-top:var(--s7)}
+.page-sec{margin-top:var(--s6)}
 .page-sec>h3{margin:0 0 var(--s4);font-size:var(--t-title);letter-spacing:-.02em;line-height:28px}
 .shots{display:grid;grid-template-columns:1fr 1fr;gap:var(--s4)}
 .shot{margin:0;border:1px solid var(--glass-edge);border-radius:var(--r-m);overflow:hidden;
   background:linear-gradient(180deg,var(--sheen),transparent 44%),var(--glass);
-  -webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);box-shadow:var(--glass-shadow)}
+  box-shadow:var(--glass-shadow)}
 .shot img{display:block;width:100%;height:auto}
 .shot figcaption{padding:var(--s3) var(--s4) var(--s4);color:var(--muted);
   font-size:var(--t-small);line-height:20px}
@@ -715,7 +771,7 @@ html:not(.js) .app-page{display:block}
 .feat-grid li{display:flex;gap:var(--s3);align-items:flex-start;border:1px solid var(--glass-edge);
   border-radius:var(--r-m);padding:var(--s5);
   background:linear-gradient(180deg,var(--sheen),transparent 44%),var(--glass);
-  -webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);box-shadow:var(--glass-shadow)}
+  box-shadow:var(--glass-shadow)}
 .feat-grid svg{display:block;width:20px;height:20px;flex:none;color:var(--glow,var(--accent));margin-top:2px}
 .feat-grid b{display:block;font-size:var(--t-body);line-height:22px}
 .feat-grid span span{display:block;color:var(--muted);font-size:var(--t-small);line-height:21px;margin-top:var(--s1)}
@@ -726,29 +782,46 @@ html:not(.js) .app-page{display:block}
 .faq-list{display:grid;gap:var(--s3)}
 .faq{border:1px solid var(--glass-edge);border-radius:var(--r-m);padding:0 var(--s5);
   background:linear-gradient(180deg,var(--sheen),transparent 44%),var(--glass);
-  -webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);box-shadow:var(--glass-shadow)}
+  box-shadow:var(--glass-shadow)}
 .faq summary{cursor:pointer;padding:var(--s4) 0;font-weight:700;font-size:var(--t-body);line-height:24px}
 .faq summary:hover{color:var(--accent-text)}
 .faq p{margin:0 0 var(--s4);color:var(--muted);font-size:var(--t-body);line-height:24px;max-width:72ch}
 @media (max-width:760px){.shots,.feat-grid{grid-template-columns:1fr}}
 @media print{.app-page[hidden]{display:none!important}.faq p{display:block}}
 
-/* motion — one reveal, staggered by row; nothing hides content */
-@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+/* motion — load: nav drops in, hero rises in stagger, shelf icons pop.
+   Tab change (nav, app page, search, FAQ): WAAPI stagger in JS.
+   Showcase pick on hover: instant swap, no animation at all.
+   Scroll reveal: one soft rise, once. Transform + opacity only,
+   backwards fill so nothing is ever hidden without JS or after it ends. */
+@keyframes riseIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes navIn{from{opacity:0;transform:translateY(-14px)}to{opacity:1;transform:none}}
+@keyframes popIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes backdropIn{from{opacity:0}}
+@keyframes vtOut{to{opacity:0}}
+@keyframes vtIn{from{opacity:0}}
 @keyframes wavePulse{from{transform:scaleY(.4);opacity:.55}to{transform:scaleY(1);opacity:.95}}
 @keyframes dotPulse{0%,100%{opacity:1}50%{opacity:.35}}
-html.js:not(.rm) .hero .fade{animation:fadeUp .45s var(--ease) backwards;animation-delay:calc(var(--i,0)*50ms)}
+html.js:not(.rm) nav{animation:navIn var(--dur-4) var(--ease) backwards}
+html.js:not(.rm) .hero .fade{animation:riseIn .6s var(--ease) backwards;animation-delay:calc(var(--i,0)*60ms)}
+html.js:not(.rm) .shelf-grid a{animation:popIn .5s var(--ease) backwards;
+  animation-delay:calc(180ms + var(--i,0)*45ms)}
 html.js:not(.rm) .reveal.in,html.js:not(.rm) .app-row.in,html.js:not(.rm) .card.in,
 html.js:not(.rm) .link-card.in,html.js:not(.rm) .principles li.in{
-  animation:fadeUp .45s var(--ease) backwards;animation-delay:calc(var(--i,0)*35ms)}
+  animation:riseIn var(--dur-4) var(--ease) backwards;animation-delay:calc(var(--i,0)*45ms)}
 html.js:not(.rm) .shelf.live .live-dot{animation:dotPulse 2.2s ease-in-out infinite}
 html.js:not(.rm) .panel.live .wave i{animation:wavePulse 1.4s ease-in-out infinite alternate backwards;
   animation-delay:calc(var(--d,0)*90ms)}
+html.js:not(.rm) dialog[open]::backdrop{animation:backdropIn var(--dur-2) var(--ease)}
 ::view-transition-group(*){animation-duration:.3s;animation-timing-function:var(--ease)}
+::view-transition-old(root){animation:vtOut .28s var(--ease) both}
+::view-transition-new(root){animation:vtIn .28s var(--ease) both}
 .in.settled{animation:none!important}
 
 /* responsive — same grid, fewer columns, same tokens */
 @media (max-width:1024px){
+  .principles{grid-template-columns:repeat(2,1fr);gap:0 var(--s5)}
+  .principles li:nth-child(n+3){border-top:1px solid var(--line)}
   .grid,.links{grid-template-columns:repeat(2,1fr)}
   .foot-grid{grid-template-columns:repeat(2,1fr);gap:var(--s6) var(--s4)}
   .foot-tag{max-width:44ch}
@@ -761,14 +834,13 @@ html.js:not(.rm) .panel.live .wave i{animation:wavePulse 1.4s ease-in-out infini
 }
 @media (max-width:760px){
   .principles{grid-template-columns:repeat(2,1fr);gap:0 var(--s4)}
-  .principles li{padding:var(--s5) 0}
+  .principles li{padding:20px 0}
   .principles li:nth-child(n+3){border-top:1px solid var(--line)}
 }
 @media (max-width:640px){
   :root{--blur:blur(10px) saturate(1.35) brightness(1.02)}
   .principles{padding-inline:var(--s4)}
-  .wrap{width:calc(100% - 32px)}
-  section{padding-top:var(--s8)}
+  section{padding-top:var(--s7)}
   .hero-grid{padding:var(--s6) 0 var(--s5)}
   .grid,.links{grid-template-columns:1fr;gap:var(--s3)}
   .card{display:grid;grid-template-columns:56px minmax(0,1fr);column-gap:var(--s4);padding:var(--s5)}
@@ -798,8 +870,8 @@ html.js:not(.rm) .panel.live .wave i{animation:wavePulse 1.4s ease-in-out infini
   nav .wrap{padding-left:var(--s3)}
   nav a{padding:0 var(--s3);font-size:var(--t-caption)}
   nav a.brand{padding:0 var(--s1) 0 0}
-  .icon-btn{width:36px;height:36px}
-  h1{font-size:56px}
+  .icon-btn{width:40px;height:40px}
+  h1{font-size:50px}
 }
 @media (max-width:520px){
   nav a.brand .brand-name{display:none}
@@ -811,13 +883,11 @@ html.js:not(.rm) .panel.live .wave i{animation:wavePulse 1.4s ease-in-out infini
 @media (max-width:380px){
   nav a{padding:0 5px}
   nav a.brand img{width:28px;height:28px}
-  .icon-btn{width:34px;height:34px}
+  .icon-btn{width:38px;height:38px}
   nav .wrap{padding-left:var(--s3)}
 }
 @media (max-width:340px){nav a{padding:0 4px;font-size:var(--t-caption-xs)}.nav-links{gap:0}}
 @media (hover:none){
-  .card:hover,.link-card:hover,.btn:hover,.play:hover{transform:none}
-  .card:hover .mark,.link-card:hover .mark,.shelf-grid a:hover .mark{transform:none}
   .btn:hover{border-color:var(--line)}
   .btn.primary:hover{border-color:var(--accent)}
   .row-dl:hover{background:var(--chip);color:inherit;border-color:var(--line)}
@@ -825,18 +895,131 @@ html.js:not(.rm) .panel.live .wave i{animation:wavePulse 1.4s ease-in-out infini
   .icon-btn:hover{background:transparent;color:var(--muted)}
   .search-open:hover{border-color:var(--line);color:var(--muted)}
 }
-@media (min-width:901px) and (max-height:780px){
-  .showcase{padding:var(--s5) var(--s6)}
-  .show-inner .mark{width:128px}
-  .show-chip{margin-top:var(--s5)}
-  .show-inner h3{margin-top:var(--s3);font-size:28px}
-  .show-desc{margin-top:var(--s2)}
-  .show-meta{margin-top:var(--s3)}
-  .show-inner .btn{margin-top:var(--s4)}
+
+/* short landscape windows: compress vertical rhythm, keep columns */
+@media (min-width:901px) and (max-height:560px){
+  .hero-grid{padding:var(--s5) 0}
+  section{padding-top:var(--s7)}
 }
+/* smallest phones: everything still fits, nothing clipped */
+@media (max-width:340px){
+  h1{font-size:46px}
+  nav a{padding:0 3px;font-size:11px}
+  nav a.brand img{width:26px;height:26px}
+  .icon-btn{width:36px;height:36px}
+  .btn{padding:0 var(--s4)}
+  .shelf{padding:var(--s4) var(--s3)}
+}
+/* modpack cards — own-colour glow. Each card's --glow (VulkGod red,
+   Project Quality pink, Skyblock fuchsia, Hermes cyan) drives the
+   whole hover: layered halo, tinted rim, fixed light pool, icon
+   bloom, title glow and a matching button — not the generic purple.
+   The card never lifts or resizes; the tint fades with opacity and
+   the halo applies in one paint (no shadow transition). Halo radius
+   steps down with the grid (4 → 2 → 1 columns) so it never swamps
+   neighbours or clips at phone width; touch gets the same glow on
+   press / focus instead of sticky hover. */
+#modpacks .card{
+  --halo:inset 0 1px 0 var(--glass-hi),
+    inset 0 0 0 1px color-mix(in srgb,var(--glow) 42%,transparent),
+    0 26px 50px -20px color-mix(in srgb,var(--glow) 78%,transparent),
+    0 0 36px -4px color-mix(in srgb,var(--glow) 66%,transparent),
+    0 0 92px -14px color-mix(in srgb,var(--glow) 52%,transparent);
+  border-color:color-mix(in srgb,var(--glow) 26%,var(--glass-edge))}
+#modpacks .card::before{opacity:.7;transition:opacity var(--dur-2) var(--ease);
+  background:linear-gradient(180deg,
+    color-mix(in srgb,var(--glow) 72%,#fff),
+    color-mix(in srgb,var(--glow) 36%,transparent) 42%,
+    color-mix(in srgb,var(--glow) 22%,transparent))}
+#modpacks .card::after{background:
+  radial-gradient(440px circle at 50% 0%,
+    color-mix(in srgb,var(--glow) 30%,transparent),transparent 62%),
+  linear-gradient(180deg,
+    color-mix(in srgb,var(--glow) 19%,transparent),transparent 60%)}
+#modpacks .card .cat,#modpacks .card .ver{}
+/* lit state — shared by hover, keyboard focus and touch press */
+#modpacks .card:focus-within,#modpacks .card:active{
+  z-index:3;border-color:color-mix(in srgb,var(--glow) 82%,var(--glass-edge));
+  box-shadow:var(--halo)}
+#modpacks .card:focus-within::before,#modpacks .card:active::before{opacity:1}
+#modpacks .card:focus-within::after,#modpacks .card:active::after{opacity:1}
+#modpacks .card:focus-within .mark,#modpacks .card:active .mark{
+  box-shadow:0 14px 30px -10px color-mix(in srgb,var(--glow) 85%,transparent),
+    0 0 28px -2px color-mix(in srgb,var(--glow) 75%,transparent),
+    0 0 58px -10px color-mix(in srgb,var(--glow) 58%,transparent)}
+#modpacks .card:focus-within h3,#modpacks .card:active h3{
+  text-shadow:var(--tsh-lg),0 0 20px color-mix(in srgb,var(--glow) 52%,transparent)}
+#modpacks .card:focus-within .cat,#modpacks .card:active .cat{
+  color:color-mix(in srgb,var(--glow) 66%,var(--ink))}
+#modpacks .card:focus-within .ver,#modpacks .card:active .ver{color:var(--ink);
+  border-color:color-mix(in srgb,var(--glow) 62%,var(--glass-edge));
+  box-shadow:inset 0 1px 0 var(--glass-hi),
+    0 0 16px -4px color-mix(in srgb,var(--glow) 68%,transparent)}
+#modpacks .card:focus-within .go,#modpacks .card:active .go{color:#fff;
+  text-shadow:0 1px 3px rgba(0,0,0,.45);
+  border-color:color-mix(in srgb,var(--glow) 74%,#fff);
+  background:linear-gradient(180deg,
+    color-mix(in srgb,var(--glow) 66%,#24103f),
+    color-mix(in srgb,var(--glow) 52%,#120826));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.42),
+    0 14px 30px -12px color-mix(in srgb,var(--glow) 90%,transparent),
+    0 0 26px -4px color-mix(in srgb,var(--glow) 76%,transparent)}
+@media (hover:hover) and (pointer:fine){
+  #modpacks .card:hover{z-index:3;
+    border-color:color-mix(in srgb,var(--glow) 82%,var(--glass-edge));
+    box-shadow:var(--halo);
+    background:linear-gradient(180deg,var(--sheen),transparent 52%),
+      color-mix(in srgb,var(--glow) 9%,var(--glass))}
+  #modpacks .card:hover::before{opacity:1}
+  #modpacks .card:hover .mark{
+    box-shadow:0 14px 30px -10px color-mix(in srgb,var(--glow) 85%,transparent),
+      0 0 28px -2px color-mix(in srgb,var(--glow) 75%,transparent),
+      0 0 58px -10px color-mix(in srgb,var(--glow) 58%,transparent)}
+  #modpacks .card:hover h3{
+    text-shadow:var(--tsh-lg),0 0 20px color-mix(in srgb,var(--glow) 52%,transparent)}
+  #modpacks .card:hover .cat{color:color-mix(in srgb,var(--glow) 66%,var(--ink))}
+  #modpacks .card:hover .ver{color:var(--ink);
+    border-color:color-mix(in srgb,var(--glow) 62%,var(--glass-edge));
+    box-shadow:inset 0 1px 0 var(--glass-hi),
+      0 0 16px -4px color-mix(in srgb,var(--glow) 68%,transparent)}
+  #modpacks .card:hover .go{color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.45);
+    border-color:color-mix(in srgb,var(--glow) 74%,#fff);
+    background:linear-gradient(180deg,
+      color-mix(in srgb,var(--glow) 66%,#24103f),
+      color-mix(in srgb,var(--glow) 52%,#120826));
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.42),
+      0 14px 30px -12px color-mix(in srgb,var(--glow) 90%,transparent),
+      0 0 26px -4px color-mix(in srgb,var(--glow) 76%,transparent)}
+}
+/* halo scales with the grid: 2 columns, then 1 on phones */
+@media (max-width:1024px){
+  #modpacks .card{
+    --halo:inset 0 1px 0 var(--glass-hi),
+      inset 0 0 0 1px color-mix(in srgb,var(--glow) 42%,transparent),
+      0 22px 44px -18px color-mix(in srgb,var(--glow) 78%,transparent),
+      0 0 30px -4px color-mix(in srgb,var(--glow) 66%,transparent),
+      0 0 72px -14px color-mix(in srgb,var(--glow) 50%,transparent)}
+}
+@media (max-width:640px){
+  #modpacks .card{
+    --halo:inset 0 1px 0 var(--glass-hi),
+      inset 0 0 0 1px color-mix(in srgb,var(--glow) 46%,transparent),
+      0 18px 38px -16px color-mix(in srgb,var(--glow) 80%,transparent),
+      0 0 26px -2px color-mix(in srgb,var(--glow) 70%,transparent),
+      0 0 56px -12px color-mix(in srgb,var(--glow) 52%,transparent)}
+  #modpacks .card::after{background:
+    radial-gradient(320px circle at 50% 0%,
+      color-mix(in srgb,var(--glow) 28%,transparent),transparent 62%),
+    linear-gradient(180deg,
+      color-mix(in srgb,var(--glow) 18%,transparent),transparent 60%)}
+}
+@media print{#modpacks .card{box-shadow:none}}
+
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{animation:none!important;transition:none!important}
+  ::view-transition-group(*),::view-transition-old(root),
+  ::view-transition-new(root){animation:none!important}
 }
 @media (prefers-contrast:more){:root{--muted:light-dark(#332a47,#e6def7);--line:light-dark(#b7a6dd,#52427d)}}
 @media (forced-colors:active){
@@ -850,7 +1033,8 @@ html.js:not(.rm) .panel.live .wave i{animation:wavePulse 1.4s ease-in-out infini
   .card,.panel,.link-card,.app-row,.principles{background:#fff;backdrop-filter:none;box-shadow:none;break-inside:avoid}
   footer{background:#fff;backdrop-filter:none}
   .hero-grid,.selector{grid-template-columns:1fr;padding:var(--s5) 0}
-  .row-more{grid-template-rows:1fr;visibility:visible}
+  .app-row{height:auto}
+  .row-more{display:block}
   .foot-grid{grid-template-columns:repeat(2,1fr)}
 }
 </style>
@@ -892,13 +1076,13 @@ html.js:not(.rm) .panel.live .wave i{animation:wavePulse 1.4s ease-in-out infini
     <div class="shelf fade" style="--i:2">
       <div class="shelf-head"><b>Windows apps</b><span><span class="live-dot" aria-hidden="true"></span>7 · portable</span></div>
       <div class="shelf-grid">
-        <a href="#/folio" style="--glow:#f97316" aria-label="Open the Folio page"><span class="mark" aria-hidden="true"><img src="assets/icons/folio.webp" width="192" height="192" alt="" fetchpriority="high"></span><span class="lbl">Folio</span></a>
-        <a href="#/aethervault" style="--glow:#a855f7" aria-label="Open the AetherVault page"><span class="mark" aria-hidden="true"><img src="assets/icons/aethervault.webp" width="192" height="192" alt=""></span><span class="lbl">AetherVault</span></a>
-        <a href="#/pico" style="--glow:#2dd4bf" aria-label="Open the Pico page"><span class="mark" aria-hidden="true"><img src="assets/icons/pico.webp" width="192" height="192" alt=""></span><span class="lbl">Pico</span></a>
-        <a href="#/airo" style="--glow:#8b5cf6" aria-label="Open the Airo page"><span class="mark" aria-hidden="true"><img src="assets/icons/airo.webp" width="192" height="192" alt=""></span><span class="lbl">Airo</span></a>
-        <a href="#/klick" style="--glow:#34d399" aria-label="Open the Klick page"><span class="mark" aria-hidden="true"><img src="assets/icons/klick.webp" width="192" height="192" alt=""></span><span class="lbl">Klick</span></a>
-        <a href="#/aethermode" style="--glow:#38bdf8" aria-label="Open the AetherMode page"><span class="mark" aria-hidden="true"><img src="assets/icons/aethermode.webp" width="192" height="192" alt=""></span><span class="lbl">AetherMode</span></a>
-        <a href="#/mpv-cinema" style="--glow:#9333ea" aria-label="Open the mpv-cinema page"><span class="mark" aria-hidden="true"><img src="assets/icons/mpv-cinema.webp" width="192" height="192" alt=""></span><span class="lbl">mpv-cinema</span></a>
+        <a href="#/folio" style="--glow:#f97316;--i:0" aria-label="Open the Folio page"><span class="mark" aria-hidden="true"><img src="assets/icons/folio.webp" width="192" height="192" alt="" fetchpriority="high"></span><span class="lbl">Folio</span></a>
+        <a href="#/aethervault" style="--glow:#a855f7;--i:1" aria-label="Open the AetherVault page"><span class="mark" aria-hidden="true"><img src="assets/icons/aethervault.webp" width="192" height="192" alt=""></span><span class="lbl">AetherVault</span></a>
+        <a href="#/pico" style="--glow:#2dd4bf;--i:2" aria-label="Open the Pico page"><span class="mark" aria-hidden="true"><img src="assets/icons/pico.webp" width="192" height="192" alt=""></span><span class="lbl">Pico</span></a>
+        <a href="#/airo" style="--glow:#8b5cf6;--i:3" aria-label="Open the Airo page"><span class="mark" aria-hidden="true"><img src="assets/icons/airo.webp" width="192" height="192" alt=""></span><span class="lbl">Airo</span></a>
+        <a href="#/klick" style="--glow:#34d399;--i:4" aria-label="Open the Klick page"><span class="mark" aria-hidden="true"><img src="assets/icons/klick.webp" width="192" height="192" alt=""></span><span class="lbl">Klick</span></a>
+        <a href="#/aethermode" style="--glow:#38bdf8;--i:5" aria-label="Open the AetherMode page"><span class="mark" aria-hidden="true"><img src="assets/icons/aethermode.webp" width="192" height="192" alt=""></span><span class="lbl">AetherMode</span></a>
+        <a href="#/mpv-cinema" style="--glow:#9333ea;--i:6" aria-label="Open the mpv-cinema page"><span class="mark" aria-hidden="true"><img src="assets/icons/mpv-cinema.webp" width="192" height="192" alt=""></span><span class="lbl">mpv-cinema</span></a>
       </div>
     </div>
   </div>
@@ -980,12 +1164,15 @@ html.js:not(.rm) .panel.live .wave i{animation:wavePulse 1.4s ease-in-out infini
     </ul>
     <div class="showcase reveal" id="showcase" style="--i:1">
       <div class="show-inner" id="showInner">
-        <span class="mark" aria-hidden="true"><img id="showIcon" src="assets/icons/folio.webp" width="168" height="168" alt=""></span>
-        <span class="show-chip"><b id="showCat">Notes</b> · v<span id="showVer">2.3.3</span></span>
-        <h3 id="showName">Folio</h3>
+        <div class="show-head">
+          <span class="mark" aria-hidden="true"><img id="showIcon" src="assets/icons/folio.webp" width="60" height="60" alt=""></span>
+          <div class="show-title"><h3 id="showName">Folio</h3><span class="show-chip"><b id="showCat">Notes</b> · v<span id="showVer">2.3.3</span></span></div>
+        </div>
         <p class="show-desc" id="showDesc">Portable Markdown notes — plain files on disk, no account, no cloud, no lock-in.</p>
+        <a class="show-shot" id="showShotLink" href="#/folio" aria-label="Open the Folio page"><img id="showShot" src="assets/shots/folio-1.webp" width="1100" height="688" alt="Folio in split view — folders and notes on the left, Markdown and preview side by side" decoding="async"><span class="show-shot-empty" id="showShotEmpty" hidden><span class="mark" aria-hidden="true"><img id="showShotEmptyIcon" src="assets/icons/mpv-cinema.webp" width="64" height="64" alt=""></span><b id="showShotEmptyName">mpv-cinema</b><span id="showShotEmptySub">Video player · v0.2.3</span></span></a>
+        <ul class="show-feats" id="showFeats"><li>Plain Markdown files</li><li>Autosave + undo</li><li>Search that understands</li></ul>
         <p class="show-meta" id="showMeta">Windows 10/11 · Portable exe · No account · No telemetry</p>
-        <div class="show-ctas"><a class="btn primary" id="showDl" href="https://github.com/iK4w4/Folio/releases" target="_blank" rel="noopener"><span id="showDlLabel">Download Folio</span> <svg aria-hidden="true"><use href="#i-dl"/></svg></a><a class="btn" id="showPage" href="#/folio">Open page <svg aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+        <div class="show-ctas"><a class="btn primary" id="showDl" href="https://github.com/iK4w4/Folio/releases" target="_blank" rel="noopener" aria-label="Download Folio from GitHub">Download <svg aria-hidden="true"><use href="#i-dl"/></svg></a><a class="btn" id="showPage" href="#/folio" aria-label="Open the Folio page">Open page <svg aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
       </div>
     </div>
   </div>
@@ -1006,7 +1193,7 @@ html.js:not(.rm) .panel.live .wave i{animation:wavePulse 1.4s ease-in-out infini
       <div class="card-top"><div class="mark" aria-hidden="true"><img src="assets/icons/hypixel-skyblock-vulkan.webp" width="64" height="64" alt="" loading="lazy" decoding="async"></div><span class="ver mono">Modpack</span></div>
       <h3>Hypixel Skyblock - Vulkan</h3><div class="cat">Minecraft modpack</div><p>SkyBlock on the built-in Vulkan renderer — the core SkyBlock mods, tuned so no two do the same job.</p>
       <a class="go" href="https://modrinth.com/modpack/hypixel-skyblock-vulkan" target="_blank" rel="noopener" aria-label="Get Hypixel Skyblock - Vulkan on Modrinth">Get on Modrinth <svg aria-hidden="true"><use href="#i-ext"/></svg></a></article>
-    <article class="card" id="app-hermes" style="--i:3;--glow:#e879f9" data-name="Hermes" data-cat="Fabric mod" data-ver="0.2.0" data-repo="Hermes" data-search="hermes mod fabric minecraft controlling in-game time 0.2.0">
+    <article class="card" id="app-hermes" style="--i:3;--glow:#22d3ee" data-name="Hermes" data-cat="Fabric mod" data-ver="0.2.0" data-repo="Hermes" data-search="hermes mod fabric minecraft controlling in-game time 0.2.0">
       <div class="card-top"><div class="mark" aria-hidden="true"><img src="assets/icons/hermes.webp" width="64" height="64" alt="" loading="lazy" decoding="async"></div><span class="ver mono">0.2.0</span></div>
       <h3>Hermes</h3><div class="cat">Fabric mod</div><p>Fabric mod for controlling in-game time.</p>
       <a class="go" href="https://github.com/iK4w4/Hermes/releases" target="_blank" rel="noopener" aria-label="Download Hermes from GitHub">Download <svg aria-hidden="true"><use href="#i-dl"/></svg></a></article>
@@ -1054,12 +1241,12 @@ html.js:not(.rm) .panel.live .wave i{animation:wavePulse 1.4s ease-in-out infini
 <section class="app-page" id="page-folio" data-slug="folio" data-title="Folio — Portable Markdown Notes App for Windows | iK4w4" style="--glow:#f97316" hidden aria-labelledby="page-folio-title">
   <div class="page-top"><a class="back-home" href="#apps">← All apps</a><span class="page-path mono">ik4w4.github.io/folio/</span></div>
   <div class="page-hero">
-    <span class="mark" aria-hidden="true"><img src="assets/icons/folio.webp" width="168" height="168" alt=""></span>
+    <span class="mark" aria-hidden="true"><img src="assets/icons/folio.webp" width="112" height="112" alt=""></span>
     <div>
       <h2 id="page-folio-title" tabindex="-1">Folio</h2>
       <p class="page-desc">A portable Markdown notes app for Windows. Notes are plain Markdown files on disk — no account, no cloud, no lock-in. If the app ever goes away, your notes stay readable.</p>
       <div class="page-meta"><span class="ver mono">Version <span data-page-repo="Folio">2.3.3</span></span><span class="ver mono">Notes · Windows 10/11</span><span class="ver mono">3.9 MB · one exe</span><span class="ver mono">MIT license</span></div>
-      <div class="page-cta"><a class="btn primary" href="https://github.com/iK4w4/Folio/releases" target="_blank" rel="noopener">Download Folio <svg aria-hidden="true"><use href="#i-dl"/></svg></a><a class="btn" href="https://github.com/iK4w4/Folio" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-github"/></svg>GitHub</a></div>
+      <div class="page-cta"><a class="btn primary" href="https://github.com/iK4w4/Folio/releases" target="_blank" rel="noopener" aria-label="Download Folio from GitHub">Download <svg aria-hidden="true"><use href="#i-dl"/></svg></a><a class="btn" href="https://github.com/iK4w4/Folio" target="_blank" rel="noopener" aria-label="Folio on GitHub"><svg aria-hidden="true"><use href="#i-github"/></svg>GitHub</a></div>
     </div>
   </div>
   <div class="page-sec"><h3>Screenshots</h3><div class="shots"><figure class="shot"><img src="assets/shots/folio-1.webp" width="1100" height="688" alt="Folio in split view — folders and notes on the left, Markdown and preview side by side" loading="lazy" decoding="async"><figcaption>Folio in split view — folders and notes on the left, Markdown and preview side by side</figcaption></figure><figure class="shot"><img src="assets/shots/folio-2.webp" width="1100" height="688" alt="Folio in light mode with the rendered preview" loading="lazy" decoding="async"><figcaption>Folio in light mode with the rendered preview</figcaption></figure></div></div>
@@ -1084,12 +1271,12 @@ html.js:not(.rm) .panel.live .wave i{animation:wavePulse 1.4s ease-in-out infini
 <section class="app-page" id="page-aethervault" data-slug="aethervault" data-title="AetherVault — Offline Password Manager for Windows | iK4w4" style="--glow:#a855f7" hidden aria-labelledby="page-aethervault-title">
   <div class="page-top"><a class="back-home" href="#apps">← All apps</a><span class="page-path mono">ik4w4.github.io/aethervault/</span></div>
   <div class="page-hero">
-    <span class="mark" aria-hidden="true"><img src="assets/icons/aethervault.webp" width="168" height="168" alt=""></span>
+    <span class="mark" aria-hidden="true"><img src="assets/icons/aethervault.webp" width="112" height="112" alt=""></span>
     <div>
       <h2 id="page-aethervault-title" tabindex="-1">AetherVault</h2>
       <p class="page-desc">A local-first password manager for Windows — one portable exe, no installer. No account, no cloud, no telemetry. Your vault never leaves your machine.</p>
       <div class="page-meta"><span class="ver mono">Version <span data-page-repo="AetherVault">2.3.2</span></span><span class="ver mono">Password manager · Windows 10/11</span><span class="ver mono">~12.3 MB · one exe</span><span class="ver mono">MIT license</span></div>
-      <div class="page-cta"><a class="btn primary" href="https://github.com/iK4w4/AetherVault/releases" target="_blank" rel="noopener">Download AetherVault <svg aria-hidden="true"><use href="#i-dl"/></svg></a><a class="btn" href="https://github.com/iK4w4/AetherVault" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-github"/></svg>GitHub</a></div>
+      <div class="page-cta"><a class="btn primary" href="https://github.com/iK4w4/AetherVault/releases" target="_blank" rel="noopener" aria-label="Download AetherVault from GitHub">Download <svg aria-hidden="true"><use href="#i-dl"/></svg></a><a class="btn" href="https://github.com/iK4w4/AetherVault" target="_blank" rel="noopener" aria-label="AetherVault on GitHub"><svg aria-hidden="true"><use href="#i-github"/></svg>GitHub</a></div>
     </div>
   </div>
   <div class="page-sec"><h3>Screenshots</h3><div class="shots"><figure class="shot"><img src="assets/shots/aethervault-1.webp" width="1100" height="727" alt="Your vault — entries, TOTP codes, and details in one place" loading="lazy" decoding="async"><figcaption>Your vault — entries, TOTP codes, and details in one place</figcaption></figure><figure class="shot"><img src="assets/shots/aethervault-2.webp" width="1100" height="727" alt="Health audit — vault score, weak and reused passwords, missing 2FA" loading="lazy" decoding="async"><figcaption>Health audit — vault score, weak and reused passwords, missing 2FA</figcaption></figure></div></div>
@@ -1114,12 +1301,12 @@ html.js:not(.rm) .panel.live .wave i{animation:wavePulse 1.4s ease-in-out infini
 <section class="app-page" id="page-pico" data-slug="pico" data-title="Pico — Lightweight Portable Web Browser for Windows | iK4w4" style="--glow:#2dd4bf" hidden aria-labelledby="page-pico-title">
   <div class="page-top"><a class="back-home" href="#apps">← All apps</a><span class="page-path mono">ik4w4.github.io/pico/</span></div>
   <div class="page-hero">
-    <span class="mark" aria-hidden="true"><img src="assets/icons/pico.webp" width="168" height="168" alt=""></span>
+    <span class="mark" aria-hidden="true"><img src="assets/icons/pico.webp" width="112" height="112" alt=""></span>
     <div>
       <h2 id="page-pico-title" tabindex="-1">Pico</h2>
       <p class="page-desc">A tiny browser for Windows that fits in a single file — nothing to install. It finds your running local projects on its own, blocks ads, and manages your downloads. No accounts, no tracking.</p>
       <div class="page-meta"><span class="ver mono">Version <span data-page-repo="Pico">0.45.1</span></span><span class="ver mono">Browser · Windows 10/11</span><span class="ver mono">~2.7 MB · one exe</span><span class="ver mono">MIT license</span></div>
-      <div class="page-cta"><a class="btn primary" href="https://github.com/iK4w4/Pico/releases" target="_blank" rel="noopener">Download Pico <svg aria-hidden="true"><use href="#i-dl"/></svg></a><a class="btn" href="https://github.com/iK4w4/Pico" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-github"/></svg>GitHub</a></div>
+      <div class="page-cta"><a class="btn primary" href="https://github.com/iK4w4/Pico/releases" target="_blank" rel="noopener" aria-label="Download Pico from GitHub">Download <svg aria-hidden="true"><use href="#i-dl"/></svg></a><a class="btn" href="https://github.com/iK4w4/Pico" target="_blank" rel="noopener" aria-label="Pico on GitHub"><svg aria-hidden="true"><use href="#i-github"/></svg>GitHub</a></div>
     </div>
   </div>
   <div class="page-sec"><h3>Screenshots</h3><div class="shots"><figure class="shot"><img src="assets/shots/pico-1.webp" width="1100" height="619" alt="The start page: what the Shield and Lite have saved, bookmarks, running dev servers, live downloads and recent pages" loading="lazy" decoding="async"><figcaption>The start page: what the Shield and Lite have saved, bookmarks, running dev servers, live downloads and recent pages</figcaption></figure><figure class="shot"><img src="assets/shots/pico-2.webp" width="1100" height="619" alt="The download manager: every file with progress, live speed and controls; finished files carry a SHA-256" loading="lazy" decoding="async"><figcaption>The download manager: every file with progress, live speed and controls; finished files carry a SHA-256</figcaption></figure></div></div>
@@ -1144,12 +1331,12 @@ html.js:not(.rm) .panel.live .wave i{animation:wavePulse 1.4s ease-in-out infini
 <section class="app-page" id="page-airo" data-slug="airo" data-title="Airo — Per-App Internet Priority for Windows | iK4w4" style="--glow:#8b5cf6" hidden aria-labelledby="page-airo-title">
   <div class="page-top"><a class="back-home" href="#apps">← All apps</a><span class="page-path mono">ik4w4.github.io/airo/</span></div>
   <div class="page-hero">
-    <span class="mark" aria-hidden="true"><img src="assets/icons/airo.webp" width="168" height="168" alt=""></span>
+    <span class="mark" aria-hidden="true"><img src="assets/icons/airo.webp" width="112" height="112" alt=""></span>
     <div>
       <h2 id="page-airo-title" tabindex="-1">Airo</h2>
       <p class="page-desc">Per-app internet priority for Windows. See what is using the network right now, then Boost, Limit, Block or Kill any app. One portable exe — no installer, no accounts.</p>
       <div class="page-meta"><span class="ver mono">Version <span data-page-repo="Airo">0.5.2</span></span><span class="ver mono">Network · Windows 10/11 64-bit</span><span class="ver mono">~2.7 MB · one exe</span><span class="ver mono">MIT license</span></div>
-      <div class="page-cta"><a class="btn primary" href="https://github.com/iK4w4/Airo/releases" target="_blank" rel="noopener">Download Airo <svg aria-hidden="true"><use href="#i-dl"/></svg></a><a class="btn" href="https://github.com/iK4w4/Airo" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-github"/></svg>GitHub</a></div>
+      <div class="page-cta"><a class="btn primary" href="https://github.com/iK4w4/Airo/releases" target="_blank" rel="noopener" aria-label="Download Airo from GitHub">Download <svg aria-hidden="true"><use href="#i-dl"/></svg></a><a class="btn" href="https://github.com/iK4w4/Airo" target="_blank" rel="noopener" aria-label="Airo on GitHub"><svg aria-hidden="true"><use href="#i-github"/></svg>GitHub</a></div>
     </div>
   </div>
   <div class="page-sec"><h3>Screenshots</h3><div class="shots"><figure class="shot"><img src="assets/shots/airo-1.webp" width="1100" height="699" alt="Apps — apps on the network, with live speeds and activity graphs, one boosted and one limited" loading="lazy" decoding="async"><figcaption>Apps — apps on the network, with live speeds and activity graphs, one boosted and one limited</figcaption></figure><figure class="shot"><img src="assets/shots/airo-2.webp" width="1100" height="699" alt="Latency — ping graded and explained in plain words, with the last two minutes as a graph" loading="lazy" decoding="async"><figcaption>Latency — ping graded and explained in plain words, with the last two minutes as a graph</figcaption></figure></div></div>
@@ -1174,12 +1361,12 @@ html.js:not(.rm) .panel.live .wave i{animation:wavePulse 1.4s ease-in-out infini
 <section class="app-page" id="page-klick" data-slug="klick" data-title="Klick — Precise Auto Clicker for Windows | iK4w4" style="--glow:#34d399" hidden aria-labelledby="page-klick-title">
   <div class="page-top"><a class="back-home" href="#apps">← All apps</a><span class="page-path mono">ik4w4.github.io/klick/</span></div>
   <div class="page-hero">
-    <span class="mark" aria-hidden="true"><img src="assets/icons/klick.webp" width="168" height="168" alt=""></span>
+    <span class="mark" aria-hidden="true"><img src="assets/icons/klick.webp" width="112" height="112" alt=""></span>
     <div>
       <h2 id="page-klick-title" tabindex="-1">Klick</h2>
       <p class="page-desc">A precise, minimal auto clicker for Windows 10/11. One portable exe — no installer, no accounts, no cloud. Set the speed, press START, or tap the hotkey anywhere.</p>
       <div class="page-meta"><span class="ver mono">Version <span data-page-repo="Klick">0.4.5</span></span><span class="ver mono">Auto clicker · Windows 10/11</span><span class="ver mono">~6.3 MB · one exe</span><span class="ver mono">CC BY-NC 4.0</span></div>
-      <div class="page-cta"><a class="btn primary" href="https://github.com/iK4w4/Klick/releases" target="_blank" rel="noopener">Download Klick <svg aria-hidden="true"><use href="#i-dl"/></svg></a><a class="btn" href="https://github.com/iK4w4/Klick" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-github"/></svg>GitHub</a></div>
+      <div class="page-cta"><a class="btn primary" href="https://github.com/iK4w4/Klick/releases" target="_blank" rel="noopener" aria-label="Download Klick from GitHub">Download <svg aria-hidden="true"><use href="#i-dl"/></svg></a><a class="btn" href="https://github.com/iK4w4/Klick" target="_blank" rel="noopener" aria-label="Klick on GitHub"><svg aria-hidden="true"><use href="#i-github"/></svg>GitHub</a></div>
     </div>
   </div>
   <div class="page-sec"><h3>Screenshots</h3><div class="shots"><figure class="shot"><img src="assets/shots/klick-1.webp" width="960" height="660" alt="Clicker — set the speed, pick the button, press START" loading="lazy" decoding="async"><figcaption>Clicker — set the speed, pick the button, press START</figcaption></figure><figure class="shot"><img src="assets/shots/klick-2.webp" width="960" height="660" alt="Profiles — saved setups and auto profile switch" loading="lazy" decoding="async"><figcaption>Profiles — saved setups and auto profile switch</figcaption></figure></div></div>
@@ -1204,12 +1391,12 @@ html.js:not(.rm) .panel.live .wave i{animation:wavePulse 1.4s ease-in-out infini
 <section class="app-page" id="page-aethermode" data-slug="aethermode" data-title="AetherMode — Smart Power Plans for Windows | iK4w4" style="--glow:#38bdf8" hidden aria-labelledby="page-aethermode-title">
   <div class="page-top"><a class="back-home" href="#apps">← All apps</a><span class="page-path mono">ik4w4.github.io/aethermode/</span></div>
   <div class="page-hero">
-    <span class="mark" aria-hidden="true"><img src="assets/icons/aethermode.webp" width="168" height="168" alt=""></span>
+    <span class="mark" aria-hidden="true"><img src="assets/icons/aethermode.webp" width="112" height="112" alt=""></span>
     <div>
       <h2 id="page-aethermode-title" tabindex="-1">AetherMode</h2>
       <p class="page-desc">One switch for your whole machine. Maximum for plugged-in performance, Efficient for battery or a quiet desktop. One portable exe — no installer, no account, no telemetry.</p>
       <div class="page-meta"><span class="ver mono">Version <span data-page-repo="AetherMode">0.3.5</span></span><span class="ver mono">Power plans · Windows 10/11 64-bit</span><span class="ver mono">~7.5 MB · one exe</span><span class="ver mono">PolyForm Noncommercial 1.0.0</span></div>
-      <div class="page-cta"><a class="btn primary" href="https://github.com/iK4w4/AetherMode/releases" target="_blank" rel="noopener">Download AetherMode <svg aria-hidden="true"><use href="#i-dl"/></svg></a><a class="btn" href="https://github.com/iK4w4/AetherMode" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-github"/></svg>GitHub</a></div>
+      <div class="page-cta"><a class="btn primary" href="https://github.com/iK4w4/AetherMode/releases" target="_blank" rel="noopener" aria-label="Download AetherMode from GitHub">Download <svg aria-hidden="true"><use href="#i-dl"/></svg></a><a class="btn" href="https://github.com/iK4w4/AetherMode" target="_blank" rel="noopener" aria-label="AetherMode on GitHub"><svg aria-hidden="true"><use href="#i-github"/></svg>GitHub</a></div>
     </div>
   </div>
   <div class="page-sec"><h3>Screenshots</h3><div class="shots"><figure class="shot"><img src="assets/shots/aethermode-1.webp" width="1100" height="688" alt="Dashboard — Maximum and Efficient mode cards, live load, verified values" loading="lazy" decoding="async"><figcaption>Dashboard — Maximum and Efficient mode cards, live load, verified values</figcaption></figure><figure class="shot"><img src="assets/shots/aethermode-2.webp" width="1100" height="688" alt="Diagnostics — problems worst first, with evidence and the exact next step" loading="lazy" decoding="async"><figcaption>Diagnostics — problems worst first, with evidence and the exact next step</figcaption></figure></div></div>
@@ -1220,7 +1407,7 @@ html.js:not(.rm) .panel.live .wave i{animation:wavePulse 1.4s ease-in-out infini
   </div>
   <div class="page-cols">
     <div class="page-box"><h3>Your data &amp; privacy</h3><p>Settings live in AetherMode.toml beside the exe (or %LOCALAPPDATA%\AetherMode when that folder isn’t writable); rollback backups live in %LOCALAPPDATA%\AetherMode so a newer copy still finds them. To remove it fully: roll back in the app first, close it, delete the exe folder and %LOCALAPPDATA%\AetherMode.</p></div>
-    <div class="page-box"><h3>What’s new in 0.3.5</h3><ul class="plain-list"><li>Plan identity — a same-named power plan the app never recorded is left untouched, never overwritten or deleted.</li><li>Honest state — verify failures log as errors, and rollback or drift clears the green Verified claim.</li><li>Update trust — the download must name this repository’s exact release, and staged files are cleaned on every install failure.</li><li>Keyboard and screen readers — dialog focus stays in the modal, and controls expose names, roles and states.</li></ul><p><a href="https://github.com/iK4w4/AetherMode/blob/main/CHANGELOG.md" target="_blank" rel="noopener">Full changelog on GitHub</a></p></div>
+    <div class="page-box"><h3>What’s new in 0.3.4</h3><ul class="plain-list"><li>One right edge everywhere — cards, chips, log rows and diagnostics all end on the same line instead of drifting per tab.</li><li>Focus ring inside the control — the keyboard outline paints inside the exact control, not into card padding.</li><li>Busy Apply label clipped — a long apply step label can no longer paint past the Apply button edges.</li><li>Diagnostics counts wrap to a second row at narrow widths instead of clipping.</li></ul><p><a href="https://github.com/iK4w4/AetherMode/blob/main/CHANGELOG.md" target="_blank" rel="noopener">Full changelog on GitHub</a></p></div>
   </div>
   <div class="page-sec"><h3>Questions</h3><div class="faq-list"><details class="faq"><summary>Apply is blocked.</summary><p>Use Relaunch as administrator on the Dashboard. Scanning needs no admin.</p></details><details class="faq"><summary>A value changed back.</summary><p>Check drift on the Dashboard names it — then apply the mode again.</p></details><details class="faq"><summary>I want the old state back.</summary><p>Roll back on the Dashboard restores the snapshot from before the first apply. Deleting files alone leaves the applied mode in place.</p></details><details class="faq"><summary>How do updates work?</summary><p>A banner when a release is out; nothing downloads until you click Update now. The new exe is verified against the release SHA-256, and a failed update restores the old exe.</p></details></div></div>
   <div class="page-cols">
@@ -1234,12 +1421,12 @@ html.js:not(.rm) .panel.live .wave i{animation:wavePulse 1.4s ease-in-out infini
 <section class="app-page" id="page-mpv-cinema" data-slug="mpv-cinema" data-title="mpv-cinema — Clean mpv Setup for Windows | iK4w4" style="--glow:#9333ea" hidden aria-labelledby="page-mpv-cinema-title">
   <div class="page-top"><a class="back-home" href="#apps">← All apps</a><span class="page-path mono">ik4w4.github.io/mpv-cinema/</span></div>
   <div class="page-hero">
-    <span class="mark" aria-hidden="true"><img src="assets/icons/mpv-cinema.webp" width="168" height="168" alt=""></span>
+    <span class="mark" aria-hidden="true"><img src="assets/icons/mpv-cinema.webp" width="112" height="112" alt=""></span>
     <div>
       <h2 id="page-mpv-cinema-title" tabindex="-1">mpv-cinema</h2>
       <p class="page-desc">A clean mpv setup for Windows — movies, series and anime. A speech waveform above the timeline, upscalers on keys, and an installer that asks what you watch and sets everything up for it.</p>
       <div class="page-meta"><span class="ver mono">Version <span data-page-repo="mpv-cinema">0.2.3</span></span><span class="ver mono">Video player · Windows 10/11</span><span class="ver mono">Installer + mpv (~51–62 MB)</span><span class="ver mono">MIT license</span></div>
-      <div class="page-cta"><a class="btn primary" href="https://github.com/iK4w4/mpv-cinema/releases" target="_blank" rel="noopener">Download mpv-cinema <svg aria-hidden="true"><use href="#i-dl"/></svg></a><a class="btn" href="https://github.com/iK4w4/mpv-cinema" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-github"/></svg>GitHub</a></div>
+      <div class="page-cta"><a class="btn primary" href="https://github.com/iK4w4/mpv-cinema/releases" target="_blank" rel="noopener" aria-label="Download mpv-cinema from GitHub">Download <svg aria-hidden="true"><use href="#i-dl"/></svg></a><a class="btn" href="https://github.com/iK4w4/mpv-cinema" target="_blank" rel="noopener" aria-label="mpv-cinema on GitHub"><svg aria-hidden="true"><use href="#i-github"/></svg>GitHub</a></div>
     </div>
   </div>
   
@@ -1345,24 +1532,145 @@ if(RM||!("IntersectionObserver" in window)){
   document.querySelectorAll(".shelf,.panel").forEach(function(el){liveIO.observe(el);});
 }
 
-/* app selector: hover / focus / click picks, showcase + accent follow.
-   Mobile: the picked row expands inline instead. Download stays direct
-   on every row, in the expansion, and in the showcase. */
+/* entrance stagger for tab + route changes: transform + opacity only,
+   capped delay, prior runs cancelled so fast switching never stacks. */
+function enterIn(els,step,dist){
+  if(RM||!els.length||!els[0].animate)return;
+  els.forEach(function(el,i){
+    if(el.getAnimations)el.getAnimations().forEach(function(a){a.cancel();});
+    el.animate(
+      [{opacity:0,transform:"translateY("+(dist||12)+"px)"},
+       {opacity:1,transform:"none"}],
+      {duration:380,delay:Math.min(i*(step||45),220),
+       easing:"cubic-bezier(.22,1,.36,1)",fill:"backwards"});
+  });
+}
+function enterSection(sec){
+  if(!sec)return;
+  var els=[];
+  Array.prototype.forEach.call(sec.children,function(ch){
+    if(ch.classList.contains("selector")){
+      Array.prototype.forEach.call(ch.querySelectorAll(".app-row"),
+        function(r){els.push(r);});
+      var sc=ch.querySelector(".showcase");
+      if(sc&&innerWidth>900)els.push(sc);
+    }else if(ch.classList.contains("grid")||ch.classList.contains("links")){
+      Array.prototype.forEach.call(ch.children,function(c){els.push(c);});
+    }else els.push(ch);
+  });
+  enterIn(els,42,14);
+}
+function enterHero(){
+  enterIn(Array.prototype.slice.call(
+    document.querySelectorAll(".hero .fade")),55,12);
+}
+
+/* app selector — fixed geometry, instant hover.
+   Every row and every showcase block has a fixed size (see CSS), so
+   picking an app never moves or resizes anything. All showcase data
+   is cached once at startup; a pick is a handful of text/href writes.
+   Screenshots preload + decode ahead of time (sequentially, low
+   priority, once the apps section nears the viewport — kind to slow
+   connections), so the swap is instant with no blank gap and no
+   decode jank. Hover picks with NO animation; click / keyboard get
+   one short opacity fade of the whole panel. Nothing tracks the
+   pointer, nothing transitions shadows or backgrounds. */
 var rows=Array.prototype.slice.call(document.querySelectorAll(".app-row"));
 var showInner=document.getElementById("showInner");
-var current=null;
-function fillShowcase(row){
-  document.documentElement.style.setProperty("--a",row.style.getPropertyValue("--glow").trim());
-  document.getElementById("showIcon").src=row.querySelector(".mark img").getAttribute("src");
-  document.getElementById("showCat").textContent=row.getAttribute("data-cat");
-  document.getElementById("showVer").textContent=row.getAttribute("data-ver");
-  document.getElementById("showName").textContent=row.getAttribute("data-name");
-  document.getElementById("showDesc").textContent=row.querySelector(".row-more p").textContent;
-  document.getElementById("showMeta").textContent=row.getAttribute("data-meta")||"";
-  var dl=document.getElementById("showDl");
-  dl.href=row.querySelector(".row-dl").href;
-  document.getElementById("showDlLabel").textContent="Download "+row.getAttribute("data-name");
-  document.getElementById("showPage").href="#/"+row.id.slice(4);
+var showEl={
+  icon:document.getElementById("showIcon"),
+  cat:document.getElementById("showCat"),
+  ver:document.getElementById("showVer"),
+  name:document.getElementById("showName"),
+  desc:document.getElementById("showDesc"),
+  meta:document.getElementById("showMeta"),
+  dl:document.getElementById("showDl"),
+  page:document.getElementById("showPage"),
+  link:document.getElementById("showShotLink"),
+  img:document.getElementById("showShot"),
+  empty:document.getElementById("showShotEmpty"),
+  emptyIcon:document.getElementById("showShotEmptyIcon"),
+  emptyName:document.getElementById("showShotEmptyName"),
+  emptySub:document.getElementById("showShotEmptySub"),
+  feats:document.getElementById("showFeats").children
+};
+var appData=rows.map(function(row){
+  var slug=row.id.slice(4);
+  var page=document.getElementById("page-"+slug);
+  var shot=page?page.querySelector(".shot img"):null;
+  var titles=page?page.querySelectorAll(".feat-grid li b"):[];
+  var feats=[];
+  for(var i=0;i<Math.min(3,titles.length);i++)feats.push(titles[i].textContent);
+  return{
+    row:row,slug:slug,
+    glow:row.style.getPropertyValue("--glow").trim(),
+    icon:row.querySelector(".mark img").getAttribute("src"),
+    name:row.getAttribute("data-name"),
+    cat:row.getAttribute("data-cat"),
+    meta:row.getAttribute("data-meta")||"",
+    desc:row.querySelector(".row-more p").textContent,
+    dl:row.querySelector(".row-dl").href,
+    shot:shot?shot.getAttribute("src"):null,
+    shotAlt:shot?(shot.getAttribute("alt")||""):"",
+    feats:feats
+  };
+});
+/* screenshot cache: one load+decode per file, shared by preload & pick */
+var shotCache={};
+function loadShot(src){
+  if(!shotCache[src]){
+    shotCache[src]=new Promise(function(resolve){
+      var im=new Image();
+      im.decoding="async";
+      im.onload=function(){
+        if(im.decode)im.decode().then(function(){resolve(im);},function(){resolve(im);});
+        else resolve(im);
+      };
+      im.onerror=function(){resolve(null);};
+      im.src=src;
+    });
+  }
+  return shotCache[src];
+}
+var current=null,showShotToken=0;
+function fillShowcase(d){
+  document.documentElement.style.setProperty("--a",d.glow);
+  if(showEl.icon.getAttribute("src")!==d.icon)showEl.icon.src=d.icon;
+  showEl.cat.textContent=d.cat;
+  showEl.ver.textContent=d.row.getAttribute("data-ver");
+  showEl.name.textContent=d.name;
+  showEl.desc.textContent=d.desc;
+  showEl.meta.textContent=d.meta;
+  showEl.dl.href=d.dl;
+  showEl.dl.setAttribute("aria-label","Download "+d.name+" from GitHub");
+  showEl.page.href="#/"+d.slug;
+  showEl.page.setAttribute("aria-label","Open the "+d.name+" page");
+  showEl.link.href="#/"+d.slug;
+  showEl.link.setAttribute("aria-label","Open the "+d.name+" page");
+  for(var i=0;i<showEl.feats.length;i++)
+    showEl.feats[i].textContent=d.feats[i]||"";
+  var token=++showShotToken;
+  if(d.shot){
+    showEl.empty.hidden=true;
+    showEl.img.hidden=false;
+    if(showEl.img.getAttribute("src")!==d.shot){
+      /* old screenshot stays until the new one is decoded — the box
+         is fixed either way, so there is never a blank or a jump */
+      loadShot(d.shot).then(function(im){
+        if(im&&token===showShotToken){
+          showEl.img.src=d.shot;showEl.img.alt=d.shotAlt;
+        }
+      });
+    }else showEl.img.alt=d.shotAlt;
+  }else{
+    /* no screenshot (mpv-cinema): same fixed box, icon panel inside */
+    showEl.img.hidden=true;
+    showEl.empty.hidden=false;
+    if(showEl.emptyIcon.getAttribute("src")!==d.icon)
+      showEl.emptyIcon.src=d.icon;
+    showEl.emptyName.textContent=d.name;
+    showEl.emptySub.textContent=d.cat+" · v"+d.row.getAttribute("data-ver");
+  }
 }
 function pick(row,animate){
   if(!row||row===current)return;
@@ -1373,19 +1681,19 @@ function pick(row,animate){
     var b=r.querySelector(".row-pick");
     if(on)b.setAttribute("aria-current","true");else b.removeAttribute("aria-current");
   });
-  fillShowcase(row);
-  if(animate&&!RM&&showInner.animate){
-    showInner.animate(
-      [{opacity:.35,transform:"translateY(6px)"},{opacity:1,transform:"none"}],
-      {duration:240,easing:"cubic-bezier(.22,1,.36,1)"});
-  }
+  fillShowcase(appData[rows.indexOf(row)]);
+  if(!animate||RM||innerWidth<=900||!showInner.animate)return;
+  if(showInner.getAnimations)
+    showInner.getAnimations().forEach(function(a){a.cancel();});
+  showInner.animate([{opacity:.35},{opacity:1}],
+    {duration:160,easing:"cubic-bezier(.22,1,.36,1)"});
 }
 rows.forEach(function(row,idx){
   var btn=row.querySelector(".row-pick");
   btn.addEventListener("click",function(){pick(row,true);});
   btn.addEventListener("focus",function(){pick(row,true);});
   if(FINE)row.addEventListener("pointerenter",function(e){
-    if(e.pointerType==="mouse"&&innerWidth>900)pick(row,true);
+    if(e.pointerType==="mouse"&&innerWidth>900)pick(row,false);
   });
   btn.addEventListener("keydown",function(e){
     var next=null;
@@ -1397,6 +1705,31 @@ rows.forEach(function(row,idx){
   });
 });
 pick(rows[0],false);
+/* preload every showcase screenshot once, one at a time, when the
+   apps section is near — hover then swaps a decoded image instantly */
+(function(){
+  var started=false;
+  function preload(){
+    if(started)return;started=true;
+    var queue=appData.filter(function(d){return d.shot;})
+      .map(function(d){return d.shot;});
+    (function next(){
+      if(!queue.length)return;
+      loadShot(queue.shift()).then(function(){
+        if(window.requestIdleCallback)requestIdleCallback(next,{timeout:1500});
+        else setTimeout(next,120);
+      });
+    })();
+  }
+  var sec=document.getElementById("apps");
+  if(sec&&"IntersectionObserver" in window){
+    var io2=new IntersectionObserver(function(es){
+      if(es[0].isIntersecting){io2.disconnect();preload();}
+    },{rootMargin:"600px 0px"});
+    io2.observe(sec);
+  }else if(document.readyState==="complete")preload();
+  else addEventListener("load",preload);
+})();
 
 /* in-page links to an app/pack select it (shelf, footer, search) */
 function goHash(hash){
@@ -1424,6 +1757,13 @@ function route(){
     document.documentElement.style.setProperty("--a",pg.style.getPropertyValue("--glow").trim());
     scrollTo(0,0);measure();
     var h=pg.querySelector("h2");if(h){try{h.focus({preventScroll:true});}catch(e){}}
+    var els=[];
+    Array.prototype.forEach.call(pg.children,function(ch){
+      if(ch.classList.contains("page-feats")||ch.classList.contains("page-cols")){
+        Array.prototype.forEach.call(ch.children,function(c){els.push(c);});
+      }else els.push(ch);
+    });
+    enterIn(els,42,14);
     return;
   }
   var wasOpen=document.body.classList.contains("app-open");
@@ -1434,10 +1774,23 @@ function route(){
     var t=location.hash&&document.getElementById(location.hash.slice(1));
     if(t)t.scrollIntoView({behavior:RM?"auto":"smooth"});
     else if(location.hash==="#top"||!location.hash)scrollTo(0,0);
+    if(t&&t.tagName==="SECTION")enterSection(t);
+    else if(!t||location.hash==="#top")enterHero();
   }
 }
 addEventListener("hashchange",route);
 route();
+
+/* FAQ open: the answer rises in, once per open */
+document.querySelectorAll("details.faq").forEach(function(d){
+  d.addEventListener("toggle",function(){
+    if(!d.open||RM)return;
+    var p=d.querySelector("p");
+    if(p&&p.animate)p.animate(
+      [{opacity:0,transform:"translateY(-4px)"},{opacity:1,transform:"none"}],
+      {duration:260,easing:"cubic-bezier(.22,1,.36,1)"});
+  });
+});
 
 /* search dialog: all 11, token match, arrows + enter */
 var dlg=document.getElementById("searchDlg"),qInput=document.getElementById("q"),
@@ -1451,7 +1804,7 @@ var items=rows.concat(Array.prototype.slice.call(document.querySelectorAll("#pac
       hay:((el.getAttribute("data-search")||"")+(ver?" v"+ver:"")).toLowerCase()};
   });
 function norm(s){return s.toLowerCase().replace(/[^a-z0-9.]+/g,"");}
-function renderResults(){
+function renderResults(animate){
   var tokens=qInput.value.trim().toLowerCase().split(/\s+/).map(norm).filter(Boolean);
   visible=items.filter(function(it){
     var hay=norm(it.hay);
@@ -1499,6 +1852,12 @@ function renderResults(){
     resBox.appendChild(a);
   });
   markSel(0);
+  if(animate&&!RM)Array.prototype.forEach.call(resBox.children,function(el,i){
+    if(el.animate)el.animate(
+      [{opacity:0,transform:"translateY(6px)"},{opacity:1,transform:"none"}],
+      {duration:280,delay:Math.min(i*22,220),
+       easing:"cubic-bezier(.22,1,.36,1)",fill:"backwards"});
+  });
 }
 function markSel(n){
   var links=resBox.querySelectorAll("a");
@@ -1513,13 +1872,13 @@ function markSel(n){
 }
 function openSearch(){
   if(dlg.open)return;
-  qInput.value="";renderResults();
+  qInput.value="";renderResults(true);
   if(dlg.showModal)dlg.showModal();else dlg.setAttribute("open","");
   qInput.focus();
 }
 document.getElementById("searchOpen").addEventListener("click",openSearch);
 document.getElementById("navSearch").addEventListener("click",openSearch);
-qInput.addEventListener("input",renderResults);
+qInput.addEventListener("input",function(){renderResults(false);});
 qInput.addEventListener("keydown",function(e){
   if(e.key==="ArrowDown"||e.key==="ArrowUp"){
     e.preventDefault();markSel(sel+(e.key==="ArrowDown"?1:-1));
@@ -1697,9 +2056,14 @@ if("IntersectionObserver" in window){
   });
 }
 nav.querySelectorAll("a[data-sec]").forEach(function(a){
-  a.addEventListener("click",function(){setActive(a);lockSpy();});
+  a.addEventListener("click",function(){
+    setActive(a);lockSpy();
+    enterSection(document.getElementById(a.getAttribute("data-sec")));
+  });
 });
-nav.querySelector(".brand").addEventListener("click",function(){setActive(null);lockSpy();});
+nav.querySelector(".brand").addEventListener("click",function(){
+  setActive(null);lockSpy();enterHero();
+});
 
 /* one rAF-throttled scroll handler: nav shadow, spy edges */
 var maxScroll=0,tick=false,wasScrolled=null;
@@ -1741,29 +2105,9 @@ if(location.hash){
   if(fromHash)setActive(fromHash);
 }
 
-/* glossy sheen: a soft light pool follows the cursor over panels.
-   Fine pointers only, rAF-throttled, custom properties only. */
-if(FINE&&!RM){
-  var glossSel="nav .wrap,.shelf,.principles,.search-open,.app-row,"+
-    ".showcase,.card,.panel,.link-card";
-  var glossRaf=0,glossEvent=null;
-  function glossApply(){
-    glossRaf=0;
-    var e=glossEvent;if(!e||!e.target.closest)return;
-    var t=e.target.closest(glossSel);
-    if(!t)return;
-    var r=t.getBoundingClientRect();
-    if(r.width&&r.height){
-      t.style.setProperty("--mx",((e.clientX-r.left)/r.width*100).toFixed(1)+"%");
-      t.style.setProperty("--my",((e.clientY-r.top)/r.height*100).toFixed(1)+"%");
-    }
-  }
-  document.addEventListener("pointermove",function(e){
-    if(e.pointerType!=="mouse")return;
-    glossEvent=e;
-    if(!glossRaf)glossRaf=requestAnimationFrame(glossApply);
-  },{passive:true});
-}
+/* No pointer-tracking sheen: the sheen is a fixed top pool that
+   fades by opacity on hover (see CSS), so moving the mouse across
+   panels costs zero repaints. */
 
 /* Dot field — remastered: calmer, cleaner, deeper.
    Three depth layers (far = tiny, sharp, slow; near = larger, soft
@@ -1841,7 +2185,7 @@ if(FINE&&!RM){
   }
   function build(keep){
     var oldW=W,oldH=H;
-    var dpr=Math.min(window.devicePixelRatio||1,quality===2?1.25:(quality===1?1.1:1));
+    var dpr=1; /* fixed: soft sprites gain nothing from retina DPR */
     W=innerWidth;H=innerHeight;
     var px=W*H*dpr*dpr;
     if(px>3600000)dpr*=Math.sqrt(3600000/px);
@@ -1856,8 +2200,8 @@ if(FINE&&!RM){
         return;
       }
     }
-    /* calm density: ~1 dot per 3600px², capped for big screens */
-    var target=Math.max(140,Math.min(420,Math.round(W*H/3600)));
+    /* calm density: ~1 dot per 5600px², capped for big screens */
+    var target=Math.max(110,Math.min(300,Math.round(W*H/5600)));
     var cell=Math.sqrt(W*H/target);
     var cols=Math.ceil(W/cell),rows=Math.ceil(H/cell);
     dots=[];
@@ -1997,11 +2341,11 @@ if(FINE&&!RM){
     /* governor: step down only on sustained struggle */
     if(++frameCount>=90){
       frameCount=0;
-      if(frameEMA>19.5&&quality>0){
+      if(frameEMA>24&&quality>0){
         if(++slowStreak>=2){quality--;slowStreak=0;build(true);}
       }else slowStreak=0;
     }
-    if(t-lastDraw<8)return; /* cap ~120fps on high-refresh screens */
+    if(t-lastDraw<33)return; /* 30fps: slow drift stays smooth, half the work */
     if(quality===0){skipFrame=!skipFrame;if(skipFrame)return;}
     lastDraw=t;
     var dt=Math.min(.033,Math.max(0,(t-last)/1000)||.016);

@@ -218,6 +218,10 @@ html.js:not(.rm) .card.pop.in{animation:pop .4s var(--ease) backwards;animation-
   border:1px solid color-mix(in srgb,var(--ic,var(--accent-strong)) 30%,transparent);
   display:grid;place-items:center;transition:transform .55s var(--spring),background .3s,color .3s}
 .mark svg{display:block;width:33px;height:33px;transition:transform .55s var(--spring)}
+.mark.real{background:transparent;border-color:transparent;overflow:visible}
+.mark.real img{display:block;width:52px;height:52px;object-fit:contain;transition:transform .55s var(--spring)}
+.card:hover .mark.real{background:transparent;color:inherit}
+.card:hover .mark.real img{transform:scale(1.08)}
 .mark svg *{transition:fill .3s,stroke .3s}
 .card:hover .mark,.link-card:hover .mark{--cut:var(--ic,var(--accent-strong));background:var(--ic,var(--accent-strong));color:#fff;
   transform:rotate(-7deg) scale(1.08)}
@@ -373,43 +377,43 @@ footer a:hover{background-size:100% 2px}
   <p class="results" id="results" aria-live="polite">Showing all 12 — press <kbd>/</kbd> to search</p>
   <div class="grid" id="appGrid">
     <article class="card" style="--i:0;--ic:#0a8a52" data-search="folio notes portable notes that stay on your machine fast private yours 2.3.3">
-      <div class="card-top"><div class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.6" y="5.4" width="12.6" height="15.6" rx="2" fill="currentColor" opacity=".28" transform="rotate(-9 10 13)"/><path d="M8 3h8.4L20 6.6V19a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z" fill="currentColor"/><path d="M16.4 3v3.6H20z" fill="var(--cut)"/><rect x="9" y="10.2" width="7.8" height="1.8" rx=".9" fill="var(--cut)"/><rect x="9" y="13.7" width="7.8" height="1.8" rx=".9" fill="var(--cut)"/><rect x="9" y="17.2" width="4.8" height="1.8" rx=".9" fill="var(--cut)"/></svg></div><span class="ver mono">2.3.3</span></div>
+      <div class="card-top"><div class="mark real"><img src="assets/icons/folio.webp" alt="Folio icon" width="128" height="128" loading="lazy" decoding="async"></div><span class="ver mono">2.3.3</span></div>
       <h3>Folio</h3><div class="cat">Notes</div>
       <p>Portable notes that stay on your machine. Fast, private, yours.</p>
       <a class="go" href="https://github.com/iK4w4/Folio/releases" target="_blank" rel="noopener">Download <span class="arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 4v10.5M7.5 10.5 12 15l4.5-4.5M5 19.5h14"/></svg></span></a>
     </article>
     <article class="card" style="--i:1;--ic:#6a4bd8" data-search="aethervault password manager security portable vault your device no cloud 2.3.2">
-      <div class="card-top"><div class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 12V5.4M12 12v6.6M12 12H5.4M12 12h6.6" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/><circle cx="12" cy="12" r="8.8" fill="none" stroke="currentColor" stroke-width="2.6"/><circle cx="5.8" cy="5.8" r="1.05" fill="currentColor"/><circle cx="18.2" cy="5.8" r="1.05" fill="currentColor"/><circle cx="5.8" cy="18.2" r="1.05" fill="currentColor"/><circle cx="18.2" cy="18.2" r="1.05" fill="currentColor"/><circle cx="12" cy="12" r="3.4" fill="currentColor"/><circle cx="12" cy="11.1" r="1.25" fill="var(--cut)"/><rect x="11.25" y="11.7" width="1.5" height="2.6" rx=".75" fill="var(--cut)"/></svg></div><span class="ver mono">2.3.2</span></div>
+      <div class="card-top"><div class="mark real"><img src="assets/icons/aethervault.webp" alt="AetherVault icon" width="128" height="128" loading="lazy" decoding="async"></div><span class="ver mono">2.3.2</span></div>
       <h3>AetherVault</h3><div class="cat">Password manager</div>
       <p>Portable password manager. Your vault, your device, no cloud.</p>
       <a class="go" href="https://github.com/iK4w4/AetherVault/releases" target="_blank" rel="noopener">Download <span class="arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 4v10.5M7.5 10.5 12 15l4.5-4.5M5 19.5h14"/></svg></span></a>
     </article>
     <article class="card" style="--i:2;--ic:#0277bd" data-search="pico browser portable no accounts no sync no telemetry 0.45.1">
-      <div class="card-top"><div class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2.4" y="4" width="19.2" height="16" rx="3" fill="currentColor"/><circle cx="6.2" cy="7" r="1" fill="var(--cut)"/><circle cx="9.4" cy="7" r="1" fill="var(--cut)"/><rect x="12.2" y="6.1" width="6.6" height="1.8" rx=".9" fill="var(--cut)"/><rect x="3.2" y="9.4" width="17.6" height="1.1" fill="var(--cut)"/><circle cx="12" cy="14.9" r="3.4" fill="var(--cut)"/><ellipse cx="12" cy="14.9" rx="1.6" ry="3.4" fill="none" stroke="currentColor" stroke-width="1.15"/><path d="M8.6 14.9h6.8" stroke="currentColor" stroke-width="1.15"/></svg></div><span class="ver mono">0.45.1</span></div>
+      <div class="card-top"><div class="mark real"><img src="assets/icons/pico.webp" alt="Pico icon" width="128" height="128" loading="lazy" decoding="async"></div><span class="ver mono">0.45.1</span></div>
       <h3>Pico</h3><div class="cat">Browser</div>
       <p>Portable browser with no accounts, no sync, and no telemetry.</p>
       <a class="go" href="https://github.com/iK4w4/Pico/releases" target="_blank" rel="noopener">Download <span class="arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 4v10.5M7.5 10.5 12 15l4.5-4.5M5 19.5h14"/></svg></span></a>
     </article>
     <article class="card" style="--i:3;--ic:#00838f" data-search="airo network priority windows limit boost per app fail-open bandwidth 0.5.1">
-      <div class="card-top"><div class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 6.8c4.2 0 7.4 1.6 10.4 3.2M3 12h11.6M3 17.2c4.2 0 7.4-1.6 10.4-3.2" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M14.8 7.6 19.6 12l-4.8 4.4" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="ver mono">0.5.1</span></div>
+      <div class="card-top"><div class="mark real"><img src="assets/icons/airo.webp" alt="Airo icon" width="128" height="128" loading="lazy" decoding="async"></div><span class="ver mono">0.5.1</span></div>
       <h3>Airo</h3><div class="cat">Network</div>
       <p>Network priority for Windows — limit and boost per app, fail-open.</p>
       <a class="go" href="https://github.com/iK4w4/Airo/releases" target="_blank" rel="noopener">Download <span class="arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 4v10.5M7.5 10.5 12 15l4.5-4.5M5 19.5h14"/></svg></span></a>
     </article>
     <article class="card" style="--i:0;--ic:#b26a00" data-search="klick auto clicker precise timing clean aligned layout mouse 0.4.4">
-      <div class="card-top"><div class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 2.8l1.7 1.7M19 2.8l-1.7 1.7M12 1.5v2.4" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/><rect x="8" y="6" width="8" height="15.5" rx="4" fill="currentColor"/><rect x="11.15" y="9" width="1.7" height="3.8" rx=".85" fill="var(--cut)"/></svg></div><span class="ver mono">0.4.4</span></div>
+      <div class="card-top"><div class="mark real"><img src="assets/icons/klick.webp" alt="Klick icon" width="128" height="128" loading="lazy" decoding="async"></div><span class="ver mono">0.4.4</span></div>
       <h3>Klick</h3><div class="cat">Auto clicker</div>
       <p>Auto clicker with precise timing and a clean, aligned layout.</p>
       <a class="go" href="https://github.com/iK4w4/Klick/releases" target="_blank" rel="noopener">Download <span class="arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 4v10.5M7.5 10.5 12 15l4.5-4.5M5 19.5h14"/></svg></span></a>
     </article>
     <article class="card" style="--i:1;--ic:#558b2f" data-search="aethermode power plans laptop battery plugged smart safe performance 0.3.4">
-      <div class="card-top"><div class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2.5" y="7.4" width="16.8" height="9.8" rx="2.8" fill="currentColor" opacity=".34"/><rect x="20.3" y="10.4" width="2.1" height="3.8" rx="1.05" fill="currentColor"/><rect x="4.4" y="9.3" width="9.2" height="6" rx="1.4" fill="currentColor"/><path d="M13.9 3.7 9.2 12.4h2.8L10.5 20.3l5.5-8.7h-2.9z" fill="currentColor" stroke="var(--cut)" stroke-width="1.3" stroke-linejoin="round"/></svg></div><span class="ver mono">0.3.4</span></div>
+      <div class="card-top"><div class="mark real"><img src="assets/icons/aethermode.webp" alt="AetherMode icon" width="128" height="128" loading="lazy" decoding="async"></div><span class="ver mono">0.3.4</span></div>
       <h3>AetherMode</h3><div class="cat">Power plans</div>
       <p>Smart, safe power plans for laptops — plugged in and on battery.</p>
       <a class="go" href="https://github.com/iK4w4/AetherMode/releases" target="_blank" rel="noopener">Download <span class="arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 4v10.5M7.5 10.5 12 15l4.5-4.5M5 19.5h14"/></svg></span></a>
     </article>
     <article class="card" style="--i:2;--ic:#00897b" data-search="calcia dental practice clinic everyday work patients 0.3.0">
-      <div class="card-top"><div class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 5.6C10.8 4 9 3.1 7.2 3.1 4.6 3.1 3 5.1 3 7.7c0 1.7.7 2.9 1.2 4.4.5 1.6.8 3.4 1.1 5.2.2 1.5.6 3.7 2 3.7 1.6 0 1.4-2.6 2-4.1.3-.9.9-1.9 2.7-1.9s2.4 1 2.7 1.9c.6 1.5.4 4.1 2 4.1 1.4 0 1.8-2.2 2-3.7.3-1.8.6-3.6 1.1-5.2.5-1.5 1.2-2.7 1.2-4.4 0-2.6-1.6-4.6-4.2-4.6-1.8 0-3.6.9-4.8 2.5z" fill="currentColor"/><ellipse cx="8.1" cy="7.6" rx="1.35" ry="2.3" fill="var(--cut)" opacity=".55" transform="rotate(-18 8.1 7.6)"/></svg></div><span class="ver mono">0.3.0</span></div>
+      <div class="card-top"><div class="mark real"><img src="assets/icons/calcia.webp" alt="Calcia icon" width="128" height="128" loading="lazy" decoding="async"></div><span class="ver mono">0.3.0</span></div>
       <h3>Calcia</h3><div class="cat">Dental practice</div>
       <p>Dental practice app built for everyday clinic work.</p>
       <a class="go" href="https://github.com/iK4w4/Calcia/releases" target="_blank" rel="noopener">Download <span class="arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 4v10.5M7.5 10.5 12 15l4.5-4.5M5 19.5h14"/></svg></span></a>
@@ -431,25 +435,25 @@ footer a:hover{background-size:100% 2px}
   </div>
   <div class="grid" id="packGrid">
     <article class="card" style="--i:0;--ic:#d84315" data-search="vulkgod modpack minecraft optimized good-looking smooth high fps modrinth">
-      <div class="card-top"><div class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="9.3" cy="3.4" r="1.05" fill="currentColor"/><circle cx="14.9" cy="2.9" r=".85" fill="currentColor"/><circle cx="12.2" cy="1.9" r=".65" fill="currentColor"/><path d="M9.9 6h4.2l6.9 13.6H3z" fill="currentColor"/><ellipse cx="12" cy="7.2" rx="2.7" ry="1.15" fill="var(--cut)"/><path d="M11 8.6c.7 2-.9 3 .1 5 .8 1.6-.4 2.6.3 4.3h1.9c-.7-1.7.5-2.7-.3-4.3-1-2 .6-3-.1-5z" fill="var(--cut)"/><rect x="2.4" y="20.6" width="19.2" height="1.6" rx=".8" fill="currentColor" opacity=".35"/></svg></div><span class="ver mono">Modpack</span></div>
+      <div class="card-top"><div class="mark real"><img src="assets/icons/vulkgod.webp" alt="VulkGod icon" width="128" height="128" loading="lazy" decoding="async"></div><span class="ver mono">Modpack</span></div>
       <h3>VulkGod</h3><div class="cat">Minecraft modpack</div>
       <p>Optimized Minecraft modpack — good-looking, smooth, high FPS.</p>
       <a class="go" href="https://modrinth.com/user/iK4w4" target="_blank" rel="noopener">Get on Modrinth <span class="arr ext"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 5h5v5M19 5l-7.5 7.5M18 13.5V18a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h4.5"/></svg></span></a>
     </article>
     <article class="card" style="--i:1;--ic:#9a6b00" data-search="project quality modpack minecraft quality-first kept current new versions modrinth">
-      <div class="card-top"><div class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 3.5h10l4 5.5-9 11.5L3 9z" fill="currentColor" opacity=".3"/><path d="M9.5 9h5L12 20.5z" fill="currentColor"/><path d="M7 3.5 9.5 9l2.5 11.5L14.5 9 17 3.5M3 9h18" fill="none" stroke="var(--cut)" stroke-width="1.35" stroke-linejoin="round"/></svg></div><span class="ver mono">Modpack</span></div>
+      <div class="card-top"><div class="mark real"><img src="assets/icons/project-quality.webp" alt="Project Quality icon" width="128" height="128" loading="lazy" decoding="async"></div><span class="ver mono">Modpack</span></div>
       <h3>Project Quality</h3><div class="cat">Minecraft modpack</div>
       <p>Quality-first Minecraft modpack, kept current with new versions.</p>
       <a class="go" href="https://modrinth.com/user/iK4w4" target="_blank" rel="noopener">Get on Modrinth <span class="arr ext"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 5h5v5M19 5l-7.5 7.5M18 13.5V18a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h4.5"/></svg></span></a>
     </article>
     <article class="card" style="--i:2;--ic:#2e7d32" data-search="hypixel skyblock vulkan modpack minecraft performance clarity modrinth">
-      <div class="card-top"><div class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="4.3" r="2.7" fill="currentColor"/><circle cx="9.7" cy="5.6" r="1.85" fill="currentColor"/><circle cx="14.3" cy="5.6" r="1.85" fill="currentColor"/><rect x="11.3" y="6" width="1.4" height="3.4" fill="currentColor"/><path d="M3.8 9.4h16.4l-2.3 3.1H6.1z" fill="currentColor"/><path d="M6.1 12.5h11.8L12 21.2z" fill="currentColor" opacity=".45"/><rect x="1.6" y="15.2" width="5.2" height="2" rx="1" fill="currentColor" opacity=".3"/><rect x="17.6" y="13.8" width="4.8" height="2" rx="1" fill="currentColor" opacity=".3"/></svg></div><span class="ver mono">Modpack</span></div>
+      <div class="card-top"><div class="mark real"><img src="assets/icons/skyblock.webp" alt="Hypixel Skyblock - Vulkan icon" width="128" height="128" loading="lazy" decoding="async"></div><span class="ver mono">Modpack</span></div>
       <h3>Hypixel Skyblock - Vulkan</h3><div class="cat">Minecraft modpack</div>
       <p>SkyBlock pack built for performance and clarity in Hypixel.</p>
       <a class="go" href="https://modrinth.com/user/iK4w4" target="_blank" rel="noopener">Get on Modrinth <span class="arr ext"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 5h5v5M19 5l-7.5 7.5M18 13.5V18a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h4.5"/></svg></span></a>
     </article>
     <article class="card" style="--i:3;--ic:#7b1fa2" data-search="hermes mod fabric minecraft controlling in-game time 0.2.0">
-      <div class="card-top"><div class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9.2 5.4C6.6 3.6 3.9 3.2 1.7 3.9c.9 2 2.7 3.3 5.3 3.7M8.6 9.3c-2.5-.9-4.9-.7-6.4.4 1.3 1.5 3.2 2.1 5.5 1.9" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="13.8" cy="13.8" r="7" fill="currentColor"/><path d="M13.8 9.9v3.9l2.9 1.9" fill="none" stroke="var(--cut)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="ver mono">0.2.0</span></div>
+      <div class="card-top"><div class="mark real"><img src="assets/icons/hermes.webp" alt="Hermes icon" width="128" height="128" loading="lazy" decoding="async"></div><span class="ver mono">0.2.0</span></div>
       <h3>Hermes</h3><div class="cat">Fabric mod</div>
       <p>Fabric mod for controlling in-game time.</p>
       <a class="go" href="https://github.com/iK4w4/Hermes/releases" target="_blank" rel="noopener">Download <span class="arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 4v10.5M7.5 10.5 12 15l4.5-4.5M5 19.5h14"/></svg></span></a>

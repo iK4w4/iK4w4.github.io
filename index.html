@@ -4,9 +4,10 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
-<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f4f6f4" />
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f3f5f3" />
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0a0d0b" />
-<link rel="icon" type="image/webp" href="assets/icons/avatar.webp" />
+<link rel="icon" type="image/png" sizes="180x180" href="assets/icons/apple-touch-icon.png" />
+<link rel="icon" type="image/webp" href="assets/icons/ik4w4.webp" />
 <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png" />
 <title>iK4w4 — Portable Windows Apps, Minecraft Modpacks &amp; Anime Videos</title>
 <meta name="description" content="iK4w4 creates portable Windows apps with no account and no telemetry, optimized Minecraft modpacks, and anime voice videos. Folio notes, AetherVault password manager, Pico browser, VulkGod and Project Quality." />
@@ -51,14 +52,14 @@
 <style>
 :root{
   color-scheme:light dark;
-  --bg:#f4f6f4; --panel:#ffffff; --ink:#101613; --muted:#525f57; --line:#dde4de;
+  --bg:#f3f5f3; --panel:#ffffff; --ink:#0e1411; --muted:#4f5c53; --line:#dbe3dc; --stage:#0c100d;
   --accent:#0a8a52; --accent-strong:#077a47; --accent-text:#066e42; --accent-ink:#ffffff;
   --accent-soft:#e0f2e7; --chip:#eef2ef;
   --shadow:0 1px 2px rgba(16,22,19,.05),0 12px 32px -18px rgba(16,22,19,.25);
   --ease:cubic-bezier(.22,1,.36,1); --spring:cubic-bezier(.34,1.56,.64,1);
 }
 @media (prefers-color-scheme:dark){
-  :root{--bg:#0a0d0b;--panel:#121714;--ink:#eef3ef;--muted:#a3b0a6;--line:#232b26;
+  :root{--bg:#080a09;--panel:#111512;--ink:#eef3ef;--muted:#a3b0a6;--line:#222a24;--stage:#0c100d;
   --accent:#2fd07f;--accent-strong:#2fd07f;--accent-text:#3ddc8d;--accent-ink:#04150b;
   --accent-soft:#122a1c;--chip:#171e1a;
   --shadow:0 1px 2px rgba(0,0,0,.4),0 16px 36px -20px rgba(0,0,0,.8);}
@@ -72,7 +73,9 @@ body{margin:0;background:var(--bg);color:var(--ink);
 a{color:inherit}
 ::selection{background:var(--accent);color:var(--accent-ink)}
 :focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
-.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+.skip{position:fixed;left:16px;top:12px;z-index:60;background:var(--accent-strong);color:var(--accent-ink);font-weight:700;text-decoration:none;padding:10px 18px;border-radius:999px;transform:translateY(-220%);transition:transform .3s var(--ease)}
+.skip:focus-visible{transform:none}
 .mono{font-family:ui-monospace,"Cascadia Mono",Consolas,monospace}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
@@ -86,17 +89,18 @@ nav{position:sticky;top:0;z-index:30;background:var(--bg);
   backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
   border-bottom:1px solid var(--line);transition:box-shadow .35s var(--ease)}
 nav.scrolled{box-shadow:0 10px 30px -18px rgba(0,0,0,.35)}
-nav .wrap{position:relative;display:flex;flex-wrap:nowrap;justify-content:center;align-items:center;gap:2px;padding-top:8px;padding-bottom:8px}
+nav .wrap{position:relative;display:flex;flex-wrap:nowrap;justify-content:space-between;align-items:center;gap:12px;padding-top:8px;padding-bottom:8px}
+.nav-links{display:flex;flex-wrap:nowrap;align-items:center;gap:2px}
 nav a{position:relative;z-index:1;text-decoration:none;font-weight:600;font-size:14px;padding:9px 14px;
   border-radius:999px;min-height:40px;display:inline-flex;align-items:center;white-space:nowrap;transition:color .25s}
 nav a:hover{color:var(--accent-text)}
 nav a[aria-current="true"]{color:var(--accent-text)}
-nav a.brand{font-weight:800;letter-spacing:-.02em;font-size:16px;margin-right:6px}
+nav a.brand{font-weight:800;letter-spacing:-.02em;font-size:16px;padding-left:6px}
 nav a.brand{gap:8px}
-nav a.brand img{width:28px;height:28px;border-radius:9px;object-fit:cover;display:block;flex:none;
-  box-shadow:0 6px 16px -6px rgba(167,139,250,.8),0 0 14px -4px rgba(167,139,250,.7),
-    inset 0 0 0 1px rgba(167,139,250,.45);transition:transform .45s var(--spring),box-shadow .35s}
-nav a.brand:hover img{transform:rotate(-8deg) scale(1.1)}
+nav a.brand img{width:28px;height:28px;border-radius:8px;object-fit:cover;display:block;flex:none;
+  outline:1px solid rgba(127,127,127,.28);outline-offset:-1px;
+  box-shadow:0 1px 3px rgba(0,0,0,.35);transition:transform .45s var(--spring)}
+nav a.brand:hover img{transform:translateY(-1px)}
 nav a.brand b{color:var(--accent);display:inline-block;transition:transform .45s var(--spring)}
 nav a.brand:hover b{transform:rotate(-14deg) scale(1.25)}
 #navPill{position:absolute;z-index:0;top:0;left:0;border-radius:999px;background:var(--accent-soft);
@@ -104,43 +108,40 @@ nav a.brand:hover b{transform:rotate(-14deg) scale(1.25)}
   opacity:0;pointer-events:none;
   transition:transform .5s var(--spring),width .5s var(--spring),height .5s var(--spring),opacity .3s}
 
-/* hero */
-.hero{padding:72px 0 54px;position:relative;overflow:hidden;text-align:center}
-#field{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;
-  -webkit-mask-image:linear-gradient(#000 60%,transparent);mask-image:linear-gradient(#000 60%,transparent)}
+/* hero — copy left, real app icons on a shelf right */
+.hero{position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(720px 420px at 18% -6%,color-mix(in srgb,var(--accent) 13%,transparent),transparent 65%)}
+#field{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.55;
+  -webkit-mask-image:linear-gradient(#000 55%,transparent);mask-image:linear-gradient(#000 55%,transparent)}
 .hero .wrap{position:relative}
-h1{margin:0;font-size:clamp(64px,14vw,128px);line-height:1.04;letter-spacing:-.045em;font-weight:850}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(360px,.98fr);
+  gap:52px;align-items:center;padding:78px 0 62px}
+h1{margin:0;font-size:clamp(72px,9.5vw,122px);line-height:1;letter-spacing:-.05em;font-weight:850}
 h1 .ch{display:inline-block;transition:transform .4s var(--spring)}
 h1 .ch:hover{transform:translateY(-.07em) rotate(-4deg)}
 h1 .four{color:var(--accent)}
 html.js:not(.rm) h1 .ch{animation:riseIn .9s var(--ease) backwards;animation-delay:calc(var(--i)*90ms)}
 @keyframes riseIn{from{transform:translateY(.55em) rotate(5deg);opacity:0}to{transform:translateY(0) rotate(0);opacity:1}}
-.tagline{margin:14px 0 0;font-size:clamp(22px,4.5vw,34px);font-weight:750;letter-spacing:-.02em}
+.tagline{margin:22px 0 0;max-width:560px;font-size:clamp(26px,3.6vw,38px);font-weight:780;letter-spacing:-.025em;line-height:1.22}
 .tagline .w{position:relative;display:inline-block;padding-bottom:4px}
 .tagline .w::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;border-radius:3px;
-  background:var(--accent);transform:scaleX(0);transform-origin:0 50%}
+  background:var(--accent);transform:scaleX(1);transform-origin:0 50%}
 html.js:not(.rm) .tagline .w::after{animation:sweep 1.1s var(--ease) both;animation-delay:calc(.8s + var(--i)*.45s)}
 @keyframes sweep{0%{transform:scaleX(0)}55%{transform:scaleX(1)}100%{transform:scaleX(1)}}
-.lede{margin:16px auto 0;max-width:640px;color:var(--muted);font-size:17px}
-.badges{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:26px 0 0;padding:0;list-style:none}
-.badges li{display:inline-flex;align-items:center;gap:7px;background:var(--accent-soft);color:var(--accent-text);font-weight:700;font-size:13px;
-  padding:7px 14px;border-radius:999px;border:1px solid var(--line);
-  border-color:color-mix(in srgb,var(--accent) 30%,transparent);
-  transition:transform .35s var(--spring),background .25s,color .25s;cursor:default}
-.badges li:hover{transform:translateY(-3px) rotate(-1.5deg);background:var(--accent-strong);color:var(--accent-ink)}
-.badges svg{display:block;width:15px;height:15px;flex:none}
-.cta{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:30px}
-.btn{--cut:var(--panel);position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;
-  padding:12px 24px;border-radius:999px;font-weight:700;text-decoration:none;font-size:15px;
+.lede{margin:18px 0 0;max-width:500px;color:var(--muted);font-size:17.5px;line-height:1.6}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:32px}
+.btn{--cut:var(--panel);position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;
+  padding:13px 26px;border-radius:999px;font-weight:700;text-decoration:none;font-size:15px;
   border:1px solid var(--line);background:var(--panel);
   transition:transform .4s var(--spring),border-color .25s,box-shadow .35s var(--ease)}
 .btn:hover{border-color:var(--accent);box-shadow:0 14px 28px -16px rgba(10,138,82,.55)}
 .btn:active{transform:scale(.96)}
 .btn{box-shadow:inset 0 1px 0 color-mix(in srgb,#fff 55%,transparent),0 8px 20px -12px rgba(0,0,0,.45)}
 .btn.primary{--cut:var(--accent-strong);color:var(--accent-ink);border-color:var(--accent-strong);
-  background:linear-gradient(180deg,color-mix(in srgb,var(--accent-strong) 82%,#fff),var(--accent-strong));
+  background:var(--accent-strong);background:linear-gradient(180deg,color-mix(in srgb,var(--accent-strong) 82%,#fff),var(--accent-strong));
   box-shadow:inset 0 1px 0 rgba(255,255,255,.45),inset 0 -1px 0 rgba(0,0,0,.18),
-    0 14px 30px -12px color-mix(in srgb,var(--accent) 75%,transparent),0 0 24px -8px color-mix(in srgb,var(--accent) 65%,transparent)}
+    0 14px 30px -12px color-mix(in srgb,var(--accent) 75%,transparent),0 10px 24px -14px color-mix(in srgb,var(--accent) 55%,transparent)}
 .btn svg{display:block;width:18px;height:18px;flex:none}
 .btn .arr{display:inline-flex;transition:transform .35s var(--spring)}
 .btn:hover .arr{transform:translateY(2px)}
@@ -148,36 +149,54 @@ html.js:not(.rm) .tagline .w::after{animation:sweep 1.1s var(--ease) both;animat
   background:linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent);transform:skewX(-18deg)}
 html.js:not(.rm) .btn:hover::after{animation:shine .7s var(--ease)}
 @keyframes shine{to{left:125%}}
-.counts{display:flex;flex-wrap:wrap;justify-content:center;gap:12px 48px;margin-top:48px}
-.counts div b{display:block;font-size:34px;letter-spacing:-.03em;font-variant-numeric:tabular-nums;line-height:1.1}
-.counts div b em{font-style:normal;color:var(--accent)}
-.counts div span{color:var(--muted);font-size:12.5px;font-weight:700;text-transform:uppercase;letter-spacing:.09em}
+.hero-note{margin:20px 0 0;color:var(--muted);font-size:13px;font-weight:600}
+.hero-note b{color:var(--ink)}
 html.js:not(.rm) .hero .fade{animation:fadeUp .9s var(--ease) backwards;animation-delay:calc(.35s + var(--i,0)*110ms)}
 @keyframes fadeUp{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:translateY(0)}}
 
-/* marquee */
-.marquee{border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden;
-  padding:14px 0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);
-  mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
-.marquee .track{display:flex;align-items:center;width:max-content;will-change:transform}
-html.js:not(.rm) .marquee .track{animation:scrollX 32s linear infinite}
-.marquee:hover .track,.marquee.paused .track{animation-play-state:paused}
-@keyframes scrollX{to{transform:translateX(-50%)}}
-.marquee span{font-weight:800;letter-spacing:.06em;font-size:14px;text-transform:uppercase;color:var(--muted);white-space:nowrap;padding:0 16px}
-.marquee i{color:var(--accent);font-style:normal;font-size:11px}
+/* icon shelf — same approved tiles, shown whole, own-colour glow */
+.shelf{position:relative;border:1px solid var(--line);border-radius:28px;padding:22px 22px 18px;
+  background:var(--panel);background:linear-gradient(180deg,color-mix(in srgb,var(--panel) 90%,#fff) 0%,var(--panel) 46%,color-mix(in srgb,var(--panel) 93%,#000) 100%);
+  box-shadow:inset 0 1px 0 color-mix(in srgb,#fff 55%,transparent),inset 0 -1px 0 color-mix(in srgb,#000 18%,transparent),
+    0 2px 4px rgba(0,0,0,.14),0 30px 60px -28px rgba(0,0,0,.55),
+    0 44px 80px -52px color-mix(in srgb,var(--accent) 42%,transparent)}
+.shelf-head{display:flex;align-items:baseline;justify-content:space-between;gap:14px}
+.shelf-head b{font-size:15px;letter-spacing:-.01em}
+.shelf-head span{color:var(--muted);font-size:12.5px;font-weight:600}
+.shelf-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px 14px;margin-top:20px}
+.shelf-grid a{display:flex;flex-direction:column;align-items:center;gap:9px;text-decoration:none;
+  font-size:12.5px;font-weight:650;color:var(--muted);text-align:center;line-height:1.25;transition:color .25s}
+.shelf-grid a:hover{color:var(--ink)}
+.shelf-grid .mark{width:100%;height:auto;aspect-ratio:1;border-radius:23%}
+html.js:not(.rm) .shelf-grid a{animation:floaty 5.5s ease-in-out infinite alternate;animation-delay:calc(var(--i)*-0.75s)}
+.shelf:hover .shelf-grid a{animation-play-state:paused}
+@keyframes floaty{from{transform:translateY(0)}to{transform:translateY(-4px)}}
+.shelf-foot{display:flex;align-items:center;justify-content:space-between;gap:14px;
+  margin-top:22px;padding-top:16px;border-top:1px solid var(--line);
+  color:var(--muted);font-size:13.5px;font-weight:600}
+.shelf-foot a{color:var(--accent-text);font-weight:750;text-decoration:none;white-space:nowrap;padding:6px 2px}
+.shelf-foot a:hover{text-decoration:underline;text-underline-offset:4px}
+
+/* principles strip */
+.principles{display:grid;grid-template-columns:repeat(4,1fr);margin:0;padding:0;list-style:none;
+  border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.principles li{display:flex;gap:13px;align-items:flex-start;padding:22px 20px 22px 0}
+.principles li+li{border-left:1px solid var(--line);padding-left:20px}
+.principles svg{display:block;width:21px;height:21px;flex:none;color:var(--accent);margin-top:2px}
+.principles b{display:block;font-size:15px;letter-spacing:-.01em}
+.principles span{display:block;color:var(--muted);font-size:13.5px;line-height:1.45;margin-top:2px}
 
 /* sections */
-section{padding:64px 0 8px}
-.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
-.sec-head .meta{font-size:13px;color:var(--muted);font-weight:600;padding-bottom:8px;white-space:nowrap}
-h2{margin:0;font-size:clamp(30px,5vw,42px);letter-spacing:-.03em;font-weight:800;line-height:1.12}
-h2 .bar{display:block;width:56px;height:4px;border-radius:4px;background:var(--accent);margin-top:14px;
-  transform:scaleX(0);transform-origin:0 50%;transition:transform .8s var(--ease) .3s}
-.in h2 .bar{transform:scaleX(1)}
-.sub{margin:16px 0 0;max-width:600px;color:var(--muted)}
-.steps{display:flex;flex-wrap:wrap;gap:8px 10px;margin-top:22px;align-items:center;font-weight:700;font-size:14px}
-.steps span{background:var(--chip);border:1px solid var(--line);padding:7px 14px;border-radius:999px}
-.steps i{color:var(--accent);font-style:normal}
+section{padding:82px 0 4px}
+section:focus{outline:none}
+.sec-head{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:18px 56px;align-items:end}
+.sec-side .sub{margin:0}
+.sec-side .meta{display:block;margin-top:10px;font-size:12.5px;color:var(--muted);font-weight:600}
+h2{margin:0;font-size:clamp(34px,4.6vw,48px);letter-spacing:-.035em;font-weight:820;line-height:1.08}
+h2 .bar{display:block;width:56px;height:4px;border-radius:4px;background:var(--accent);margin-top:16px;
+  transform-origin:0 50%;transition:transform .8s var(--ease) .3s}
+html.js:not(.rm) .reveal:not(.in) h2 .bar{transform:scaleX(0)}
+.sub{margin:16px 0 0;max-width:600px;color:var(--muted);font-size:16.5px;line-height:1.6}
 
 /* reveal (keyframe + fill backwards, so hover/tilt transforms stay live after;
    pre-reveal state is transform-only, never opacity 0, so controls stay reachable) */
@@ -192,8 +211,10 @@ html.js:not(.rm) .card.pop.in{animation:pop .4s var(--ease) backwards;animation-
 @keyframes pop{from{opacity:0;transform:scale(.95) translateY(8px)}to{opacity:1;transform:scale(1) translateY(0)}}
 
 /* search */
-.search{position:relative;margin-top:30px;max-width:520px}
-.search input{width:100%;min-height:52px;padding:13px 52px 13px 50px;border-radius:999px;
+html:not(.js) .search-row{display:none}
+.search-row{display:flex;align-items:center;gap:20px;margin-top:36px}
+.search{position:relative;flex:1;max-width:560px}
+.search input{width:100%;min-height:52px;padding:13px 52px 13px 50px;border-radius:16px;
   border:1px solid var(--line);background:var(--panel);color:var(--ink);font:inherit;font-size:16px;outline:none;
   box-shadow:inset 0 2px 6px rgba(0,0,0,.16),inset 0 -1px 0 color-mix(in srgb,#fff 45%,transparent),0 10px 24px -18px rgba(0,0,0,.4);
   transition:border-color .25s,box-shadow .35s var(--ease)}
@@ -207,135 +228,159 @@ html.js:not(.rm) .card.pop.in{animation:pop .4s var(--ease) backwards;animation-
 #clearQ svg{display:block;width:16px;height:16px}
 @keyframes clearIn{from{opacity:0;transform:translateY(-50%) scale(.6)}to{opacity:1;transform:translateY(-50%) scale(1)}}
 #clearQ:hover{background:var(--accent-strong);color:var(--accent-ink)}
-.results{margin:12px 4px 0;color:var(--muted);font-size:13.5px;font-weight:600;min-height:1.4em}
+.results{margin:0 0 0 auto;color:var(--muted);font-size:13.5px;font-weight:600;text-align:right}
 .results kbd{font-family:inherit;background:var(--chip);border:1px solid var(--line);border-bottom-width:2px;
   border-radius:6px;padding:1px 7px;font-size:12px}
 
 /* cards */
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(258px,1fr));gap:16px;margin-top:26px;perspective:1100px}
-.card{position:relative;text-align:left;border:1px solid var(--line);border-radius:20px;
-  background:linear-gradient(180deg,color-mix(in srgb,var(--panel) 92%,#fff) 0%,var(--panel) 42%,color-mix(in srgb,var(--panel) 94%,#000) 100%);
-  padding:26px 24px 22px;display:flex;flex-direction:column;overflow:hidden;
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(262px,1fr));gap:18px;margin-top:24px;perspective:1100px}
+.card{position:relative;text-align:left;border:1px solid var(--line);border-radius:24px;scroll-margin-top:16px;
+  background:var(--panel);background:linear-gradient(180deg,color-mix(in srgb,var(--panel) 92%,#fff) 0%,var(--panel) 42%,color-mix(in srgb,var(--panel) 94%,#000) 100%);
+  padding:24px 24px 22px;display:flex;flex-direction:column;overflow:hidden;
   box-shadow:inset 0 1px 0 color-mix(in srgb,#fff 55%,transparent),
     inset 0 -1px 0 color-mix(in srgb,#000 18%,transparent),
-    0 2px 4px rgba(0,0,0,.14),0 14px 30px -14px rgba(0,0,0,.38),
-    0 30px 50px -34px color-mix(in srgb,var(--glow,var(--accent)) 45%,transparent);
+    0 1px 2px rgba(0,0,0,.14),0 16px 34px -18px rgba(0,0,0,.42);
   transition:transform .45s var(--ease),border-color .3s,box-shadow .5s var(--ease)}
+.card::after{content:"";position:absolute;top:0;left:26px;right:26px;height:2px;border-radius:0 0 4px 4px;
+  background:linear-gradient(90deg,transparent,var(--glow,var(--accent)),transparent);
+  opacity:0;transition:opacity .4s var(--ease);pointer-events:none}
+.card:hover::after,.card:target::after{opacity:.85}
+.card:target{border-color:var(--accent);border-color:color-mix(in srgb,var(--glow,var(--accent)) 55%,var(--line));
+  box-shadow:0 0 0 3px var(--accent-soft),0 20px 40px -20px rgba(0,0,0,.5)}
 .card::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .35s;
-  background:radial-gradient(340px circle at var(--mx,50%) var(--my,50%),color-mix(in srgb,var(--glow,var(--accent)) 16%,transparent),transparent 65%)}
-.card:hover{transform:translateY(-7px);border-color:var(--accent);
-  border-color:color-mix(in srgb,var(--glow,var(--accent)) 55%,var(--line));
+  background:radial-gradient(340px circle at var(--mx,50%) var(--my,50%),color-mix(in srgb,var(--glow,var(--accent)) 6%,transparent),transparent 65%)}
+.card:hover{transform:translateY(-5px);border-color:var(--accent);
+  border-color:color-mix(in srgb,var(--glow,var(--accent)) 40%,var(--line));
   box-shadow:inset 0 1px 0 color-mix(in srgb,#fff 65%,transparent),
     inset 0 -1px 0 color-mix(in srgb,#000 18%,transparent),
-    0 4px 8px rgba(0,0,0,.16),0 26px 44px -18px rgba(0,0,0,.45),
-    0 36px 64px -30px color-mix(in srgb,var(--glow,var(--accent)) 65%,transparent)}
+    0 4px 8px rgba(0,0,0,.16),0 24px 44px -22px rgba(0,0,0,.48)}
 .card:hover::before{opacity:1}
 .card:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
 .card.tilting{transition:transform .09s linear,border-color .3s,box-shadow .5s var(--ease)}
 .card.hide{display:none}
 .card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
-/* one standard tile for every icon: same size, rounded corners, glow in the
-   icon's own colour (--glow), glossy top light. Real icon art fills it edge
-   to edge; brand marks sit on their brand colour. */
-.mark{--cut:#fff;--glow:var(--accent);position:relative;width:60px;height:60px;flex:none;border-radius:17px;overflow:hidden;
-  background:radial-gradient(120% 120% at 50% 0%,color-mix(in srgb,var(--glow) 45%,transparent),transparent 70%),var(--chip);
-  display:grid;place-items:center;
-  box-shadow:0 18px 34px -12px color-mix(in srgb,var(--glow) 70%,transparent),
-    0 0 26px -6px color-mix(in srgb,var(--glow) 55%,transparent),
-    0 10px 18px -8px rgba(0,0,0,.55),
-    inset 0 0 0 1px color-mix(in srgb,var(--glow) 45%,transparent),
-    inset 0 1px 0 rgba(255,255,255,.35),
-    inset 0 -10px 16px -8px rgba(0,0,0,.35);
-  transition:transform .55s var(--spring),box-shadow .45s var(--ease)}
+/* Standard app tile (app-store rules): one uniform size + corner radius for
+   every icon, original art shown WHOLE — never zoomed, cropped or padded
+   inside a frame. Files are square 192px (3x) so the tile is a clean
+   downscale. Depth + glow live OUTSIDE the art: a tight neutral contact
+   shadow for depth, plus a wide, soft, low-opacity ambient in the icon's
+   own colour (--glow per card) behind the tile — the artwork-shadow
+   technique, not a halo painted over the card. Brand marks sit centred at
+   half tile size on their flat brand colour. */
+.mark{--cut:#fff;position:relative;width:64px;height:64px;flex:none;border-radius:15px;overflow:hidden;
+  background:var(--chip);display:grid;place-items:center;
+  box-shadow:0 1px 2px rgba(0,0,0,.28),0 6px 14px -6px rgba(0,0,0,.45),
+    0 14px 30px -10px color-mix(in srgb,var(--glow,var(--accent)) 48%,transparent),
+    0 26px 52px -22px color-mix(in srgb,var(--glow,var(--accent)) 34%,transparent);
+  transition:transform .5s var(--spring),box-shadow .45s var(--ease)}
 .mark::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
-  background:linear-gradient(180deg,rgba(255,255,255,.18),transparent 42%,transparent 72%,rgba(0,0,0,.16));
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.28),inset 0 -1px 0 rgba(0,0,0,.25)}
-.mark img{width:100%;height:100%;object-fit:cover;display:block;border-radius:inherit}
-.mark svg{display:block;width:33px;height:33px;color:#fff;filter:drop-shadow(0 3px 8px rgba(0,0,0,.45))}
-.mark.brand-github{--glow:#e6edf3;background:radial-gradient(120% 120% at 50% 0%,rgba(255,255,255,.22),transparent 70%),#24292f}
+  box-shadow:inset 0 0 0 1px rgba(127,127,127,.22),inset 0 1px 0 rgba(255,255,255,.1)}
+.mark img{width:100%;height:100%;object-fit:contain;display:block}
+.mark svg{display:block;width:32px;height:32px;color:#fff}
+.mark.brand-github{--glow:#6e7781;background:#24292f}
 .mark.brand-telegram{--cut:#1e96c8;--glow:#2aabee;background:linear-gradient(180deg,#37aee2,#1e96c8)}
 .mark.brand-youtube{--glow:#ff0033;background:linear-gradient(180deg,#ff2e4d,#e6002e)}
-.card:hover .mark,.link-card:hover .mark{transform:translateY(-4px) rotate(-6deg) scale(1.1);
-  box-shadow:0 28px 48px -14px color-mix(in srgb,var(--glow) 85%,transparent),
-    0 0 42px -4px color-mix(in srgb,var(--glow) 80%,transparent),
-    0 16px 24px -10px rgba(0,0,0,.6),
-    inset 0 0 0 1px color-mix(in srgb,var(--glow) 65%,transparent),
-    inset 0 1px 0 rgba(255,255,255,.4),
-    inset 0 -10px 16px -8px rgba(0,0,0,.35)}
-.ver{position:relative;font-size:12.5px;font-weight:700;color:var(--accent-text);
-  background:linear-gradient(180deg,color-mix(in srgb,var(--accent-soft) 82%,#fff),var(--accent-soft));
-  box-shadow:inset 0 1px 0 color-mix(in srgb,#fff 60%,transparent),0 4px 10px -5px rgba(0,0,0,.35),
-    inset 0 0 0 1px color-mix(in srgb,var(--glow,var(--accent)) 30%,transparent);
-  padding:4px 11px;border-radius:999px;white-space:nowrap;transition:transform .4s var(--spring)}
-.card:hover .ver{transform:translateY(-2px)}
-.card h3{position:relative;margin:18px 0 0;font-size:20px;letter-spacing:-.02em;line-height:1.25}
-.cat{position:relative;margin-top:5px;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
-.card p{position:relative;margin:10px 0 0;color:var(--muted);font-size:14.5px;flex:1}
-.card .go{position:relative;margin-top:20px;align-self:flex-start;display:inline-flex;align-items:center;gap:6px;
+.card:hover .mark,.link-card:hover .mark,.shelf-grid a:hover .mark{transform:translateY(-3px);
+  box-shadow:0 2px 4px rgba(0,0,0,.26),0 10px 20px -8px rgba(0,0,0,.45),
+    0 20px 40px -12px color-mix(in srgb,var(--glow,var(--accent)) 58%,transparent),
+    0 34px 64px -24px color-mix(in srgb,var(--glow,var(--accent)) 42%,transparent)}
+.ver{position:relative;font-size:12.5px;font-weight:650;color:var(--muted);
+  background:var(--chip);border:1px solid var(--line);
+  box-shadow:inset 0 1px 0 color-mix(in srgb,#fff 45%,transparent);
+  padding:4px 11px;border-radius:999px;white-space:nowrap;transition:transform .4s var(--spring),color .3s,border-color .3s}
+.card:hover .ver{transform:translateY(-2px);color:var(--accent-text);
+  border-color:color-mix(in srgb,var(--accent) 40%,var(--line))}
+.card h3{position:relative;margin:20px 0 0;font-size:21px;letter-spacing:-.022em;line-height:1.25}
+.cat{position:relative;margin-top:4px;font-size:13.5px;font-weight:650;color:var(--accent-text)}
+.card p{position:relative;margin:9px 0 0;color:var(--muted);font-size:14.5px;line-height:1.6;flex:1}
+.card .go{position:relative;margin-top:22px;border:1px solid var(--line);align-self:flex-start;display:inline-flex;align-items:center;gap:6px;
   min-height:44px;padding:10px 20px;border-radius:999px;
-  background:linear-gradient(180deg,color-mix(in srgb,var(--chip) 84%,#fff),var(--chip));
+  background:var(--chip);background:linear-gradient(180deg,color-mix(in srgb,var(--chip) 84%,#fff),var(--chip));
   box-shadow:inset 0 1px 0 color-mix(in srgb,#fff 55%,transparent),0 6px 14px -8px rgba(0,0,0,.4);
   font-weight:700;font-size:14px;text-decoration:none;
   transition:background .3s,color .3s,transform .35s var(--spring)}
 .card .go::after{content:"";position:absolute;inset:-26px -24px -22px}
 .card .go .arr{display:inline-flex;transition:transform .35s var(--spring)}
 .card .go .arr svg{display:block;width:17px;height:17px}
-.card:hover .go{background:var(--accent-strong);color:var(--accent-ink)}
+.card:hover .go{background:var(--accent-strong);color:var(--accent-ink);border-color:var(--accent-strong)}
 .card:hover .go .arr{transform:translateY(2px)}
 .card:hover .go .arr.ext{transform:translate(2px,-2px)}
 .card .go:active{transform:scale(.95)}
 .empty{display:none;margin-top:30px;color:var(--muted);font-weight:600}
 .empty.show{display:block;animation:fadeUp .45s var(--ease) both}
 
-/* video panel */
-.panel{position:relative;margin-top:30px;border:1px solid var(--line);border-radius:24px;
-  background:radial-gradient(90% 130% at 50% 0%,color-mix(in srgb,var(--accent) 10%,transparent),transparent 60%),
+/* video panel — copy left, waveform stage right */
+.panel{position:relative;margin-top:34px;border:1px solid var(--line);border-radius:28px;
+  background:var(--panel);background:radial-gradient(90% 130% at 50% 0%,color-mix(in srgb,var(--accent) 10%,transparent),transparent 60%),
     linear-gradient(180deg,color-mix(in srgb,var(--panel) 92%,#fff) 0%,var(--panel) 45%,color-mix(in srgb,var(--panel) 94%,#000) 100%);
   box-shadow:inset 0 1px 0 color-mix(in srgb,#fff 55%,transparent),inset 0 -1px 0 color-mix(in srgb,#000 18%,transparent),
-    0 3px 6px rgba(0,0,0,.14),0 24px 48px -20px rgba(0,0,0,.42),
-    0 40px 70px -40px color-mix(in srgb,var(--accent) 55%,transparent);
-  padding:48px 24px;text-align:center;overflow:hidden;
+    0 3px 6px rgba(0,0,0,.14),0 28px 54px -24px rgba(0,0,0,.48),
+    0 44px 76px -48px color-mix(in srgb,var(--accent) 34%,transparent);
+  padding:46px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  gap:44px;align-items:center;overflow:hidden;
   transition:border-color .3s,box-shadow .5s var(--ease)}
-.panel:hover{border-color:var(--accent);border-color:color-mix(in srgb,var(--accent) 45%,var(--line));
-  box-shadow:0 28px 50px -28px rgba(10,138,82,.5)}
-.panel .big{font-size:clamp(26px,4vw,34px);font-weight:800;letter-spacing:-.02em;margin:0}
-.panel p{color:var(--muted);margin:12px auto 0;max-width:540px}
-.wave{display:flex;align-items:center;justify-content:center;gap:4px;height:64px;margin:28px auto 6px}
-.wave i{width:5px;border-radius:99px;background:var(--accent);
-  background:linear-gradient(180deg,var(--accent),color-mix(in srgb,var(--accent) 35%,transparent));
-  height:calc(var(--h)*1px)}
+.panel:hover{border-color:var(--accent);border-color:color-mix(in srgb,var(--accent) 45%,var(--line))}
+.panel .big{color:var(--ink);font-size:clamp(28px,3.6vw,38px);font-weight:820;letter-spacing:-.025em;line-height:1.15;margin:0}
+.panel p{color:var(--muted);margin:14px 0 0;max-width:440px;font-size:16px;line-height:1.6}
+.panel .cta{margin-top:28px}
+.stage{--wave-c:86px;position:relative;border:1px solid var(--line);border-radius:22px;background:var(--stage);background:
+    radial-gradient(120% 150% at 50% 0%,color-mix(in srgb,var(--accent) 22%,transparent),transparent 62%),var(--stage);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.08),inset 0 -18px 34px rgba(0,0,0,.45),
+    0 22px 42px -20px rgba(0,0,0,.6);
+  padding:34px 26px;overflow:hidden}
+.wave{display:flex;align-items:center;justify-content:center;gap:4px;height:104px}
+.wave i{width:4px;border-radius:99px;background:var(--accent);
+  background:linear-gradient(180deg,#5eeaa5,var(--accent) 55%,color-mix(in srgb,var(--accent) 30%,transparent));
+  height:calc(var(--h)*1.55px)}
 html.js:not(.rm) .wave i{animation:wavePulse 1.5s ease-in-out infinite alternate;animation-delay:calc(var(--d)*90ms)}
 .panel:hover .wave i{animation-duration:.8s}
 @keyframes wavePulse{from{transform:scaleY(.35);opacity:.55}to{transform:scaleY(1);opacity:1}}
+.play{position:absolute;left:50%;top:var(--wave-c);width:66px;height:66px;margin:-33px 0 0 -33px;border-radius:999px;
+  display:grid;place-items:center;background:var(--accent-strong);color:var(--accent-ink);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 16px 34px -12px color-mix(in srgb,var(--accent) 80%,transparent);
+  transition:transform .45s var(--spring)}
+.play svg{display:block;width:26px;height:26px;margin-left:3px}
+.stage:hover .play{transform:scale(1.09)}
+.play:active{transform:scale(.95)}
+.stage .stage-note{margin:16px 0 0;text-align:center;color:#9db3a4;font-size:12.5px;font-weight:650}
 
 /* follow */
-.links{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px;margin-top:30px}
-.link-card{border:1px solid var(--line);border-radius:20px;
-  background:linear-gradient(180deg,color-mix(in srgb,var(--panel) 92%,#fff) 0%,var(--panel) 45%,color-mix(in srgb,var(--panel) 94%,#000) 100%);
+.links{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:18px;margin-top:34px}
+.link-card{position:relative;border:1px solid var(--line);border-radius:22px;
+  background:var(--panel);background:linear-gradient(180deg,color-mix(in srgb,var(--panel) 92%,#fff) 0%,var(--panel) 45%,color-mix(in srgb,var(--panel) 94%,#000) 100%);
   box-shadow:inset 0 1px 0 color-mix(in srgb,#fff 55%,transparent),inset 0 -1px 0 color-mix(in srgb,#000 18%,transparent),
-    0 2px 4px rgba(0,0,0,.14),0 14px 30px -14px rgba(0,0,0,.38),
-    0 30px 50px -34px color-mix(in srgb,var(--glow,var(--accent)) 45%,transparent);
+    0 1px 2px rgba(0,0,0,.12),0 12px 28px -16px rgba(0,0,0,.35);
   padding:26px 22px;text-decoration:none;display:flex;align-items:center;gap:16px;text-align:left;
   transition:transform .45s var(--spring),border-color .3s,box-shadow .5s var(--ease)}
-.link-card:hover{transform:translateY(-7px);border-color:var(--accent);
-  border-color:color-mix(in srgb,var(--glow,var(--accent)) 55%,var(--line));
+.link-card:hover{transform:translateY(-5px);border-color:var(--accent);
+  border-color:color-mix(in srgb,var(--glow,var(--accent)) 40%,var(--line));
   box-shadow:inset 0 1px 0 color-mix(in srgb,#fff 65%,transparent),inset 0 -1px 0 color-mix(in srgb,#000 18%,transparent),
-    0 4px 8px rgba(0,0,0,.16),0 26px 44px -18px rgba(0,0,0,.45),
-    0 36px 64px -30px color-mix(in srgb,var(--glow,var(--accent)) 65%,transparent)}
+    0 4px 8px rgba(0,0,0,.16),0 24px 44px -22px rgba(0,0,0,.48)}
 .link-card:active{transform:scale(.98)}
-.link-card .mark{width:56px;height:56px;border-radius:16px}
-.link-card .mark svg{width:31px;height:31px}
+.link-card .mark{width:60px;height:60px;border-radius:14px}
+.link-card .mark svg{width:30px;height:30px}
 .link-card b{display:block;font-size:17px;line-height:1.3}
 .link-card .txt span{display:block;color:var(--muted);font-size:13.5px}
-.link-card .handle{color:var(--accent-text);font-weight:700}
+.link-card .handle{color:var(--accent-text);font-weight:700;white-space:nowrap}
+.link-card .txt{flex:1;min-width:0}
+.link-card .ext-arrow{position:absolute;top:16px;right:16px;color:var(--muted);display:inline-flex;transition:transform .35s var(--spring),color .25s}
+.link-card .ext-arrow svg{display:block;width:18px;height:18px}
+.link-card:hover .ext-arrow{transform:translate(2px,-2px);color:var(--accent-text)}
 
-footer{margin-top:76px;border-top:1px solid var(--line);padding:38px 20px 46px;color:var(--muted);
-  font-size:14px;text-align:center}
-footer b{color:var(--ink)}
-footer .flinks{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 22px;margin-top:10px}
+footer{margin-top:88px;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+.foot-grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:28px 48px;
+  padding-top:44px;padding-bottom:8px}
+.foot-brand{display:flex;align-items:center;gap:11px;color:var(--ink);font-size:19px;font-weight:820;letter-spacing:-.02em;margin:0}
+.foot-brand img{width:34px;height:34px;border-radius:10px;object-fit:cover;display:block;
+  outline:1px solid rgba(127,127,127,.28);outline-offset:-1px;box-shadow:0 2px 6px rgba(0,0,0,.35)}
+.foot-brand b{color:var(--accent)}
+.foot-tag{margin:12px 0 0;max-width:380px;line-height:1.6}
+footer .flinks{display:flex;flex-wrap:wrap;align-content:flex-start;justify-content:flex-end;gap:2px 24px}
 footer a{color:var(--accent-text);font-weight:700;text-decoration:none;padding:8px 2px;display:inline-block;
   background:linear-gradient(var(--accent),var(--accent)) left bottom/0% 2px no-repeat;transition:background-size .4s var(--ease)}
 footer a:hover{background-size:100% 2px}
+.foot-base{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;
+  margin-top:34px;padding-top:20px;padding-bottom:40px;border-top:1px solid var(--line);font-size:13px}
 
 /* back to top */
 #toTop{position:fixed;right:18px;z-index:35;width:50px;height:50px;border-radius:999px;border:1px solid var(--line);
@@ -347,19 +392,50 @@ footer a:hover{background-size:100% 2px}
 @keyframes toTopIn{from{opacity:0;transform:translateY(16px) scale(.9)}to{opacity:1;transform:translateY(0) scale(1)}}
 #toTop:hover{background:var(--accent-strong);color:var(--accent-ink)}
 
+@media (max-width:960px){
+  .hero-grid{grid-template-columns:1fr;gap:40px;padding:56px 0 48px}
+  .lede{max-width:600px}
+  .panel{grid-template-columns:1fr;gap:30px;padding:34px 28px}
+  .panel p{max-width:560px}
+}
+@media (max-width:760px){
+  .principles{grid-template-columns:1fr 1fr}
+  .principles li{padding:18px 16px 18px 0}
+  .principles li:nth-child(odd){border-left:0;padding-left:0}
+  .principles li:nth-child(n+3){border-top:1px solid var(--line)}
+  .sec-head{grid-template-columns:1fr;gap:12px}
+  .foot-grid{grid-template-columns:1fr}
+  footer .flinks{justify-content:flex-start}
+}
 @media (max-width:640px){
-  .hero{padding-top:52px}
+  .wrap{padding:0 18px}
+  section{padding-top:60px}
   .grid{grid-template-columns:1fr;gap:12px}
-  .card{padding:20px}
-  .card .go::after{inset:-20px}
-  .sec-head .meta{display:none}
-  .wave{gap:3px}.wave i{width:4px}
-  .counts{gap:12px 34px}
+  .card{display:grid;grid-template-columns:64px minmax(0,1fr);column-gap:16px;padding:20px}
+  .card-top{grid-row:1/3}
+  .card .ver{position:absolute;top:20px;right:20px}
+  .card h3{grid-column:2;margin:6px 0 0;padding-right:64px}
+  .card .cat{grid-column:2}
+  .card p{grid-column:1/-1;margin-top:14px}
+  .card .go{grid-column:1/-1;justify-self:stretch;justify-content:center;margin-top:16px}
+  .card .go::after{inset:-14px -20px -20px}
+  .search-row{flex-direction:column;align-items:stretch;gap:10px}
+  .search{max-width:none}
+  .results{margin:0;text-align:left}
+  .shelf{padding:18px 16px 14px;border-radius:24px}
+  .shelf-grid{gap:16px 10px}
+  .shelf-grid a{font-size:clamp(10px,3.1vw,11.5px);min-width:0}
+  .wave{gap:3px;height:88px}.wave i{width:3.5px;height:calc(var(--h)*1.3px)}
+  .panel{padding:28px 22px}
+  .stage{--wave-c:70px;padding:26px 18px}
 }
 @media (max-width:430px){
   nav a{padding:9px 9px;font-size:13px}
-  nav a.brand{font-size:15px;margin-right:2px;padding:9px 6px}
-  .btn{padding:12px 18px}
+  nav a.brand{font-size:15px;padding:9px 4px}
+  nav a.brand .brand-name{display:none}
+  .btn{padding:12px 20px}
+  .hero-grid{padding-top:44px}
+  h1{font-size:66px}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
@@ -370,111 +446,122 @@ footer a:hover{background-size:100% 2px}
   #progress{display:none}
 }
 @media print{
-  nav,.marquee,.search,.results,#toTop,#progress,#field,.cta{display:none!important}
+  nav,.search-row,#toTop,#progress,#field,.cta,.shelf,.skip{display:none!important}
   body{background:#fff;color:#000}
-  .card,.panel,.link-card{box-shadow:none;break-inside:avoid}
+  .card,.panel,.link-card,.principles{box-shadow:none;break-inside:avoid}
+  .hero-grid{grid-template-columns:1fr;padding:24px 0}
   .reveal,.card,.link-card{opacity:1!important;transform:none!important}
+  .card.hide{display:flex!important}
 }
 </style>
 </head>
 <body>
+<a class="skip" href="#apps">Skip to apps</a>
 <div id="progress" aria-hidden="true"></div>
 
 <nav aria-label="Sections" id="nav"><div class="wrap">
   <span id="navPill" aria-hidden="true"></span>
-  <a class="brand" href="#top"><img src="assets/icons/avatar.webp" width="26" height="26" alt="" decoding="async" />iK<b>4</b>w4</a>
-  <a href="#apps" data-sec="apps">Apps</a><a href="#modpacks" data-sec="modpacks">Modpacks</a>
-  <a href="#videos" data-sec="videos">Videos</a><a href="#follow" data-sec="follow">Follow</a>
+  <a class="brand" href="#top" aria-label="iK4w4 — back to top"><img src="assets/icons/ik4w4.webp" width="28" height="28" alt="" decoding="async" /><span class="brand-name">iK<b>4</b>w4</span></a>
+  <span class="nav-links"><a href="#apps" data-sec="apps">Apps</a><a href="#modpacks" data-sec="modpacks">Modpacks</a><a href="#videos" data-sec="videos">Videos</a><a href="#follow" data-sec="follow">Follow</a></span>
 </div></nav>
 
 <header class="hero" id="top">
   <canvas id="field" aria-hidden="true"></canvas>
-  <div class="wrap">
-  <h1 aria-label="iK4w4"><span class="ch" style="--i:0">i</span><span class="ch" style="--i:1">K</span><span class="ch four" style="--i:2">4</span><span class="ch" style="--i:3">w</span><span class="ch" style="--i:4">4</span></h1>
-  <p class="tagline fade" style="--i:0"><span class="w" style="--i:0">Apps.</span> <span class="w" style="--i:1">Modpacks.</span> <span class="w" style="--i:2">Videos.</span></p>
-  <p class="lede fade" style="--i:1">Portable Windows apps, optimized Minecraft modpacks, and anime voice videos — built to just work, with nothing phoning home.</p>
-  <ul class="badges fade" style="--i:2"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3 4 7v10l8 4 8-4V7z"/><path d="M4 7l8 4 8-4M12 11v10"/></svg>Portable</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="9" cy="8" r="3.4"/><path d="M3.4 20c.7-3.1 2.9-4.7 5.6-4.7 1.1 0 2.2.3 3.1.8M16 16l5 5M21 16l-5 5"/></svg>No account</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 18.5h9.5a4.2 4.2 0 0 0 .7-8.3A6.2 6.2 0 0 0 5.4 12 3.6 3.6 0 0 0 7 18.5z"/><path d="M4 4l16 16"/></svg>No cloud</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2.5 12S6 5.6 12 5.6c1.9 0 3.6.7 5 1.8M21.5 12S18 18.4 12 18.4c-1.9 0-3.6-.7-5-1.8"/><circle cx="12" cy="12" r="3"/><path d="M4 4l16 16"/></svg>No telemetry</li></ul>
-  <div class="cta fade" style="--i:3">
+  <div class="wrap"><div class="hero-grid">
+  <div>
+  <h1 aria-label="iK4w4"><span aria-hidden="true"><span class="ch" style="--i:0">i</span><span class="ch" style="--i:1">K</span><span class="ch four" style="--i:2">4</span><span class="ch" style="--i:3">w</span><span class="ch" style="--i:4">4</span></span></h1>
+  <p class="tagline fade" style="--i:0"><span class="w" style="--i:0">Portable apps.</span> <span class="w" style="--i:1">Optimized packs.</span> <span class="w" style="--i:2">Clean voices.</span></p>
+  <p class="lede fade" style="--i:1">Software and modpacks built to just work — one portable exe, no installer, no account, and nothing phoning home.</p>
+  <div class="cta fade" style="--i:2">
     <a class="btn primary magnetic" href="#apps">Explore apps <span class="arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 4v13M6.5 12 12 17.5 17.5 12"/></svg></span></a>
     <a class="btn magnetic" href="https://github.com/iK4w4" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>GitHub</a>
-    <a class="btn magnetic" href="https://t.me/iK4w4" target="_blank" rel="noopener"><svg style="color:#2aabee;filter:drop-shadow(0 2px 7px rgba(42,171,238,.55))" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21.9 3.3 2.8 10.7c-.92.36-.9 1.68.03 1.98l4.8 1.52 1.86 5.8c.28.88 1.36 1.12 1.98.43l2.6-2.85 4.88 3.6c.76.56 1.85.14 2.04-.78l2.62-15.9c.18-1.02-.8-1.78-1.71-1.2z" fill="currentColor"/><path d="M8.55 13.85 18.85 5.55c.26-.21.58.16.34.4l-8.6 8.05-.36 3.65z" fill="var(--cut)"/></svg>Telegram</a>
-    <a class="btn magnetic" href="https://www.youtube.com/@iK4w4" target="_blank" rel="noopener"><svg style="color:#ff0033;filter:drop-shadow(0 2px 7px rgba(255,0,51,.5))" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2.4" y="5.8" width="19.2" height="12.6" rx="3.6" fill="currentColor"/><path d="M10.1 9.2v5.9l5.2-2.95z" fill="var(--cut)"/></svg>YouTube</a>
   </div>
-  <div class="counts fade" style="--i:4">
-    <div><b data-count="8">8</b><span>Windows apps</span></div>
-    <div><b data-count="3">3</b><span>Modpacks</span></div>
-    <div><b data-count="1">1</b><span>Mod</span></div>
-    <div><b><em>0</em></b><span>Accounts needed</span></div>
+  <p class="hero-note fade" style="--i:3"><b>8</b> apps &nbsp;·&nbsp; <b>3</b> modpacks &nbsp;·&nbsp; <b>1</b> mod &nbsp;·&nbsp; Windows 10/11</p>
   </div>
+  <div class="shelf fade" style="--i:2">
+    <div class="shelf-head"><b>Windows apps</b><span class="mono">8 · portable</span></div>
+    <div class="shelf-grid">
+        <a href="#app-folio" style="--i:0;--glow:#f97316" aria-label="Folio — jump to its card"><span class="mark" aria-hidden="true"><img src="assets/icons/folio.webp" width="192" height="192" alt="" decoding="async" /></span>Folio</a>
+        <a href="#app-aethervault" style="--i:1;--glow:#a855f7" aria-label="AetherVault — jump to its card"><span class="mark" aria-hidden="true"><img src="assets/icons/aethervault.webp" width="192" height="192" alt="" decoding="async" /></span>AetherVault</a>
+        <a href="#app-pico" style="--i:2;--glow:#2dd4bf" aria-label="Pico — jump to its card"><span class="mark" aria-hidden="true"><img src="assets/icons/pico.webp" width="192" height="192" alt="" decoding="async" /></span>Pico</a>
+        <a href="#app-airo" style="--i:3;--glow:#8b5cf6" aria-label="Airo — jump to its card"><span class="mark" aria-hidden="true"><img src="assets/icons/airo.webp" width="192" height="192" alt="" decoding="async" /></span>Airo</a>
+        <a href="#app-klick" style="--i:4;--glow:#34d399" aria-label="Klick — jump to its card"><span class="mark" aria-hidden="true"><img src="assets/icons/klick.webp" width="192" height="192" alt="" decoding="async" /></span>Klick</a>
+        <a href="#app-aethermode" style="--i:5;--glow:#38bdf8" aria-label="AetherMode — jump to its card"><span class="mark" aria-hidden="true"><img src="assets/icons/aethermode.webp" width="192" height="192" alt="" decoding="async" /></span>AetherMode</a>
+        <a href="#app-calcia" style="--i:6;--glow:#38bdf8" aria-label="Calcia — jump to its card"><span class="mark" aria-hidden="true"><img src="assets/icons/calcia.webp" width="192" height="192" alt="" decoding="async" /></span>Calcia</a>
+        <a href="#app-mpv-cinema" style="--i:7;--glow:#9333ea" aria-label="mpv-cinema — jump to its card"><span class="mark" aria-hidden="true"><img src="assets/icons/mpv-cinema.webp" width="192" height="192" alt="" decoding="async" /></span>mpv-cinema</a>
+    </div>
+    <div class="shelf-foot"><span>Download, run, done.</span><a href="#apps">All apps ↓</a></div>
+  </div>
+</div>
+<ul class="principles fade" style="--i:4">
+  <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3 4 7v10l8 4 8-4V7z"/><path d="M4 7l8 4 8-4M12 11v10"/></svg><span><b>Portable</b><span>One exe. No installer.</span></span></li>
+  <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="9" cy="8" r="3.4"/><path d="M3.4 20c.7-3.1 2.9-4.7 5.6-4.7 1.1 0 2.2.3 3.1.8M16 16l5 5M21 16l-5 5"/></svg><span><b>No account</b><span>Open it and use it.</span></span></li>
+  <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 18.5h9.5a4.2 4.2 0 0 0 .7-8.3A6.2 6.2 0 0 0 5.4 12 3.6 3.6 0 0 0 7 18.5z"/><path d="M4 4l16 16"/></svg><span><b>No cloud</b><span>Data stays on your machine.</span></span></li>
+  <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2.5 12S6 5.6 12 5.6c1.9 0 3.6.7 5 1.8M21.5 12S18 18.4 12 18.4c-1.9 0-3.6-.7-5-1.8"/><circle cx="12" cy="12" r="3"/><path d="M4 4l16 16"/></svg><span><b>No telemetry</b><span>Nothing phones home.</span></span></li>
+</ul>
 </div></header>
-
-<div class="marquee" id="marquee" aria-hidden="true"><div class="track">
-  <span>Folio</span><i>✦</i><span>AetherVault</span><i>✦</i><span>Pico</span><i>✦</i><span>Airo</span><i>✦</i><span>Klick</span><i>✦</i><span>AetherMode</span><i>✦</i><span>Calcia</span><i>✦</i><span>mpv-cinema</span><i>✦</i><span>VulkGod</span><i>✦</i><span>Project Quality</span><i>✦</i><span>Hypixel Skyblock - Vulkan</span><i>✦</i><span>Hermes</span><i>✦</i>
-  <span>Folio</span><i>✦</i><span>AetherVault</span><i>✦</i><span>Pico</span><i>✦</i><span>Airo</span><i>✦</i><span>Klick</span><i>✦</i><span>AetherMode</span><i>✦</i><span>Calcia</span><i>✦</i><span>mpv-cinema</span><i>✦</i><span>VulkGod</span><i>✦</i><span>Project Quality</span><i>✦</i><span>Hypixel Skyblock - Vulkan</span><i>✦</i><span>Hermes</span><i>✦</i>
-</div></div>
 
 <main class="wrap">
 
-<section id="apps">
+<section id="apps" tabindex="-1">
   <div class="reveal">
-    <div class="sec-head"><h2>Portable Windows apps<span class="bar"></span></h2><span class="meta mono">8 apps · Windows 10/11</span></div>
-    <p class="sub">One portable exe each. No installer, no account, no telemetry — your data stays on your machine.</p>
-    <div class="steps" aria-hidden="true"><span>Download</span><i>→</i><span>Run</span><i>→</i><span>Done</span></div>
+    <div class="sec-head"><h2>Portable Windows apps<span class="bar"></span></h2>
+    <div class="sec-side"><p class="sub">One portable exe each. No installer, no account, no telemetry — your data stays on your machine.</p><span class="meta mono">8 apps · Windows 10/11</span></div></div>
   </div>
-  <div class="search reveal" style="--d:.1s">
+  <div class="search-row reveal" style="--d:.1s"><div class="search">
     <svg class="sicon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
     <input id="q" type="search" placeholder="Search apps &amp; modpacks…" aria-label="Search apps and modpacks" autocomplete="off" />
     <button id="clearQ" type="button" aria-label="Clear search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
   </div>
-  <p class="results" id="results" aria-live="polite">Showing all 12 — press <kbd>/</kbd> to search</p>
+  <p class="results" id="results" aria-live="polite">Showing all 12 — press <kbd>/</kbd> to search</p></div>
   <div class="grid" id="appGrid">
-    <article class="card" style="--i:0";--glow:#f97316" data-search="folio notes portable notes that stay on your machine fast private yours 2.3.3">
-      <div class="card-top"><div class="mark" aria-hidden="true"><img src="assets/icons/folio.webp" width="60" height="60" alt="" loading="lazy" decoding="async" /></div><span class="ver mono">2.3.3</span></div>
+    <article class="card" id="app-folio" style="--i:0;--glow:#f97316" data-search="folio notes portable notes that stay on your machine fast private yours 2.3.3">
+      <div class="card-top"><div class="mark" aria-hidden="true"><img src="assets/icons/folio.webp" width="64" height="64" alt="" loading="lazy" decoding="async" /></div><span class="ver mono">2.3.3</span></div>
       <h3>Folio</h3><div class="cat">Notes</div>
       <p>Portable notes that stay on your machine. Fast, private, yours.</p>
-      <a class="go" href="https://github.com/iK4w4/Folio/releases" target="_blank" rel="noopener">Download <span class="arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 4v10.5M7.5 10.5 12 15l4.5-4.5M5 19.5h14"/></svg></span></a>
+      <a class="go" href="https://github.com/iK4w4/Folio/releases" target="_blank" rel="noopener" aria-label="Download Folio from GitHub">Download <span class="arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 4v10.5M7.5 10.5 12 15l4.5-4.5M5 19.5h14"/></svg></span></a>
     </article>
-    <article class="card" style="--i:1";--glow:#a855f7" data-search="aethervault password manager security portable vault your device no cloud 2.3.2">
-      <div class="card-top"><div class="mark" aria-hidden="true"><img src="assets/icons/aethervault.webp" width="60" height="60" alt="" loading="lazy" decoding="async" /></div><span class="ver mono">2.3.2</span></div>
+    <article class="card" id="app-aethervault" style="--i:1;--glow:#a855f7" data-search="aethervault password manager security portable vault your device no cloud 2.3.2">
+      <div class="card-top"><div class="mark" aria-hidden="true"><img src="assets/icons/aethervault.webp" width="64" height="64" alt="" loading="lazy" decoding="async" /></div><span class="ver mono">2.3.2</span></div>
       <h3>AetherVault</h3><div class="cat">Password manager</div>
       <p>Portable password manager. Your vault, your device, no cloud.</p>
-      <a class="go" href="https://github.com/iK4w4/AetherVault/releases" target="_blank" rel="noopener">Download <span class="arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 4v10.5M7.5 10.5 12 15l4.5-4.5M5 19.5h14"/></svg></span></a>
+      <a class="go" href="https://github.com/iK4w4/AetherVault/releases" target="_blank" rel="noopener" aria-label="Download AetherVault from GitHub">Download <span class="arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 4v10.5M7.5 10.5 12 15l4.5-4.5M5 19.5h14"/></svg></span></a>
     </article>
-    <article class="card" style="--i:2";--glow:#2dd4bf" data-search="pico browser portable no accounts no sync no telemetry 0.45.1">
-      <div class="card-top"><div class="mark" aria-hidden="true"><img src="assets/icons/pico.webp" width="60" height="60" alt="" loading="lazy" decoding="async" /></div><span class="ver mono">0.45.1</span></div>
+    <article class="card" id="app-pico" style="--i:2;--glow:#2dd4bf" data-search="pico browser portable no accounts no sync no telemetry 0.45.1">
+      <div class="card-top"><div class="mark" aria-hidden="true"><img src="assets/icons/pico.webp" width="64" height="64" alt="" loading="lazy" decoding="async" /></div><span class="ver mono">0.45.1</span></div>
       <h3>Pico</h3><div class="cat">Browser</div>
       <p>Portable browser with no accounts, no sync, and no telemetry.</p>
-      <a class="go" href="https://github.com/iK4w4/Pico/releases" target="_blank" rel="noopener">Download <span class="arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 4v10.5M7.5 10.5 12 15l4.5-4.5M5 19.5h14"/></svg></span></a>
+      <a class="go" href="https://github.com/iK4w4/Pico/releases" target="_blank" rel="noopener" aria-label="Download Pico from GitHub">Download <span class="arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 4v10.5M7.5 10.5 12 15l4.5-4.5M5 19.5h14"/></svg></span></a>
     </article>
-    <article class="card" style="--i:3";--glow:#8b5cf6" data-search="airo network priority windows limit boost per app fail-open bandwidth 0.5.1">
-      <div class="card-top"><div class="mark" aria-hidden="true"><img src="assets/icons/airo.webp" width="60" height="60" alt="" loading="lazy" decoding="async" /></div><span class="ver mono">0.5.1</span></div>
+    <article class="card" id="app-airo" style="--i:3;--glow:#8b5cf6" data-search="airo network priority windows limit boost per app fail-open bandwidth 0.5.1">
+      <div class="card-top"><div class="mark" aria-hidden="true"><img src="assets/icons/airo.webp" width="64" height="64" alt="" loading="lazy" decoding="async" /></div><span class="ver mono">0.5.1</span></div>
       <h3>Airo</h3><div class="cat">Network</div>
       <p>Network priority for Windows — limit and boost per app, fail-open.</p>
-      <a class="go" href="https://github.com/iK4w4/Airo/releases" target="_blank" rel="noopener">Download <span class="arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 4v10.5M7.5 10.5 12 15l4.5-4.5M5 19.5h14"/></svg></span></a>
+      <a class="go" href="https://github.com/iK4w4/Airo/releases" target="_blank" rel="noopener" aria-label="Download Airo from GitHub">Download <span class="arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 4v10.5M7.5 10.5 12 15l4.5-4.5M5 19.5h14"/></svg></span></a>
     </article>
-    <article class="card" style="--i:0";--glow:#34d399" data-search="klick auto clicker precise timing clean aligned layout mouse 0.4.4">
-      <div class="card-top"><div class="mark" aria-hidden="true"><img src="assets/icons/klick.webp" width="60" height="60" alt="" loading="lazy" decoding="async" /></div><span class="ver mono">0.4.4</span></div>
+    <article class="card" id="app-klick" style="--i:0;--glow:#34d399" data-search="klick auto clicker precise timing clean aligned layout mouse 0.4.4">
+      <div class="card-top"><div class="mark" aria-hidden="true"><img src="assets/icons/klick.webp" width="64" height="64" alt="" loading="lazy" decoding="async" /></div><span class="ver mono">0.4.4</span></div>
       <h3>Klick</h3><div class="cat">Auto clicker</div>
       <p>Auto clicker with precise timing and a clean, aligned layout.</p>
-      <a class="go" href="https://github.com/iK4w4/Klick/releases" target="_blank" rel="noopener">Download <span class="arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 4v10.5M7.5 10.5 12 15l4.5-4.5M5 19.5h14"/></svg></span></a>
+      <a class="go" href="https://github.com/iK4w4/Klick/releases" target="_blank" rel="noopener" aria-label="Download Klick from GitHub">Download <span class="arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 4v10.5M7.5 10.5 12 15l4.5-4.5M5 19.5h14"/></svg></span></a>
     </article>
-    <article class="card" style="--i:1";--glow:#38bdf8" data-search="aethermode power plans laptop battery plugged smart safe performance 0.3.4">
-      <div class="card-top"><div class="mark" aria-hidden="true"><img src="assets/icons/aethermode.webp" width="60" height="60" alt="" loading="lazy" decoding="async" /></div><span class="ver mono">0.3.4</span></div>
+    <article class="card" id="app-aethermode" style="--i:1;--glow:#38bdf8" data-search="aethermode power plans laptop battery plugged smart safe performance 0.3.4">
+      <div class="card-top"><div class="mark" aria-hidden="true"><img src="assets/icons/aethermode.webp" width="64" height="64" alt="" loading="lazy" decoding="async" /></div><span class="ver mono">0.3.4</span></div>
       <h3>AetherMode</h3><div class="cat">Power plans</div>
       <p>Smart, safe power plans for laptops — plugged in and on battery.</p>
-      <a class="go" href="https://github.com/iK4w4/AetherMode/releases" target="_blank" rel="noopener">Download <span class="arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 4v10.5M7.5 10.5 12 15l4.5-4.5M5 19.5h14"/></svg></span></a>
+      <a class="go" href="https://github.com/iK4w4/AetherMode/releases" target="_blank" rel="noopener" aria-label="Download AetherMode from GitHub">Download <span class="arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 4v10.5M7.5 10.5 12 15l4.5-4.5M5 19.5h14"/></svg></span></a>
     </article>
-    <article class="card" style="--i:2";--glow:#38bdf8" data-search="calcia dental practice clinic everyday work patients 0.3.0">
-      <div class="card-top"><div class="mark" aria-hidden="true"><img src="assets/icons/calcia.webp" width="60" height="60" alt="" loading="lazy" decoding="async" /></div><span class="ver mono">0.3.0</span></div>
+    <article class="card" id="app-calcia" style="--i:2;--glow:#38bdf8" data-search="calcia dental practice clinic everyday work patients 0.3.0">
+      <div class="card-top"><div class="mark" aria-hidden="true"><img src="assets/icons/calcia.webp" width="64" height="64" alt="" loading="lazy" decoding="async" /></div><span class="ver mono">0.3.0</span></div>
       <h3>Calcia</h3><div class="cat">Dental practice</div>
       <p>Dental practice app built for everyday clinic work.</p>
-      <a class="go" href="https://github.com/iK4w4/Calcia/releases" target="_blank" rel="noopener">Download <span class="arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 4v10.5M7.5 10.5 12 15l4.5-4.5M5 19.5h14"/></svg></span></a>
+      <a class="go" href="https://github.com/iK4w4/Calcia/releases" target="_blank" rel="noopener" aria-label="Download Calcia from GitHub">Download <span class="arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 4v10.5M7.5 10.5 12 15l4.5-4.5M5 19.5h14"/></svg></span></a>
     </article>
-    <article class="card" style="--i:3";--glow:#c026d3" data-search="mpv-cinema mpv cinema video player watching properly film 0.2.3">
-      <div class="card-top"><div class="mark" aria-hidden="true"><img src="assets/icons/mpv-cinema.webp" width="60" height="60" alt="" loading="lazy" decoding="async" /></div><span class="ver mono">0.2.3</span></div>
+    <article class="card" id="app-mpv-cinema" style="--i:3;--glow:#9333ea" data-search="mpv-cinema mpv cinema video player watching properly film 0.2.3">
+      <div class="card-top"><div class="mark" aria-hidden="true"><img src="assets/icons/mpv-cinema.webp" width="64" height="64" alt="" loading="lazy" decoding="async" /></div><span class="ver mono">0.2.3</span></div>
       <h3>mpv-cinema</h3><div class="cat">Video player</div>
       <p>A cinema-tuned mpv setup for watching video properly.</p>
-      <a class="go" href="https://github.com/iK4w4/mpv-cinema/releases" target="_blank" rel="noopener">Download <span class="arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 4v10.5M7.5 10.5 12 15l4.5-4.5M5 19.5h14"/></svg></span></a>
+      <a class="go" href="https://github.com/iK4w4/mpv-cinema/releases" target="_blank" rel="noopener" aria-label="Download mpv-cinema from GitHub">Download <span class="arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 4v10.5M7.5 10.5 12 15l4.5-4.5M5 19.5h14"/></svg></span></a>
     </article>
   </div>
   <p class="empty" id="appEmpty">No app matches that search.</p>
@@ -482,81 +569,93 @@ footer a:hover{background-size:100% 2px}
 
 <section id="modpacks">
   <div class="reveal">
-    <div class="sec-head"><h2>Minecraft modpacks &amp; mods<span class="bar"></span></h2><span class="meta mono">3 packs · 1 mod</span></div>
-    <p class="sub">Optimized packs tuned for good looks and good FPS — smooth lighting on, nothing maxed for no reason.</p>
+    <div class="sec-head"><h2>Minecraft modpacks &amp; mods<span class="bar"></span></h2>
+    <div class="sec-side"><p class="sub">Optimized packs tuned for good looks and good FPS — smooth lighting on, nothing maxed for no reason.</p><span class="meta mono">3 packs · 1 mod</span></div></div>
   </div>
   <div class="grid" id="packGrid">
-    <article class="card" style="--i:0";--glow:#f43f5e" data-search="vulkgod modpack minecraft optimized good-looking smooth high fps modrinth">
-      <div class="card-top"><div class="mark" aria-hidden="true"><img src="assets/icons/vulkgod.webp" width="60" height="60" alt="" loading="lazy" decoding="async" /></div><span class="ver mono">Modpack</span></div>
+    <article class="card" style="--i:0;--glow:#f43f5e" data-search="vulkgod modpack minecraft optimized good-looking smooth high fps modrinth">
+      <div class="card-top"><div class="mark" aria-hidden="true"><img src="assets/icons/vulkgod.webp" width="64" height="64" alt="" loading="lazy" decoding="async" /></div><span class="ver mono">Modpack</span></div>
       <h3>VulkGod</h3><div class="cat">Minecraft modpack</div>
       <p>Optimized Minecraft modpack — good-looking, smooth, high FPS.</p>
-      <a class="go" href="https://modrinth.com/user/iK4w4" target="_blank" rel="noopener">Get on Modrinth <span class="arr ext"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 5h5v5M19 5l-7.5 7.5M18 13.5V18a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h4.5"/></svg></span></a>
+      <a class="go" href="https://modrinth.com/user/iK4w4" target="_blank" rel="noopener" aria-label="Get VulkGod on Modrinth">Get on Modrinth <span class="arr ext"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 5h5v5M19 5l-7.5 7.5M18 13.5V18a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h4.5"/></svg></span></a>
     </article>
-    <article class="card" style="--i:1";--glow:#ec4899" data-search="project quality modpack minecraft quality-first kept current new versions modrinth">
-      <div class="card-top"><div class="mark" aria-hidden="true"><img src="assets/icons/project-quality.webp" width="60" height="60" alt="" loading="lazy" decoding="async" /></div><span class="ver mono">Modpack</span></div>
+    <article class="card" style="--i:1;--glow:#ec4899" data-search="project quality modpack minecraft quality-first kept current new versions modrinth">
+      <div class="card-top"><div class="mark" aria-hidden="true"><img src="assets/icons/project-quality.webp" width="64" height="64" alt="" loading="lazy" decoding="async" /></div><span class="ver mono">Modpack</span></div>
       <h3>Project Quality</h3><div class="cat">Minecraft modpack</div>
       <p>Quality-first Minecraft modpack, kept current with new versions.</p>
-      <a class="go" href="https://modrinth.com/user/iK4w4" target="_blank" rel="noopener">Get on Modrinth <span class="arr ext"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 5h5v5M19 5l-7.5 7.5M18 13.5V18a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h4.5"/></svg></span></a>
+      <a class="go" href="https://modrinth.com/user/iK4w4" target="_blank" rel="noopener" aria-label="Get Project Quality on Modrinth">Get on Modrinth <span class="arr ext"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 5h5v5M19 5l-7.5 7.5M18 13.5V18a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h4.5"/></svg></span></a>
     </article>
-    <article class="card" style="--i:2";--glow:#d946ef" data-search="hypixel skyblock vulkan modpack minecraft performance clarity modrinth">
-      <div class="card-top"><div class="mark" aria-hidden="true"><img src="assets/icons/skyblock.webp" width="60" height="60" alt="" loading="lazy" decoding="async" /></div><span class="ver mono">Modpack</span></div>
+    <article class="card" style="--i:2;--glow:#d946ef" data-search="hypixel skyblock vulkan modpack minecraft performance clarity modrinth">
+      <div class="card-top"><div class="mark" aria-hidden="true"><img src="assets/icons/hypixel-skyblock-vulkan.webp" width="64" height="64" alt="" loading="lazy" decoding="async" /></div><span class="ver mono">Modpack</span></div>
       <h3>Hypixel Skyblock - Vulkan</h3><div class="cat">Minecraft modpack</div>
       <p>SkyBlock pack built for performance and clarity in Hypixel.</p>
-      <a class="go" href="https://modrinth.com/user/iK4w4" target="_blank" rel="noopener">Get on Modrinth <span class="arr ext"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 5h5v5M19 5l-7.5 7.5M18 13.5V18a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h4.5"/></svg></span></a>
+      <a class="go" href="https://modrinth.com/user/iK4w4" target="_blank" rel="noopener" aria-label="Get Hypixel Skyblock - Vulkan on Modrinth">Get on Modrinth <span class="arr ext"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 5h5v5M19 5l-7.5 7.5M18 13.5V18a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h4.5"/></svg></span></a>
     </article>
-    <article class="card" style="--i:3";--glow:#e879f9" data-search="hermes mod fabric minecraft controlling in-game time 0.2.0">
-      <div class="card-top"><div class="mark" aria-hidden="true"><img src="assets/icons/hermes.webp" width="60" height="60" alt="" loading="lazy" decoding="async" /></div><span class="ver mono">0.2.0</span></div>
+    <article class="card" style="--i:3;--glow:#e879f9" data-search="hermes mod fabric minecraft controlling in-game time 0.2.0">
+      <div class="card-top"><div class="mark" aria-hidden="true"><img src="assets/icons/hermes.webp" width="64" height="64" alt="" loading="lazy" decoding="async" /></div><span class="ver mono">0.2.0</span></div>
       <h3>Hermes</h3><div class="cat">Fabric mod</div>
       <p>Fabric mod for controlling in-game time.</p>
-      <a class="go" href="https://github.com/iK4w4/Hermes/releases" target="_blank" rel="noopener">Download <span class="arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 4v10.5M7.5 10.5 12 15l4.5-4.5M5 19.5h14"/></svg></span></a>
+      <a class="go" href="https://github.com/iK4w4/Hermes/releases" target="_blank" rel="noopener" aria-label="Download Hermes from GitHub">Download <span class="arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 4v10.5M7.5 10.5 12 15l4.5-4.5M5 19.5h14"/></svg></span></a>
     </article>
   </div>
   <p class="empty" id="packEmpty">No modpack matches that search.</p>
 </section>
 
 <section id="videos">
-  <div class="reveal"><div class="sec-head"><h2>Anime voice videos<span class="bar"></span></h2><span class="meta mono">YouTube · @iK4w4</span></div></div>
+  <div class="reveal"><div class="sec-head"><h2>Anime voice videos<span class="bar"></span></h2>
+    <div class="sec-side"><p class="sub">The scenes and the voices, without AMV edits layered over them.</p><span class="meta mono">YouTube · @iK4w4</span></div></div></div>
   <div class="panel reveal" style="--d:.1s">
-    <p class="big">Clean voice. Nothing else.</p>
-    <div class="wave" id="wave" aria-hidden="true"></div>
-    <p>Anime voice videos on YouTube — the scenes and the voices, without AMV edits layered over them.</p>
-    <div class="cta"><a class="btn primary magnetic" href="https://www.youtube.com/@iK4w4" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2.4" y="5.8" width="19.2" height="12.6" rx="3.6" fill="currentColor"/><path d="M10.1 9.2v5.9l5.2-2.95z" fill="var(--cut)"/></svg>Watch on YouTube — @iK4w4</a></div>
+    <div>
+      <p class="big">Clean voice.<br />Nothing else.</p>
+      <p>Anime voice videos on YouTube — just the scene and the voice, exactly as it was performed.</p>
+      <div class="cta"><a class="btn primary magnetic" href="https://www.youtube.com/@iK4w4" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2.4" y="5.8" width="19.2" height="12.6" rx="3.6" fill="currentColor"/><path d="M10.1 9.2v5.9l5.2-2.95z" fill="var(--cut)"/></svg>Watch on YouTube — @iK4w4</a></div>
+    </div>
+    <div class="stage">
+      <div class="wave" id="wave" aria-hidden="true"></div>
+      <a class="play" href="https://www.youtube.com/@iK4w4" target="_blank" rel="noopener" aria-label="Watch iK4w4 on YouTube"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></a>
+      <p class="stage-note">youtube.com/@iK4w4</p>
+    </div>
   </div>
 </section>
 
 <section id="follow">
   <div class="reveal">
-    <div class="sec-head"><h2>Follow &amp; support<span class="bar"></span></h2><span class="meta mono">Releases · packs · videos</span></div>
-    <p class="sub">Everything in one place — plus one bot to ask for help.</p>
+    <div class="sec-head"><h2>Follow &amp; support<span class="bar"></span></h2>
+    <div class="sec-side"><p class="sub">Everything in one place — plus one bot to ask for help.</p><span class="meta mono">Releases · packs · videos</span></div></div>
   </div>
   <div class="links">
-    <a class="link-card" style="--i:0";--glow:#e6edf3" href="https://github.com/iK4w4" target="_blank" rel="noopener">
+    <a class="link-card" style="--i:0;--glow:#6e7781" href="https://github.com/iK4w4" target="_blank" rel="noopener">
       <span class="mark brand-github" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></span>
-      <span class="txt"><b>GitHub</b><span class="handle">github.com/iK4w4</span><span>Apps &amp; releases</span></span></a>
-    <a class="link-card" style="--i:1";--glow:#2aabee" href="https://t.me/iK4w4" target="_blank" rel="noopener">
+      <span class="txt"><b>GitHub</b><span class="handle">github.com/iK4w4</span><span>Apps &amp; releases</span></span><span class="ext-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M7 17 17 7M9 7h8v8"/></svg></span></a>
+    <a class="link-card" style="--i:1;--glow:#2aabee" href="https://t.me/iK4w4" target="_blank" rel="noopener">
       <span class="mark brand-telegram" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21.9 3.3 2.8 10.7c-.92.36-.9 1.68.03 1.98l4.8 1.52 1.86 5.8c.28.88 1.36 1.12 1.98.43l2.6-2.85 4.88 3.6c.76.56 1.85.14 2.04-.78l2.62-15.9c.18-1.02-.8-1.78-1.71-1.2z" fill="currentColor"/><path d="M8.55 13.85 18.85 5.55c.26-.21.58.16.34.4l-8.6 8.05-.36 3.65z" fill="var(--cut)"/></svg></span>
-      <span class="txt"><b>Telegram</b><span class="handle">t.me/iK4w4</span><span>News &amp; releases</span></span></a>
-    <a class="link-card" style="--i:2";--glow:#ff0033" href="https://www.youtube.com/@iK4w4" target="_blank" rel="noopener">
+      <span class="txt"><b>Telegram</b><span class="handle">t.me/iK4w4</span><span>News &amp; releases</span></span><span class="ext-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M7 17 17 7M9 7h8v8"/></svg></span></a>
+    <a class="link-card" style="--i:2;--glow:#ff0033" href="https://www.youtube.com/@iK4w4" target="_blank" rel="noopener">
       <span class="mark brand-youtube" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9.6 7.2v9.6c0 .8.9 1.3 1.6.9l7.6-4.8c.6-.4.6-1.4 0-1.8L11.2 6.3c-.7-.4-1.6.1-1.6.9z" fill="currentColor"/></svg></span>
-      <span class="txt"><b>YouTube</b><span class="handle">@iK4w4</span><span>Anime voice videos</span></span></a>
-    <a class="link-card" style="--i:3";--glow:#facc15" href="https://t.me/AskKawaBot" target="_blank" rel="noopener">
+      <span class="txt"><b>YouTube</b><span class="handle">@iK4w4</span><span>Anime voice videos</span></span><span class="ext-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M7 17 17 7M9 7h8v8"/></svg></span></a>
+    <a class="link-card" style="--i:3;--glow:#facc15" href="https://t.me/AskKawaBot" target="_blank" rel="noopener">
       <span class="mark" aria-hidden="true"><img src="assets/icons/askkawabot.webp" width="60" height="60" alt="" loading="lazy" decoding="async" /></span>
-      <span class="txt"><b>Support</b><span class="handle">@AskKawaBot</span><span>Help on Telegram</span></span></a>
+      <span class="txt"><b>Support</b><span class="handle">@AskKawaBot</span><span>Help on Telegram</span></span><span class="ext-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M7 17 17 7M9 7h8v8"/></svg></span></a>
   </div>
 </section>
 
 </main>
 
-<footer class="reveal">
-  <p><b>iK4w4</b> — portable Windows apps, Minecraft modpacks &amp; anime videos.</p>
-  <div class="flinks">
-    <a href="https://github.com/iK4w4" target="_blank" rel="noopener">GitHub</a>
-    <a href="https://t.me/iK4w4" target="_blank" rel="noopener">Telegram</a>
-    <a href="https://www.youtube.com/@iK4w4" target="_blank" rel="noopener">YouTube</a>
-    <a href="https://t.me/AskKawaBot" target="_blank" rel="noopener">Support — @AskKawaBot</a>
+<footer class="reveal"><div class="wrap">
+  <div class="foot-grid">
+    <div>
+      <p class="foot-brand"><img src="assets/icons/ik4w4.webp" width="34" height="34" alt="" loading="lazy" decoding="async" /><span>iK<b>4</b>w4</span></p>
+      <p class="foot-tag">Portable Windows apps, optimized Minecraft modpacks, and anime voice videos.</p>
+    </div>
+    <div class="flinks">
+      <a href="https://github.com/iK4w4" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://t.me/iK4w4" target="_blank" rel="noopener">Telegram</a>
+      <a href="https://www.youtube.com/@iK4w4" target="_blank" rel="noopener">YouTube</a>
+      <a href="https://t.me/AskKawaBot" target="_blank" rel="noopener">Support — @AskKawaBot</a>
+    </div>
   </div>
-  <p>© <span id="yr">2026</span> iK4w4</p>
-</footer>
+  <div class="foot-base"><span>© <span id="yr">2026</span> iK4w4</span><span>Portable · No account · No telemetry</span></div>
+</div></footer>
 
 <button id="toTop" type="button" aria-label="Back to top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 14.5 12 7.5l7 7"/></svg></button>
 
@@ -567,7 +666,7 @@ var nav=document.getElementById("nav");
 
 /* voice waveform bars (decorative) */
 (function(){
-  var h=[18,30,44,58,38,64,50,26,42,60,34,54,64,46,28,52,62,40,24,48,58,36,56,44,30,50,38,20];
+  var h=[16,28,42,56,36,62,48,24,40,58,32,52,64,44,26,50,60,38,22,46,56,34,54,42,28,48,60,36,52,30,44,58,40,24,34,18];
   document.getElementById("wave").innerHTML=h.map(function(v,i){
     return '<i style="--h:'+v+';--d:'+(i%9)+'"></i>';}).join("");
 })();
@@ -605,35 +704,21 @@ function applyFilter(){
   document.getElementById("appEmpty").classList.toggle("show",perGrid.appGrid===0);
   document.getElementById("packEmpty").classList.toggle("show",perGrid.packGrid===0);
   clearBtn.classList.toggle("show",raw.length>0);
-  results.textContent=raw
-    ? (shown===0?"No matches for “"+raw+"”":"Showing "+shown+" of "+allCards.length+" for “"+raw+"”")
-    : "Showing all "+allCards.length+" — press / to search";
+  if(raw)results.textContent=shown===0?"No matches for “"+raw+"”":"Showing "+shown+" of "+allCards.length+" for “"+raw+"”";
+  else results.innerHTML="Showing all "+allCards.length+" — press <kbd>/</kbd> to search";
 }
 qInput.addEventListener("input",applyFilter);
+if(qInput.value)applyFilter();
+addEventListener("pageshow",function(e){if(e.persisted){if(qInput.value)applyFilter();onScroll();movePill(activeLink);}});
 clearBtn.addEventListener("click",function(){qInput.value="";applyFilter();qInput.focus();});
 qInput.addEventListener("keydown",function(e){
   if(e.key==="Escape"){qInput.value="";applyFilter();qInput.blur();}
 });
 document.addEventListener("keydown",function(e){
   var tag=(document.activeElement&&document.activeElement.tagName)||"";
-  if(e.key==="/"&&tag!=="INPUT"&&tag!=="TEXTAREA"&&!e.metaKey&&!e.ctrlKey){
+  if(e.key==="/"&&tag!=="INPUT"&&tag!=="TEXTAREA"&&!e.metaKey&&!e.ctrlKey&&!e.altKey){
     e.preventDefault();qInput.focus();qInput.select();
   }
-});
-
-/* ---------- count-up ---------- */
-document.querySelectorAll("[data-count]").forEach(function(el){
-  var target=+el.getAttribute("data-count");
-  if(RM)return;
-  el.textContent="0";
-  var start=null,dur=950;
-  function step(t){
-    if(!start)start=t;
-    var p=Math.min((t-start)/dur,1),eased=1-Math.pow(1-p,3);
-    el.textContent=Math.round(target*eased);
-    if(p<1)requestAnimationFrame(step);else el.textContent=target;
-  }
-  setTimeout(function(){requestAnimationFrame(step);},620);
 });
 
 /* ---------- scroll progress, nav shadow, back-to-top, scrollspy edges ---------- */
@@ -677,11 +762,6 @@ if("IntersectionObserver" in window){
   ["apps","modpacks","videos","follow"].forEach(function(id){
     var s=document.getElementById(id);if(s)spy.observe(s);
   });
-  /* pause marquee + waveform work while off-screen */
-  var mq=document.getElementById("marquee");
-  new IntersectionObserver(function(en){
-    mq.classList.toggle("paused",!en[0].isIntersecting);
-  }).observe(mq);
 }
 nav.querySelectorAll("a[data-sec]").forEach(function(a){
   a.addEventListener("click",function(){setActive(a);});
@@ -705,13 +785,13 @@ if(location.hash){
 /* ---------- card tilt + spotlight, magnetic buttons ---------- */
 if(FINE&&!RM){
   document.querySelectorAll(".card").forEach(function(c){
-    c.addEventListener("pointermove",function(e){
+    c.addEventListener("pointermove",function(e){if(RM)return;
       var r=c.getBoundingClientRect();
       var x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
       c.style.setProperty("--mx",(x*100)+"%");
       c.style.setProperty("--my",(y*100)+"%");
       c.classList.add("tilting");
-      c.style.transform="translateY(-5px) rotateX("+((0.5-y)*6).toFixed(2)+"deg) rotateY("+((x-0.5)*6).toFixed(2)+"deg)";
+      c.style.transform="translateY(-4px) rotateX("+((0.5-y)*3.2).toFixed(2)+"deg) rotateY("+((x-0.5)*3.2).toFixed(2)+"deg)";
     });
     c.addEventListener("pointerleave",function(){
       c.classList.remove("tilting");
@@ -719,10 +799,10 @@ if(FINE&&!RM){
     });
   });
   document.querySelectorAll(".magnetic").forEach(function(b){
-    b.addEventListener("pointermove",function(e){
+    b.addEventListener("pointermove",function(e){if(RM)return;
       var r=b.getBoundingClientRect();
       var x=e.clientX-r.left-r.width/2,y=e.clientY-r.top-r.height/2;
-      b.style.transform="translate("+(x*0.14).toFixed(1)+"px,"+(y*0.24-2).toFixed(1)+"px)";
+      b.style.transform="translate("+(x*0.08).toFixed(1)+"px,"+(y*0.14-2).toFixed(1)+"px)";
     });
     b.addEventListener("pointerleave",function(){b.style.transform="";});
     b.addEventListener("pointerdown",function(){b.style.transform="";});
@@ -761,7 +841,7 @@ if(FINE&&!RM){
     }
   }
   function frame(){
-    if(!inView||document.hidden){raf=null;return;}
+    if(!inView||document.hidden||RM){raf=null;return;}
     t+=0.016;draw(t);
     raf=requestAnimationFrame(frame);
   }
@@ -783,6 +863,13 @@ if(FINE&&!RM){
   }
   document.addEventListener("visibilitychange",start);
   if(dark.addEventListener)dark.addEventListener("change",function(){if(RM)draw(0);});
+  var rmq=matchMedia("(prefers-reduced-motion: reduce)");
+  if(rmq.addEventListener)rmq.addEventListener("change",function(e){
+    RM=e.matches;document.documentElement.classList.toggle("rm",RM);
+    if(RM){revealEls.forEach(function(el){el.classList.add("in");});
+      document.querySelectorAll(".card,.magnetic").forEach(function(el){el.style.transform="";});
+      draw(0);}else start();
+  });
 })();
 
 document.getElementById("yr").textContent=new Date().getFullYear();

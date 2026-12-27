@@ -632,6 +632,106 @@ dialog[open]{animation:dlgIn var(--dur-2) var(--ease)}
   .panel::before,.link-card::before,.app-row::before,footer::before{display:none}
 }
 
+
+/* per-app pages (preview): one openable page per app, same glossy
+   material, tinted by the app's own glow. Hash route #/folio etc. */
+body.app-open .hero,body.app-open main>section:not(.app-page){display:none}
+.app-page{padding:var(--s7) 0 0}
+.app-page[hidden]{display:none}
+html:not(.js) .app-page{display:block}
+.page-top{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s3) var(--s4);margin-bottom:var(--s5)}
+.back-home{display:inline-flex;align-items:center;gap:var(--s2);min-height:44px;padding:0 var(--s4);
+  border-radius:var(--r-pill);border:1px solid var(--glass-edge);background:var(--chip);
+  box-shadow:inset 0 1px 0 var(--glass-hi);font-size:var(--t-small);font-weight:700;
+  line-height:20px;text-decoration:none}
+.back-home:hover{border-color:var(--accent)}
+.page-path{color:var(--muted);font-size:var(--t-caption);font-weight:600;line-height:18px}
+.page-hero{display:grid;grid-template-columns:168px minmax(0,1fr);gap:var(--s6);align-items:center;
+  padding:var(--s6);border:1px solid color-mix(in srgb,var(--glow) 34%,var(--glass-edge));
+  border-radius:var(--r-l);overflow:hidden;
+  background:linear-gradient(180deg,var(--sheen),transparent 40%),
+    linear-gradient(165deg,color-mix(in srgb,var(--glow) 20%,transparent),transparent 70%),var(--glass);
+  -webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);box-shadow:var(--glass-shadow)}
+.page-hero .mark{width:168px;box-shadow:0 20px 40px -20px color-mix(in srgb,var(--glow) 50%,transparent),0 10px 20px -10px rgba(23,10,46,.4)}
+.page-hero h2{font-size:clamp(36px,5vw,52px)}
+.page-hero h2:focus{outline:none}
+.page-desc{margin:var(--s3) 0 0;max-width:52ch;color:var(--muted);font-size:var(--t-lead);line-height:28px}
+.page-meta{display:flex;flex-wrap:wrap;gap:var(--s2);margin-top:var(--s4)}
+.page-meta .ver{font-size:var(--t-caption)}
+.page-cta{display:flex;flex-wrap:wrap;gap:var(--s3);margin-top:var(--s5)}
+.page-feats{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--s4);margin:var(--s4) 0 0;padding:0;list-style:none}
+.page-feats li{border:1px solid var(--glass-edge);border-radius:var(--r-m);padding:var(--s5);
+  background:linear-gradient(180deg,var(--sheen),transparent 44%),var(--glass);
+  -webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);box-shadow:var(--glass-shadow);
+  font-size:var(--t-body);font-weight:600;line-height:24px}
+.page-feats svg{display:block;width:22px;height:22px;color:var(--glow,var(--accent));margin-bottom:var(--s3)}
+.page-cols{display:grid;grid-template-columns:1fr 1fr;gap:var(--s4);margin-top:var(--s4)}
+.page-box{border:1px solid var(--glass-edge);border-radius:var(--r-m);padding:var(--s5);
+  background:linear-gradient(180deg,var(--sheen),transparent 44%),var(--glass);
+  -webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);box-shadow:var(--glass-shadow)}
+.page-box h3{margin:0;font-size:var(--t-title);letter-spacing:-.02em;line-height:28px}
+.page-box p{margin:var(--s2) 0 0;color:var(--muted);font-size:var(--t-body);line-height:24px}
+.page-box a{color:var(--accent-text);font-weight:700}
+.page-others{margin-top:var(--s7)}
+.page-others h3{margin:0 0 var(--s4);font-size:var(--t-title);letter-spacing:-.02em;line-height:28px}
+.other-grid{display:flex;flex-wrap:wrap;gap:var(--s3)}
+.other-grid a{display:inline-flex;align-items:center;gap:var(--s3);min-height:52px;padding:var(--s2) var(--s4) var(--s2) var(--s2);
+  border:1px solid var(--glass-edge);border-radius:var(--r-pill);text-decoration:none;
+  background:linear-gradient(180deg,var(--sheen),transparent 44%),var(--glass);
+  box-shadow:inset 0 1px 0 var(--glass-hi);font-size:var(--t-small);font-weight:700;line-height:20px}
+.other-grid a:hover{border-color:var(--glow,var(--accent))}
+.other-grid .mark{width:36px;box-shadow:none}
+.row-open{flex:none;width:44px;height:44px;border-radius:var(--r-pill);display:grid;place-items:center;
+  border:1px solid var(--glass-edge);background:var(--chip);text-decoration:none;
+  box-shadow:inset 0 1px 0 var(--glass-hi)}
+.row-open svg{display:block;width:18px;height:18px}
+.row-open:hover{border-color:var(--glow,var(--accent));color:var(--accent-text)}
+.show-ctas{display:flex;flex-wrap:wrap;justify-content:center;gap:var(--s3);margin-top:var(--s5)}
+.show-inner .show-ctas .btn{margin-top:0;min-width:0}
+@media (max-width:900px){.page-feats{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:640px){
+  .page-hero{grid-template-columns:1fr;justify-items:start;gap:var(--s5);padding:var(--s5)}
+  .page-hero .mark{width:112px}
+  .page-cols{grid-template-columns:1fr}
+  .page-feats{grid-template-columns:1fr;gap:var(--s3)}
+  .page-cta .btn{flex:1 1 100%}
+  .row-dl,.row-open{width:40px;height:40px}
+  .row-main{gap:var(--s2);padding:var(--s3)}
+  .row-pick{grid-template-columns:44px minmax(0,1fr);column-gap:var(--s3)}
+  .row-pick .mark{width:44px}
+  .row-pick small{font-size:var(--t-caption)}
+}
+.page-sec{margin-top:var(--s7)}
+.page-sec>h3{margin:0 0 var(--s4);font-size:var(--t-title);letter-spacing:-.02em;line-height:28px}
+.shots{display:grid;grid-template-columns:1fr 1fr;gap:var(--s4)}
+.shot{margin:0;border:1px solid var(--glass-edge);border-radius:var(--r-m);overflow:hidden;
+  background:linear-gradient(180deg,var(--sheen),transparent 44%),var(--glass);
+  -webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);box-shadow:var(--glass-shadow)}
+.shot img{display:block;width:100%;height:auto}
+.shot figcaption{padding:var(--s3) var(--s4) var(--s4);color:var(--muted);
+  font-size:var(--t-small);line-height:20px}
+.feat-grid{display:grid;grid-template-columns:1fr 1fr;gap:var(--s4);margin:0;padding:0;list-style:none}
+.feat-grid li{display:flex;gap:var(--s3);align-items:flex-start;border:1px solid var(--glass-edge);
+  border-radius:var(--r-m);padding:var(--s5);
+  background:linear-gradient(180deg,var(--sheen),transparent 44%),var(--glass);
+  -webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);box-shadow:var(--glass-shadow)}
+.feat-grid svg{display:block;width:20px;height:20px;flex:none;color:var(--glow,var(--accent));margin-top:2px}
+.feat-grid b{display:block;font-size:var(--t-body);line-height:22px}
+.feat-grid span span{display:block;color:var(--muted);font-size:var(--t-small);line-height:21px;margin-top:var(--s1)}
+.steps,.plain-list{margin:var(--s3) 0 0;padding-left:22px;color:var(--muted);
+  font-size:var(--t-body);line-height:24px}
+.steps li,.plain-list li{margin-top:var(--s2)}
+.steps li::marker{color:var(--accent-text);font-weight:700}
+.faq-list{display:grid;gap:var(--s3)}
+.faq{border:1px solid var(--glass-edge);border-radius:var(--r-m);padding:0 var(--s5);
+  background:linear-gradient(180deg,var(--sheen),transparent 44%),var(--glass);
+  -webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);box-shadow:var(--glass-shadow)}
+.faq summary{cursor:pointer;padding:var(--s4) 0;font-weight:700;font-size:var(--t-body);line-height:24px}
+.faq summary:hover{color:var(--accent-text)}
+.faq p{margin:0 0 var(--s4);color:var(--muted);font-size:var(--t-body);line-height:24px;max-width:72ch}
+@media (max-width:760px){.shots,.feat-grid{grid-template-columns:1fr}}
+@media print{.app-page[hidden]{display:none!important}.faq p{display:block}}
+
 /* motion — one reveal, staggered by row; nothing hides content */
 @keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 @keyframes wavePulse{from{transform:scaleY(.4);opacity:.55}to{transform:scaleY(1);opacity:.95}}
@@ -791,13 +891,13 @@ html.js:not(.rm) .panel.live .wave i{animation:wavePulse 1.4s ease-in-out infini
     <div class="shelf fade" style="--i:2">
       <div class="shelf-head"><b>Windows apps</b><span><span class="live-dot" aria-hidden="true"></span>7 · portable</span></div>
       <div class="shelf-grid">
-        <a href="#app-folio" style="--glow:#f97316" aria-label="Folio — jump to its card"><span class="mark" aria-hidden="true"><img src="assets/icons/folio.webp" width="192" height="192" alt="" fetchpriority="high"></span><span class="lbl">Folio</span></a>
-        <a href="#app-aethervault" style="--glow:#a855f7" aria-label="AetherVault — jump to its card"><span class="mark" aria-hidden="true"><img src="assets/icons/aethervault.webp" width="192" height="192" alt=""></span><span class="lbl">AetherVault</span></a>
-        <a href="#app-pico" style="--glow:#2dd4bf" aria-label="Pico — jump to its card"><span class="mark" aria-hidden="true"><img src="assets/icons/pico.webp" width="192" height="192" alt=""></span><span class="lbl">Pico</span></a>
-        <a href="#app-airo" style="--glow:#8b5cf6" aria-label="Airo — jump to its card"><span class="mark" aria-hidden="true"><img src="assets/icons/airo.webp" width="192" height="192" alt=""></span><span class="lbl">Airo</span></a>
-        <a href="#app-klick" style="--glow:#34d399" aria-label="Klick — jump to its card"><span class="mark" aria-hidden="true"><img src="assets/icons/klick.webp" width="192" height="192" alt=""></span><span class="lbl">Klick</span></a>
-        <a href="#app-aethermode" style="--glow:#38bdf8" aria-label="AetherMode — jump to its card"><span class="mark" aria-hidden="true"><img src="assets/icons/aethermode.webp" width="192" height="192" alt=""></span><span class="lbl">AetherMode</span></a>
-        <a href="#app-mpv-cinema" style="--glow:#9333ea" aria-label="mpv-cinema — jump to its card"><span class="mark" aria-hidden="true"><img src="assets/icons/mpv-cinema.webp" width="192" height="192" alt=""></span><span class="lbl">mpv-cinema</span></a>
+        <a href="#/folio" style="--glow:#f97316" aria-label="Open the Folio page"><span class="mark" aria-hidden="true"><img src="assets/icons/folio.webp" width="192" height="192" alt="" fetchpriority="high"></span><span class="lbl">Folio</span></a>
+        <a href="#/aethervault" style="--glow:#a855f7" aria-label="Open the AetherVault page"><span class="mark" aria-hidden="true"><img src="assets/icons/aethervault.webp" width="192" height="192" alt=""></span><span class="lbl">AetherVault</span></a>
+        <a href="#/pico" style="--glow:#2dd4bf" aria-label="Open the Pico page"><span class="mark" aria-hidden="true"><img src="assets/icons/pico.webp" width="192" height="192" alt=""></span><span class="lbl">Pico</span></a>
+        <a href="#/airo" style="--glow:#8b5cf6" aria-label="Open the Airo page"><span class="mark" aria-hidden="true"><img src="assets/icons/airo.webp" width="192" height="192" alt=""></span><span class="lbl">Airo</span></a>
+        <a href="#/klick" style="--glow:#34d399" aria-label="Open the Klick page"><span class="mark" aria-hidden="true"><img src="assets/icons/klick.webp" width="192" height="192" alt=""></span><span class="lbl">Klick</span></a>
+        <a href="#/aethermode" style="--glow:#38bdf8" aria-label="Open the AetherMode page"><span class="mark" aria-hidden="true"><img src="assets/icons/aethermode.webp" width="192" height="192" alt=""></span><span class="lbl">AetherMode</span></a>
+        <a href="#/mpv-cinema" style="--glow:#9333ea" aria-label="Open the mpv-cinema page"><span class="mark" aria-hidden="true"><img src="assets/icons/mpv-cinema.webp" width="192" height="192" alt=""></span><span class="lbl">mpv-cinema</span></a>
       </div>
     </div>
   </div>
@@ -820,54 +920,61 @@ html.js:not(.rm) .panel.live .wave i{animation:wavePulse 1.4s ease-in-out infini
   </button>
   <div class="selector">
     <ul class="app-list" id="appList">
-      <li class="app-row" id="app-folio" style="--i:0;--glow:#f97316" data-name="Folio" data-cat="Notes" data-ver="2.3.3" data-repo="Folio" data-search="folio notes portable notes that stay on your machine fast private yours 2.3.3">
+      <li class="app-row" id="app-folio" style="--i:0;--glow:#f97316" data-name="Folio" data-cat="Notes" data-ver="2.3.3" data-repo="Folio" data-search="folio notes portable notes that stay on your machine fast private yours 2.3.3" data-meta="Windows 10/11 · Portable exe · No account · No telemetry">
         <div class="row-main">
           <button class="row-pick" type="button"><span class="mark" aria-hidden="true"><img src="assets/icons/folio.webp" width="52" height="52" alt="" loading="lazy" decoding="async"></span><b>Folio</b><small><span class="cat">Notes</span> · <span class="row-ver">v2.3.3</span></small></button>
           <a class="row-dl" href="https://github.com/iK4w4/Folio/releases" target="_blank" rel="noopener" aria-label="Download Folio from GitHub"><svg aria-hidden="true"><use href="#i-dl"/></svg></a>
+          <a class="row-open" href="#/folio" aria-label="Open Folio page"><svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
         </div>
-        <div class="row-more"><div><p>Portable notes that stay on your machine. Fast, private, yours.</p></div></div>
+        <div class="row-more"><div><p>Portable Markdown notes — plain files on disk, no account, no cloud, no lock-in.</p></div></div>
       </li>
-      <li class="app-row" id="app-aethervault" style="--i:1;--glow:#a855f7" data-name="AetherVault" data-cat="Password manager" data-ver="2.3.2" data-repo="AetherVault" data-search="aethervault password manager security portable vault your device no cloud 2.3.2">
+      <li class="app-row" id="app-aethervault" style="--i:1;--glow:#a855f7" data-name="AetherVault" data-cat="Password manager" data-ver="2.3.2" data-repo="AetherVault" data-search="aethervault password manager security portable vault your device no cloud 2.3.2" data-meta="Windows 10/11 · Portable exe · Offline vault · No account">
         <div class="row-main">
           <button class="row-pick" type="button"><span class="mark" aria-hidden="true"><img src="assets/icons/aethervault.webp" width="52" height="52" alt="" loading="lazy" decoding="async"></span><b>AetherVault</b><small><span class="cat">Password manager</span> · <span class="row-ver">v2.3.2</span></small></button>
           <a class="row-dl" href="https://github.com/iK4w4/AetherVault/releases" target="_blank" rel="noopener" aria-label="Download AetherVault from GitHub"><svg aria-hidden="true"><use href="#i-dl"/></svg></a>
+          <a class="row-open" href="#/aethervault" aria-label="Open AetherVault page"><svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
         </div>
         <div class="row-more"><div><p>Portable password manager. Your vault, your device, no cloud.</p></div></div>
       </li>
-      <li class="app-row" id="app-pico" style="--i:2;--glow:#2dd4bf" data-name="Pico" data-cat="Browser" data-ver="0.45.1" data-repo="Pico" data-search="pico browser portable no accounts no sync no telemetry 0.45.1">
+      <li class="app-row" id="app-pico" style="--i:2;--glow:#2dd4bf" data-name="Pico" data-cat="Browser" data-ver="0.45.1" data-repo="Pico" data-search="pico browser portable no accounts no sync no telemetry 0.45.1" data-meta="Windows 10/11 · Portable exe · Needs WebView2 · No account">
         <div class="row-main">
           <button class="row-pick" type="button"><span class="mark" aria-hidden="true"><img src="assets/icons/pico.webp" width="52" height="52" alt="" loading="lazy" decoding="async"></span><b>Pico</b><small><span class="cat">Browser</span> · <span class="row-ver">v0.45.1</span></small></button>
           <a class="row-dl" href="https://github.com/iK4w4/Pico/releases" target="_blank" rel="noopener" aria-label="Download Pico from GitHub"><svg aria-hidden="true"><use href="#i-dl"/></svg></a>
+          <a class="row-open" href="#/pico" aria-label="Open Pico page"><svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
         </div>
-        <div class="row-more"><div><p>Portable browser with no accounts, no sync, and no telemetry.</p></div></div>
+        <div class="row-more"><div><p>Tiny portable browser — finds your local projects, blocks ads, manages downloads.</p></div></div>
       </li>
-      <li class="app-row" id="app-airo" style="--i:3;--glow:#8b5cf6" data-name="Airo" data-cat="Network" data-ver="0.5.2" data-repo="Airo" data-search="airo network priority windows limit boost per app fail-open bandwidth 0.5.2">
+      <li class="app-row" id="app-airo" style="--i:3;--glow:#8b5cf6" data-name="Airo" data-cat="Network" data-ver="0.5.2" data-repo="Airo" data-search="airo network priority windows limit boost per app fail-open bandwidth 0.5.2" data-meta="Windows 10/11 64-bit · Portable exe · Admin rights · No account">
         <div class="row-main">
           <button class="row-pick" type="button"><span class="mark" aria-hidden="true"><img src="assets/icons/airo.webp" width="52" height="52" alt="" loading="lazy" decoding="async"></span><b>Airo</b><small><span class="cat">Network</span> · <span class="row-ver">v0.5.2</span></small></button>
           <a class="row-dl" href="https://github.com/iK4w4/Airo/releases" target="_blank" rel="noopener" aria-label="Download Airo from GitHub"><svg aria-hidden="true"><use href="#i-dl"/></svg></a>
+          <a class="row-open" href="#/airo" aria-label="Open Airo page"><svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
         </div>
-        <div class="row-more"><div><p>Network priority for Windows — limit and boost per app, fail-open.</p></div></div>
+        <div class="row-more"><div><p>Per-app internet priority — Boost, Limit, Block or Kill any app, fail-open.</p></div></div>
       </li>
-      <li class="app-row" id="app-klick" style="--i:4;--glow:#34d399" data-name="Klick" data-cat="Auto clicker" data-ver="0.4.5" data-repo="Klick" data-search="klick auto clicker precise timing clean aligned layout mouse 0.4.5">
+      <li class="app-row" id="app-klick" style="--i:4;--glow:#34d399" data-name="Klick" data-cat="Auto clicker" data-ver="0.4.5" data-repo="Klick" data-search="klick auto clicker precise timing clean aligned layout mouse 0.4.5" data-meta="Windows 10/11 · Portable exe · No account · No telemetry">
         <div class="row-main">
           <button class="row-pick" type="button"><span class="mark" aria-hidden="true"><img src="assets/icons/klick.webp" width="52" height="52" alt="" loading="lazy" decoding="async"></span><b>Klick</b><small><span class="cat">Auto clicker</span> · <span class="row-ver">v0.4.5</span></small></button>
           <a class="row-dl" href="https://github.com/iK4w4/Klick/releases" target="_blank" rel="noopener" aria-label="Download Klick from GitHub"><svg aria-hidden="true"><use href="#i-dl"/></svg></a>
+          <a class="row-open" href="#/klick" aria-label="Open Klick page"><svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
         </div>
         <div class="row-more"><div><p>Auto clicker with precise timing and a clean, aligned layout.</p></div></div>
       </li>
-      <li class="app-row" id="app-aethermode" style="--i:5;--glow:#38bdf8" data-name="AetherMode" data-cat="Power plans" data-ver="0.3.4" data-repo="AetherMode" data-search="aethermode power plans laptop battery plugged smart safe performance 0.3.4">
+      <li class="app-row" id="app-aethermode" style="--i:5;--glow:#38bdf8" data-name="AetherMode" data-cat="Power plans" data-ver="0.3.4" data-repo="AetherMode" data-search="aethermode power plans laptop battery plugged smart safe performance 0.3.4" data-meta="Windows 10/11 64-bit · Portable exe · Admin to apply · No account">
         <div class="row-main">
           <button class="row-pick" type="button"><span class="mark" aria-hidden="true"><img src="assets/icons/aethermode.webp" width="52" height="52" alt="" loading="lazy" decoding="async"></span><b>AetherMode</b><small><span class="cat">Power plans</span> · <span class="row-ver">v0.3.4</span></small></button>
           <a class="row-dl" href="https://github.com/iK4w4/AetherMode/releases" target="_blank" rel="noopener" aria-label="Download AetherMode from GitHub"><svg aria-hidden="true"><use href="#i-dl"/></svg></a>
+          <a class="row-open" href="#/aethermode" aria-label="Open AetherMode page"><svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
         </div>
         <div class="row-more"><div><p>Smart, safe power plans for laptops — plugged in and on battery.</p></div></div>
       </li>
-      <li class="app-row" id="app-mpv-cinema" style="--i:6;--glow:#9333ea" data-name="mpv-cinema" data-cat="Video player" data-ver="0.2.3" data-repo="mpv-cinema" data-search="mpv-cinema mpv cinema video player watching properly film 0.2.3">
+      <li class="app-row" id="app-mpv-cinema" style="--i:6;--glow:#9333ea" data-name="mpv-cinema" data-cat="Video player" data-ver="0.2.3" data-repo="mpv-cinema" data-search="mpv-cinema mpv cinema video player watching properly film 0.2.3" data-meta="Windows 10/11 · Guided installer · Admin rights · No account">
         <div class="row-main">
           <button class="row-pick" type="button"><span class="mark" aria-hidden="true"><img src="assets/icons/mpv-cinema.webp" width="52" height="52" alt="" loading="lazy" decoding="async"></span><b>mpv-cinema</b><small><span class="cat">Video player</span> · <span class="row-ver">v0.2.3</span></small></button>
           <a class="row-dl" href="https://github.com/iK4w4/mpv-cinema/releases" target="_blank" rel="noopener" aria-label="Download mpv-cinema from GitHub"><svg aria-hidden="true"><use href="#i-dl"/></svg></a>
+          <a class="row-open" href="#/mpv-cinema" aria-label="Open mpv-cinema page"><svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
         </div>
-        <div class="row-more"><div><p>A cinema-tuned mpv setup for watching video properly.</p></div></div>
+        <div class="row-more"><div><p>A clean mpv setup for movies, series and anime — speech waveform, upscalers on keys.</p></div></div>
       </li>
     </ul>
     <div class="showcase reveal" id="showcase" style="--i:1">
@@ -875,9 +982,9 @@ html.js:not(.rm) .panel.live .wave i{animation:wavePulse 1.4s ease-in-out infini
         <span class="mark" aria-hidden="true"><img id="showIcon" src="assets/icons/folio.webp" width="168" height="168" alt=""></span>
         <span class="show-chip"><b id="showCat">Notes</b> · v<span id="showVer">2.3.3</span></span>
         <h3 id="showName">Folio</h3>
-        <p class="show-desc" id="showDesc">Portable notes that stay on your machine. Fast, private, yours.</p>
-        <p class="show-meta">Windows 10/11 · Portable exe · No account · No telemetry</p>
-        <a class="btn primary" id="showDl" href="https://github.com/iK4w4/Folio/releases" target="_blank" rel="noopener"><span id="showDlLabel">Download Folio</span> <svg aria-hidden="true"><use href="#i-dl"/></svg></a>
+        <p class="show-desc" id="showDesc">Portable Markdown notes — plain files on disk, no account, no cloud, no lock-in.</p>
+        <p class="show-meta" id="showMeta">Windows 10/11 · Portable exe · No account · No telemetry</p>
+        <div class="show-ctas"><a class="btn primary" id="showDl" href="https://github.com/iK4w4/Folio/releases" target="_blank" rel="noopener"><span id="showDlLabel">Download Folio</span> <svg aria-hidden="true"><use href="#i-dl"/></svg></a><a class="btn" id="showPage" href="#/folio">Open page <svg aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
       </div>
     </div>
   </div>
@@ -942,6 +1049,216 @@ html.js:not(.rm) .panel.live .wave i{animation:wavePulse 1.4s ease-in-out infini
       <span class="ext-arrow" aria-hidden="true"><svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a>
   </div>
 </section>
+
+<section class="app-page" id="page-folio" data-slug="folio" data-title="Folio — Portable Markdown Notes App for Windows | iK4w4" style="--glow:#f97316" hidden aria-labelledby="page-folio-title">
+  <div class="page-top"><a class="back-home" href="#apps">← All apps</a><span class="page-path mono">ik4w4.github.io/folio/</span></div>
+  <div class="page-hero">
+    <span class="mark" aria-hidden="true"><img src="assets/icons/folio.webp" width="168" height="168" alt=""></span>
+    <div>
+      <h2 id="page-folio-title" tabindex="-1">Folio</h2>
+      <p class="page-desc">A portable Markdown notes app for Windows. Notes are plain Markdown files on disk — no account, no cloud, no lock-in. If the app ever goes away, your notes stay readable.</p>
+      <div class="page-meta"><span class="ver mono">Version <span data-page-repo="Folio">2.3.3</span></span><span class="ver mono">Notes · Windows 10/11</span><span class="ver mono">3.9 MB · one exe</span><span class="ver mono">MIT license</span></div>
+      <div class="page-cta"><a class="btn primary" href="https://github.com/iK4w4/Folio/releases" target="_blank" rel="noopener">Download Folio <svg aria-hidden="true"><use href="#i-dl"/></svg></a><a class="btn" href="https://github.com/iK4w4/Folio" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-github"/></svg>GitHub</a></div>
+    </div>
+  </div>
+  <div class="page-sec"><h3>Screenshots</h3><div class="shots"><figure class="shot"><img src="assets/shots/folio-1.webp" width="1100" height="688" alt="Folio in split view — folders and notes on the left, Markdown and preview side by side" loading="lazy" decoding="async"><figcaption>Folio in split view — folders and notes on the left, Markdown and preview side by side</figcaption></figure><figure class="shot"><img src="assets/shots/folio-2.webp" width="1100" height="688" alt="Folio in light mode with the rendered preview" loading="lazy" decoding="async"><figcaption>Folio in light mode with the rendered preview</figcaption></figure></div></div>
+  <div class="page-sec"><h3>Features</h3><ul class="feat-grid"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5 9.5 17.5 19.5 6.5"/></svg><span><b>Plain Markdown files</b><span>The first line is the note — no titles to fill in. Files are named from the date and first words, in any script.</span></span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5 9.5 17.5 19.5 6.5"/></svg><span><b>Autosave + undo</b><span>Saves 500 ms after every keystroke; undo and redo survive autosave. Work in progress is offered back after a crash or power cut.</span></span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5 9.5 17.5 19.5 6.5"/></svg><span><b>Search that understands</b><span>Phrases, exclusions and typo tolerance, plus tag:, folder:, after: and before: filters. Persian and Arabic spelling variants match each other.</span></span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5 9.5 17.5 19.5 6.5"/></svg><span><b>Folders, archive, trash</b><span>Real subfolders under Notes/. Pin, move, duplicate, export and trash from the right-click menu; archived notes stay plain files.</span></span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5 9.5 17.5 19.5 6.5"/></svg><span><b>Pictures + import</b><span>Paste a screenshot or drop a picture in; import folders of .md and .txt files — duplicates skipped, nothing overwritten.</span></span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5 9.5 17.5 19.5 6.5"/></svg><span><b>Previous versions</b><span>Every note keeps earlier versions of itself, restorable from the note’s menu.</span></span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5 9.5 17.5 19.5 6.5"/></svg><span><b>Right-to-left done right</b><span>Persian, Arabic and Hebrew notes shape and edit correctly, including mixed-direction lines. Older text encodings open with the right characters.</span></span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5 9.5 17.5 19.5 6.5"/></svg><span><b>Themes</b><span>Dark and Light, seventeen color palettes, twelve one-tap presets, adjustable glass, zoom 90–150%.</span></span></li></ul></div>
+  <div class="page-cols">
+    <div class="page-box"><h3>Install &amp; run</h3><ol class="steps"><li>Download Folio.exe from the latest GitHub release.</li><li>Put it in any folder — or on a USB drive — and run it. No installer.</li><li>Everything it needs lives next to the exe. GitHub lists the SHA-256 digest beside the asset, so you can verify the download.</li></ol></div>
+    <div class="page-box"><h3>Requirements</h3><ul class="plain-list"><li>Windows 10 or 11</li><li>No admin rights, no account</li><li>A folder you can write to — notes, settings and backups live beside the exe</li></ul></div>
+  </div>
+  <div class="page-cols">
+    <div class="page-box"><h3>Your data &amp; privacy</h3><p>Everything sits next to the exe: Notes/ holds plain .md files, plus settings, pins, trash, history and All Notes.txt — the whole collection as one backup file, rewritten after every change. Plain files means no encryption: anyone who can open the folder can read the notes, so do not keep secrets in Folio unless the folder itself is protected. The only network use is the optional update check against GitHub releases, which can be turned off in Preferences.</p></div>
+    <div class="page-box"><h3>What’s new in 2.3.3</h3><ul class="plain-list"><li>Large libraries open faster — scanning 10,000 notes dropped from about 570 ms to about 440 ms in local measurement.</li><li>Autosave while typing — a long unbroken typing burst now saves at least every five seconds, so a crash cannot lose the whole burst.</li><li>Backup freshness — notes changed outside Folio now mark All Notes.txt for rewrite instead of leaving it stale.</li><li>File publishing is one atomic swap on Windows, so a crash never leaves a note deleted with its new content lost.</li></ul><p><a href="https://github.com/iK4w4/Folio/blob/main/CHANGELOG.md" target="_blank" rel="noopener">Full changelog on GitHub</a></p></div>
+  </div>
+  <div class="page-sec"><h3>Questions</h3><div class="faq-list"><details class="faq"><summary>Where are my notes?</summary><p>In the Notes/ folder next to Folio.exe, as plain .md files. Move the folder and your notes move with it.</p></details><details class="faq"><summary>Is there a cloud or account?</summary><p>No. No account, no cloud, no tracking. The only network use is the optional GitHub update check, and it can be turned off.</p></details><details class="faq"><summary>Are my notes encrypted?</summary><p>No — plain files, readable by anyone who can open the folder. Keep secrets in a password manager instead.</p></details><details class="faq"><summary>How do updates work?</summary><p>Folio checks GitHub on start and shows the release notes; installing is always your click, the download is verified against GitHub’s SHA-256 digest, and a failed update rolls back.</p></details></div></div>
+  <div class="page-cols">
+    <div class="page-box"><h3>License</h3><p>MIT — free and open source. <a href="https://github.com/iK4w4/Folio/blob/main/LICENSE" target="_blank" rel="noopener">Read the license</a>.</p></div>
+    <div class="page-box"><h3>Support</h3><p>Questions or bugs: <a href="https://t.me/AskKawaBot" target="_blank" rel="noopener">@AskKawaBot on Telegram</a>. Releases and source: <a href="https://github.com/iK4w4/Folio" target="_blank" rel="noopener">github.com/iK4w4/Folio</a>.</p></div>
+  </div>
+  <div class="page-others"><h3>Other apps</h3><div class="other-grid"><a href="#/aethervault" style="--glow:#a855f7"><span class="mark" aria-hidden="true"><img src="assets/icons/aethervault.webp" width="36" height="36" alt="" loading="lazy" decoding="async"></span>AetherVault</a><a href="#/pico" style="--glow:#2dd4bf"><span class="mark" aria-hidden="true"><img src="assets/icons/pico.webp" width="36" height="36" alt="" loading="lazy" decoding="async"></span>Pico</a><a href="#/airo" style="--glow:#8b5cf6"><span class="mark" aria-hidden="true"><img src="assets/icons/airo.webp" width="36" height="36" alt="" loading="lazy" decoding="async"></span>Airo</a><a href="#/klick" style="--glow:#34d399"><span class="mark" aria-hidden="true"><img src="assets/icons/klick.webp" width="36" height="36" alt="" loading="lazy" decoding="async"></span>Klick</a><a href="#/aethermode" style="--glow:#38bdf8"><span class="mark" aria-hidden="true"><img src="assets/icons/aethermode.webp" width="36" height="36" alt="" loading="lazy" decoding="async"></span>AetherMode</a><a href="#/mpv-cinema" style="--glow:#9333ea"><span class="mark" aria-hidden="true"><img src="assets/icons/mpv-cinema.webp" width="36" height="36" alt="" loading="lazy" decoding="async"></span>mpv-cinema</a></div></div>
+  <div class="page-top" style="margin:var(--s7) 0 0"><a class="back-home" href="#top">← Back to iK4w4 home</a></div>
+</section>
+
+<section class="app-page" id="page-aethervault" data-slug="aethervault" data-title="AetherVault — Offline Password Manager for Windows | iK4w4" style="--glow:#a855f7" hidden aria-labelledby="page-aethervault-title">
+  <div class="page-top"><a class="back-home" href="#apps">← All apps</a><span class="page-path mono">ik4w4.github.io/aethervault/</span></div>
+  <div class="page-hero">
+    <span class="mark" aria-hidden="true"><img src="assets/icons/aethervault.webp" width="168" height="168" alt=""></span>
+    <div>
+      <h2 id="page-aethervault-title" tabindex="-1">AetherVault</h2>
+      <p class="page-desc">A local-first password manager for Windows — one portable exe, no installer. No account, no cloud, no telemetry. Your vault never leaves your machine.</p>
+      <div class="page-meta"><span class="ver mono">Version <span data-page-repo="AetherVault">2.3.2</span></span><span class="ver mono">Password manager · Windows 10/11</span><span class="ver mono">~12.3 MB · one exe</span><span class="ver mono">MIT license</span></div>
+      <div class="page-cta"><a class="btn primary" href="https://github.com/iK4w4/AetherVault/releases" target="_blank" rel="noopener">Download AetherVault <svg aria-hidden="true"><use href="#i-dl"/></svg></a><a class="btn" href="https://github.com/iK4w4/AetherVault" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-github"/></svg>GitHub</a></div>
+    </div>
+  </div>
+  <div class="page-sec"><h3>Screenshots</h3><div class="shots"><figure class="shot"><img src="assets/shots/aethervault-1.webp" width="1100" height="727" alt="Your vault — entries, TOTP codes, and details in one place" loading="lazy" decoding="async"><figcaption>Your vault — entries, TOTP codes, and details in one place</figcaption></figure><figure class="shot"><img src="assets/shots/aethervault-2.webp" width="1100" height="727" alt="Health audit — vault score, weak and reused passwords, missing 2FA" loading="lazy" decoding="async"><figcaption>Health audit — vault score, weak and reused passwords, missing 2FA</figcaption></figure></div></div>
+  <div class="page-sec"><h3>Features</h3><ul class="feat-grid"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5 9.5 17.5 19.5 6.5"/></svg><span><b>Strong encryption</b><span>Argon2id (64 MiB, 3 rounds) + XChaCha20-Poly1305, fresh nonce on every write. A tampered vault is reported as damaged — not as a wrong password.</span></span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5 9.5 17.5 19.5 6.5"/></svg><span><b>Unlock protection</b><span>5 failed attempts trigger a lockout that grows each time; the recovery key still works during a lockout. Auto-lock after 5 idle minutes by default.</span></span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5 9.5 17.5 19.5 6.5"/></svg><span><b>TOTP codes</b><span>Authenticator codes (6, 7 or 8 digits) and Steam Guard codes, computed in Rust.</span></span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5 9.5 17.5 19.5 6.5"/></svg><span><b>Generator</b><span>Random passwords and passphrases from the full 7,776-word EFF list, made fully offline.</span></span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5 9.5 17.5 19.5 6.5"/></svg><span><b>Health audit</b><span>Finds weak, reused and duplicate passwords, insecure http:// sites, missing 2FA, and expired or expiring cards.</span></span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5 9.5 17.5 19.5 6.5"/></svg><span><b>Clipboard that cleans up</b><span>Copied secrets clear themselves after a delay you set and stay out of clipboard history and cloud sync.</span></span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5 9.5 17.5 19.5 6.5"/></svg><span><b>Imports</b><span>Bitwarden (incl. encrypted exports), 1Password, Proton, LastPass, KeePassXC, Chrome, Firefox, Safari, Dashlane and generic CSV.</span></span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5 9.5 17.5 19.5 6.5"/></svg><span><b>Backups</b><span>Encrypted backup export locked with a password you choose, plus a recovery key. Saving a backup or CSV export asks for your master password again.</span></span></li></ul></div>
+  <div class="page-cols">
+    <div class="page-box"><h3>Install &amp; run</h3><ol class="steps"><li>Download AetherVault.exe from the latest GitHub release and run it. One file, no installer, no admin rights.</li><li>Create a master password. The recovery key is shown once — write it down somewhere safe.</li><li>Your vault file (vault.dat) lives next to the exe. Keep the exe in a folder you can write to, and back up vault.dat.</li></ol></div>
+    <div class="page-box"><h3>Requirements</h3><ul class="plain-list"><li>Windows 10 or 11 with a normal graphics driver (it draws with OpenGL)</li><li>A virtual machine on the Microsoft Basic Display Adapter may not be able to open it</li><li>No account — and no password reset: lose both the master password and recovery key and the vault cannot be opened</li></ul></div>
+  </div>
+  <div class="page-cols">
+    <div class="page-box"><h3>Your data &amp; privacy</h3><p>Everything is encrypted on your machine; keys stay in Rust memory and are zeroized when the vault locks. The only automatic network request is the update check (on by default, turn it off in Settings → Security): it asks GitHub for the latest release and downloads only after you click Install. Nothing about your vault is ever sent.</p></div>
+    <div class="page-box"><h3>What’s new in 2.3.2</h3><ul class="plain-list"><li>Faster on large vaults — health check, duplicate detection, search, opening and saving do far less repeated work; the encryption is unchanged.</li><li>Auto-lock is always armed — recovery screens no longer hold it off, and a new vault locks on the idle timeout from the start.</li><li>Clipboard clearing never gives up — a copied secret whose clear keeps failing is retried until it comes off the clipboard.</li><li>Backup export asks again — saving an encrypted backup now re-asks for your master password, like CSV export already did.</li></ul><p><a href="https://github.com/iK4w4/AetherVault/blob/main/CHANGELOG.md" target="_blank" rel="noopener">Full changelog on GitHub</a></p></div>
+  </div>
+  <div class="page-sec"><h3>Questions</h3><div class="faq-list"><details class="faq"><summary>What if I forget my master password?</summary><p>There is no cloud copy and no password reset. The recovery key is the way back in — keep it somewhere safe, and back up vault.dat.</p></details><details class="faq"><summary>Does it phone home?</summary><p>No telemetry. The only automatic request is the GitHub update check, and you can turn it off; then the app makes no network requests on its own.</p></details><details class="faq"><summary>Can I import from another manager?</summary><p>Yes — Bitwarden, 1Password, Proton, LastPass, KeePassXC, browsers and generic CSV.</p></details><details class="faq"><summary>How do updates work?</summary><p>Release notes first, install only on your click, download checked against the SHA-256 published with the release, previous version kept until the new one unlocks your vault. The vault file is never touched.</p></details></div></div>
+  <div class="page-cols">
+    <div class="page-box"><h3>License</h3><p>MIT — free and open source. Bundled third-party components keep their own licenses. <a href="https://github.com/iK4w4/AetherVault/blob/main/LICENSE" target="_blank" rel="noopener">Read the license</a>.</p></div>
+    <div class="page-box"><h3>Support</h3><p>Questions or bugs: <a href="https://t.me/AskKawaBot" target="_blank" rel="noopener">@AskKawaBot on Telegram</a>. Releases and source: <a href="https://github.com/iK4w4/AetherVault" target="_blank" rel="noopener">github.com/iK4w4/AetherVault</a>.</p></div>
+  </div>
+  <div class="page-others"><h3>Other apps</h3><div class="other-grid"><a href="#/folio" style="--glow:#f97316"><span class="mark" aria-hidden="true"><img src="assets/icons/folio.webp" width="36" height="36" alt="" loading="lazy" decoding="async"></span>Folio</a><a href="#/pico" style="--glow:#2dd4bf"><span class="mark" aria-hidden="true"><img src="assets/icons/pico.webp" width="36" height="36" alt="" loading="lazy" decoding="async"></span>Pico</a><a href="#/airo" style="--glow:#8b5cf6"><span class="mark" aria-hidden="true"><img src="assets/icons/airo.webp" width="36" height="36" alt="" loading="lazy" decoding="async"></span>Airo</a><a href="#/klick" style="--glow:#34d399"><span class="mark" aria-hidden="true"><img src="assets/icons/klick.webp" width="36" height="36" alt="" loading="lazy" decoding="async"></span>Klick</a><a href="#/aethermode" style="--glow:#38bdf8"><span class="mark" aria-hidden="true"><img src="assets/icons/aethermode.webp" width="36" height="36" alt="" loading="lazy" decoding="async"></span>AetherMode</a><a href="#/mpv-cinema" style="--glow:#9333ea"><span class="mark" aria-hidden="true"><img src="assets/icons/mpv-cinema.webp" width="36" height="36" alt="" loading="lazy" decoding="async"></span>mpv-cinema</a></div></div>
+  <div class="page-top" style="margin:var(--s7) 0 0"><a class="back-home" href="#top">← Back to iK4w4 home</a></div>
+</section>
+
+<section class="app-page" id="page-pico" data-slug="pico" data-title="Pico — Lightweight Portable Web Browser for Windows | iK4w4" style="--glow:#2dd4bf" hidden aria-labelledby="page-pico-title">
+  <div class="page-top"><a class="back-home" href="#apps">← All apps</a><span class="page-path mono">ik4w4.github.io/pico/</span></div>
+  <div class="page-hero">
+    <span class="mark" aria-hidden="true"><img src="assets/icons/pico.webp" width="168" height="168" alt=""></span>
+    <div>
+      <h2 id="page-pico-title" tabindex="-1">Pico</h2>
+      <p class="page-desc">A tiny browser for Windows that fits in a single file — nothing to install. It finds your running local projects on its own, blocks ads, and manages your downloads. No accounts, no tracking.</p>
+      <div class="page-meta"><span class="ver mono">Version <span data-page-repo="Pico">0.45.1</span></span><span class="ver mono">Browser · Windows 10/11</span><span class="ver mono">~2.7 MB · one exe</span><span class="ver mono">MIT license</span></div>
+      <div class="page-cta"><a class="btn primary" href="https://github.com/iK4w4/Pico/releases" target="_blank" rel="noopener">Download Pico <svg aria-hidden="true"><use href="#i-dl"/></svg></a><a class="btn" href="https://github.com/iK4w4/Pico" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-github"/></svg>GitHub</a></div>
+    </div>
+  </div>
+  <div class="page-sec"><h3>Screenshots</h3><div class="shots"><figure class="shot"><img src="assets/shots/pico-1.webp" width="1100" height="619" alt="The start page: what the Shield and Lite have saved, bookmarks, running dev servers, live downloads and recent pages" loading="lazy" decoding="async"><figcaption>The start page: what the Shield and Lite have saved, bookmarks, running dev servers, live downloads and recent pages</figcaption></figure><figure class="shot"><img src="assets/shots/pico-2.webp" width="1100" height="619" alt="The download manager: every file with progress, live speed and controls; finished files carry a SHA-256" loading="lazy" decoding="async"><figcaption>The download manager: every file with progress, live speed and controls; finished files carry a SHA-256</figcaption></figure></div></div>
+  <div class="page-sec"><h3>Features</h3><ul class="feat-grid"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5 9.5 17.5 19.5 6.5"/></svg><span><b>Finds your servers</b><span>Dev servers already running on your machine appear as cards on the start page. Local .html files live-reload when they change.</span></span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5 9.5 17.5 19.5 6.5"/></svg><span><b>Real download manager</b><span>Multi-connection ranged segments, pause and resume across restarts, optional speed limit down to 32 KB/s. An expired signed link can be refreshed without losing progress.</span></span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5 9.5 17.5 19.5 6.5"/></svg><span><b>The Shield</b><span>Three-layer ad and tracker blocking on the real EasyList, EasyPrivacy and uBlock lists — downloaded in the background, kept fresh, fails open.</span></span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5 9.5 17.5 19.5 6.5"/></svg><span><b>Lite mode</b><span>A page diet for heavy sites: exactly one video per page may play — the one you chose.</span></span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5 9.5 17.5 19.5 6.5"/></svg><span><b>Address-bar answers</b><span>Calculations, unit conversions, encoders, hashes, cron schedules and timestamps answered in the dropdown. Enter copies the result; F1 lists the tips.</span></span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5 9.5 17.5 19.5 6.5"/></svg><span><b>Tabs that behave</b><span>Drag to reorder, pin, mute, duplicate; open tabs come back after a restart or crash, Ctrl+Shift+T reopens closed ones.</span></span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5 9.5 17.5 19.5 6.5"/></svg><span><b>Phone Teleport</b><span>A QR code sends the current page to your phone over your local network.</span></span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5 9.5 17.5 19.5 6.5"/></svg><span><b>No extras</b><span>No accounts, no sync, no telemetry, no extensions, no settings page. 16 themes in light and dark.</span></span></li></ul></div>
+  <div class="page-cols">
+    <div class="page-box"><h3>Install &amp; run</h3><ol class="steps"><li>Download Pico.exe from the Releases page and run it — nothing to install.</li><li>It needs the Microsoft Edge WebView2 Runtime, which ships with Windows 11 and recent Windows 10.</li><li>Each release also carries a .7z of the same exe for slow connections, and the exe’s SHA-256 in its notes.</li></ol></div>
+    <div class="page-box"><h3>Requirements</h3><ul class="plain-list"><li>Windows 10 or 11</li><li>Microsoft Edge WebView2 Runtime (ships with Windows 11 and most Windows 10 PCs)</li><li>No account, no sync</li></ul></div>
+  </div>
+  <div class="page-cols">
+    <div class="page-box"><h3>Your data &amp; privacy</h3><p>Settings, bookmarks, history, the open-tab session and download state live in %LOCALAPPDATA%\Pico; downloaded files land in your Windows Downloads folder. Pico stores no passwords and sends nothing anywhere except the requests your browsing makes, the downloads you start, filter-list downloads and the update check.</p></div>
+    <div class="page-box"><h3>What’s new in 0.45.1</h3><ul class="plain-list"><li>Rolled-back versions stay refused — a version that failed to start is refused on every install path, manual check included.</li><li>Shortcut help completed — F1 now lists the real chords it was missing, with proper screen-reader names on Shield/Lite toggles.</li><li>Local server credential stores — serving a broad folder no longer exposes other browsers’ credential stores or cloud credential files.</li><li>Shield list sanity — a stub list on first fetch is no longer cached as ready for 30 days; the mirror is tried instead.</li></ul><p><a href="https://github.com/iK4w4/Pico/blob/main/CHANGELOG.md" target="_blank" rel="noopener">Full changelog on GitHub</a></p></div>
+  </div>
+  <div class="page-sec"><h3>Questions</h3><div class="faq-list"><details class="faq"><summary>Pico says WebView2 is not installed — now what?</summary><p>Get the free Evergreen Bootstrapper from Microsoft’s WebView2 download page, run it, then start Pico again. Pico itself never downloads it for you.</p></details><details class="faq"><summary>A site looks broken.</summary><p>Turn the Shield or Lite off for a moment with the toolbar toggles — both fail open by design.</p></details><details class="faq"><summary>A download failed with an expired link.</summary><p>Open the downloads page (Ctrl+J) and use Refresh link on that row — progress is kept.</p></details><details class="faq"><summary>How do updates work?</summary><p>Pico checks at startup at most once every six hours and tells you when one is ready. Nothing installs until you click, the download must match the release SHA-256, and a failed update rolls back.</p></details></div></div>
+  <div class="page-cols">
+    <div class="page-box"><h3>License</h3><p>MIT — free and open source. Filter lists are downloaded, never bundled; their licenses stay with them. <a href="https://github.com/iK4w4/Pico/blob/main/LICENSE" target="_blank" rel="noopener">Read the license</a>.</p></div>
+    <div class="page-box"><h3>Support</h3><p>Questions or bugs: <a href="https://t.me/AskKawaBot" target="_blank" rel="noopener">@AskKawaBot on Telegram</a>. Releases and source: <a href="https://github.com/iK4w4/Pico" target="_blank" rel="noopener">github.com/iK4w4/Pico</a>.</p></div>
+  </div>
+  <div class="page-others"><h3>Other apps</h3><div class="other-grid"><a href="#/folio" style="--glow:#f97316"><span class="mark" aria-hidden="true"><img src="assets/icons/folio.webp" width="36" height="36" alt="" loading="lazy" decoding="async"></span>Folio</a><a href="#/aethervault" style="--glow:#a855f7"><span class="mark" aria-hidden="true"><img src="assets/icons/aethervault.webp" width="36" height="36" alt="" loading="lazy" decoding="async"></span>AetherVault</a><a href="#/airo" style="--glow:#8b5cf6"><span class="mark" aria-hidden="true"><img src="assets/icons/airo.webp" width="36" height="36" alt="" loading="lazy" decoding="async"></span>Airo</a><a href="#/klick" style="--glow:#34d399"><span class="mark" aria-hidden="true"><img src="assets/icons/klick.webp" width="36" height="36" alt="" loading="lazy" decoding="async"></span>Klick</a><a href="#/aethermode" style="--glow:#38bdf8"><span class="mark" aria-hidden="true"><img src="assets/icons/aethermode.webp" width="36" height="36" alt="" loading="lazy" decoding="async"></span>AetherMode</a><a href="#/mpv-cinema" style="--glow:#9333ea"><span class="mark" aria-hidden="true"><img src="assets/icons/mpv-cinema.webp" width="36" height="36" alt="" loading="lazy" decoding="async"></span>mpv-cinema</a></div></div>
+  <div class="page-top" style="margin:var(--s7) 0 0"><a class="back-home" href="#top">← Back to iK4w4 home</a></div>
+</section>
+
+<section class="app-page" id="page-airo" data-slug="airo" data-title="Airo — Per-App Internet Priority for Windows | iK4w4" style="--glow:#8b5cf6" hidden aria-labelledby="page-airo-title">
+  <div class="page-top"><a class="back-home" href="#apps">← All apps</a><span class="page-path mono">ik4w4.github.io/airo/</span></div>
+  <div class="page-hero">
+    <span class="mark" aria-hidden="true"><img src="assets/icons/airo.webp" width="168" height="168" alt=""></span>
+    <div>
+      <h2 id="page-airo-title" tabindex="-1">Airo</h2>
+      <p class="page-desc">Per-app internet priority for Windows. See what is using the network right now, then Boost, Limit, Block or Kill any app. One portable exe — no installer, no accounts.</p>
+      <div class="page-meta"><span class="ver mono">Version <span data-page-repo="Airo">0.5.2</span></span><span class="ver mono">Network · Windows 10/11 64-bit</span><span class="ver mono">~2.7 MB · one exe</span><span class="ver mono">MIT license</span></div>
+      <div class="page-cta"><a class="btn primary" href="https://github.com/iK4w4/Airo/releases" target="_blank" rel="noopener">Download Airo <svg aria-hidden="true"><use href="#i-dl"/></svg></a><a class="btn" href="https://github.com/iK4w4/Airo" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-github"/></svg>GitHub</a></div>
+    </div>
+  </div>
+  <div class="page-sec"><h3>Screenshots</h3><div class="shots"><figure class="shot"><img src="assets/shots/airo-1.webp" width="1100" height="699" alt="Apps — apps on the network, with live speeds and activity graphs, one boosted and one limited" loading="lazy" decoding="async"><figcaption>Apps — apps on the network, with live speeds and activity graphs, one boosted and one limited</figcaption></figure><figure class="shot"><img src="assets/shots/airo-2.webp" width="1100" height="699" alt="Latency — ping graded and explained in plain words, with the last two minutes as a graph" loading="lazy" decoding="async"><figcaption>Latency — ping graded and explained in plain words, with the last two minutes as a graph</figcaption></figure></div></div>
+  <div class="page-sec"><h3>Features</h3><ul class="feat-grid"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5 9.5 17.5 19.5 6.5"/></svg><span><b>Live app list</b><span>Apps using the network with download/upload speeds, session totals and a 24-second activity graph. The list never reorders under your pointer.</span></span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5 9.5 17.5 19.5 6.5"/></svg><span><b>Boost, Limit, Block</b><span>A boosted app’s traffic goes first. Cap any app each way, 10 to 100,000 KB/s. Firewall-block an app and unblock it any time.</span></span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5 9.5 17.5 19.5 6.5"/></svg><span><b>Focus + Latency Guard</b><span>Background apps share one capped budget; Latency Guard lowers it when that traffic raises your ping and gives it back when the line is clean.</span></span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5 9.5 17.5 19.5 6.5"/></svg><span><b>Schedules + profiles</b><span>Limit or Boost an app only during set hours and days. Save rule sets as named profiles and apply them in two clicks.</span></span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5 9.5 17.5 19.5 6.5"/></svg><span><b>Latency, plainly</b><span>Ping with a grade and a plain verdict, jitter, loss, router ping and a two-minute graph.</span></span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5 9.5 17.5 19.5 6.5"/></svg><span><b>Game Boost</b><span>Five reversible Windows tweaks, each saved first and restored exactly when Airo quits.</span></span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5 9.5 17.5 19.5 6.5"/></svg><span><b>Usage history</b><span>Bytes per day and per app for 31 days, a monthly budget bar, and one-click CSV export.</span></span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5 9.5 17.5 19.5 6.5"/></svg><span><b>Fail-open</b><span>If the rate driver can’t load, saved rules stay saved and Block, Kill and monitoring still work.</span></span></li></ul></div>
+  <div class="page-cols">
+    <div class="page-box"><h3>Install &amp; run</h3><ol class="steps"><li>Download Airo.exe from the Releases page.</li><li>Run it on 64-bit Windows 10/11 — Windows will ask for administrator rights (needed for the firewall, traffic measurement and system tweaks).</li><li>Drop it in any folder you can write to; its files live next to the exe. To move Airo, move the whole folder.</li></ol></div>
+    <div class="page-box"><h3>Requirements</h3><ul class="plain-list"><li>64-bit Windows 10 or 11</li><li>Administrator rights</li><li>A writable folder — rules live in airo.cfg beside the exe</li></ul></div>
+  </div>
+  <div class="page-cols">
+    <div class="page-box"><h3>Your data &amp; privacy</h3><p>Airo’s files sit next to the exe, so the folder is portable: settings and rules, 31 days of usage, tweak restore points and logs. No user data is sent anywhere — the only requests are the Latency view’s ping probes and the GitHub update check, which you can turn off. No account, no identifier, no telemetry.</p></div>
+    <div class="page-box"><h3>What’s new in 0.5.2</h3><ul class="plain-list"><li>The window always opens on screen — centred in the visible work area and pulled back onto a real monitor if it ever lands off-screen.</li><li>In-app update can no longer strand a windowless process — the swap proceeds after a bounded shutdown window and the new copy opens.</li><li>A rolled-back version can be retried by hand with Check for updates, so one bad update cannot lock out every later try.</li><li>Update failures reopen Airo first, then tell you — the message comes to the front instead of sitting unseen.</li></ul><p><a href="https://github.com/iK4w4/Airo/blob/main/CHANGELOG.md" target="_blank" rel="noopener">Full changelog on GitHub</a></p></div>
+  </div>
+  <div class="page-sec"><h3>Questions</h3><div class="faq-list"><details class="faq"><summary>Why does it need administrator rights?</summary><p>The firewall, traffic measurement and system tweaks need it. Only run a copy you trust — check the SHA-256 on the release page against your download.</p></details><details class="faq"><summary>What is the packet driver?</summary><p>Rate controls load a signed packet driver embedded in the exe, extracted to the engine folder on first use. If it can’t load, Airo runs fully without it and hides only the rate controls.</p></details><details class="faq"><summary>Closing the window didn’t quit?</summary><p>Tray mode is on by default: closing hides Airo to the tray and your rules keep working. Quit from the tray menu, or turn tray mode off.</p></details><details class="faq"><summary>How do updates work?</summary><p>A banner when a release is out, release notes first, nothing downloads until you click Install, SHA-256 verified, and a failed start rolls back.</p></details></div></div>
+  <div class="page-cols">
+    <div class="page-box"><h3>License</h3><p>MIT — free and open source. The bundled packet driver is under its own license. <a href="https://github.com/iK4w4/Airo/blob/main/LICENSE" target="_blank" rel="noopener">Read the license</a>.</p></div>
+    <div class="page-box"><h3>Support</h3><p>Questions or bugs: <a href="https://t.me/AskKawaBot" target="_blank" rel="noopener">@AskKawaBot on Telegram</a>. Releases and source: <a href="https://github.com/iK4w4/Airo" target="_blank" rel="noopener">github.com/iK4w4/Airo</a>.</p></div>
+  </div>
+  <div class="page-others"><h3>Other apps</h3><div class="other-grid"><a href="#/folio" style="--glow:#f97316"><span class="mark" aria-hidden="true"><img src="assets/icons/folio.webp" width="36" height="36" alt="" loading="lazy" decoding="async"></span>Folio</a><a href="#/aethervault" style="--glow:#a855f7"><span class="mark" aria-hidden="true"><img src="assets/icons/aethervault.webp" width="36" height="36" alt="" loading="lazy" decoding="async"></span>AetherVault</a><a href="#/pico" style="--glow:#2dd4bf"><span class="mark" aria-hidden="true"><img src="assets/icons/pico.webp" width="36" height="36" alt="" loading="lazy" decoding="async"></span>Pico</a><a href="#/klick" style="--glow:#34d399"><span class="mark" aria-hidden="true"><img src="assets/icons/klick.webp" width="36" height="36" alt="" loading="lazy" decoding="async"></span>Klick</a><a href="#/aethermode" style="--glow:#38bdf8"><span class="mark" aria-hidden="true"><img src="assets/icons/aethermode.webp" width="36" height="36" alt="" loading="lazy" decoding="async"></span>AetherMode</a><a href="#/mpv-cinema" style="--glow:#9333ea"><span class="mark" aria-hidden="true"><img src="assets/icons/mpv-cinema.webp" width="36" height="36" alt="" loading="lazy" decoding="async"></span>mpv-cinema</a></div></div>
+  <div class="page-top" style="margin:var(--s7) 0 0"><a class="back-home" href="#top">← Back to iK4w4 home</a></div>
+</section>
+
+<section class="app-page" id="page-klick" data-slug="klick" data-title="Klick — Precise Auto Clicker for Windows | iK4w4" style="--glow:#34d399" hidden aria-labelledby="page-klick-title">
+  <div class="page-top"><a class="back-home" href="#apps">← All apps</a><span class="page-path mono">ik4w4.github.io/klick/</span></div>
+  <div class="page-hero">
+    <span class="mark" aria-hidden="true"><img src="assets/icons/klick.webp" width="168" height="168" alt=""></span>
+    <div>
+      <h2 id="page-klick-title" tabindex="-1">Klick</h2>
+      <p class="page-desc">A precise, minimal auto clicker for Windows 10/11. One portable exe — no installer, no accounts, no cloud. Set the speed, press START, or tap the hotkey anywhere.</p>
+      <div class="page-meta"><span class="ver mono">Version <span data-page-repo="Klick">0.4.5</span></span><span class="ver mono">Auto clicker · Windows 10/11</span><span class="ver mono">~6.3 MB · one exe</span><span class="ver mono">CC BY-NC 4.0</span></div>
+      <div class="page-cta"><a class="btn primary" href="https://github.com/iK4w4/Klick/releases" target="_blank" rel="noopener">Download Klick <svg aria-hidden="true"><use href="#i-dl"/></svg></a><a class="btn" href="https://github.com/iK4w4/Klick" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-github"/></svg>GitHub</a></div>
+    </div>
+  </div>
+  <div class="page-sec"><h3>Screenshots</h3><div class="shots"><figure class="shot"><img src="assets/shots/klick-1.webp" width="960" height="660" alt="Clicker — set the speed, pick the button, press START" loading="lazy" decoding="async"><figcaption>Clicker — set the speed, pick the button, press START</figcaption></figure><figure class="shot"><img src="assets/shots/klick-2.webp" width="960" height="660" alt="Profiles — saved setups and auto profile switch" loading="lazy" decoding="async"><figcaption>Profiles — saved setups and auto profile switch</figcaption></figure></div></div>
+  <div class="page-sec"><h3>Features</h3><ul class="feat-grid"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5 9.5 17.5 19.5 6.5"/></svg><span><b>Any button, any key</b><span>Clicks any mouse button or keyboard key, single or double. Speed as clicks per second or an interval in milliseconds.</span></span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5 9.5 17.5 19.5 6.5"/></svg><span><b>Hotkey your way</b><span>Any mouse button or key (Mouse 5 by default). Toggle mode: tap to start, tap again to stop. Hold mode: clicks only while held.</span></span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5 9.5 17.5 19.5 6.5"/></svg><span><b>Where to click</b><span>At the pointer, one fixed spot, a random pixel in an area, or along a route of points — loop, back and forth, or random.</span></span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5 9.5 17.5 19.5 6.5"/></svg><span><b>Human rhythm</b><span>Rhythm presets (Exact, Subtle, Natural, Bursty), timing variation, breaks, rest periods and a warm-up that eases to full speed.</span></span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5 9.5 17.5 19.5 6.5"/></svg><span><b>Profiles</b><span>Named setups saved and loaded on the Profiles tab, with optional auto-switch when a matching app comes to the front.</span></span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5 9.5 17.5 19.5 6.5"/></svg><span><b>Live numbers</b><span>Clicks per second, count, time and measured-vs-target timing while running, plus all-time totals across restarts.</span></span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5 9.5 17.5 19.5 6.5"/></svg><span><b>Test pad + input check</b><span>A pad that counts the clicks it receives, and a card showing whether your hotkey and input are arriving.</span></span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5 9.5 17.5 19.5 6.5"/></svg><span><b>Safety stops</b><span>Ctrl+Shift+F12 stops instantly from any app; holding the pointer in the top-left corner for half a second also stops it.</span></span></li></ul></div>
+  <div class="page-cols">
+    <div class="page-box"><h3>Install &amp; run</h3><ol class="steps"><li>Download Klick.exe from the Releases page and run it. No install.</li><li>Set the speed and press START — or tap the hotkey (Mouse 5 by default) anywhere. Tap it again to stop.</li><li>Stop instantly any time with Ctrl+Shift+F12.</li></ol></div>
+    <div class="page-box"><h3>Requirements</h3><ul class="plain-list"><li>Windows 10 or 11</li><li>No installer, no account</li><li>If the app in front runs as administrator, Klick offers a one-click restart as administrator</li></ul></div>
+  </div>
+  <div class="page-cols">
+    <div class="page-box"><h3>Your data &amp; privacy</h3><p>Settings save automatically to klick.toml next to the exe (or %LOCALAPPDATA%\Klick when that folder isn’t writable), with named profiles beside it and a .bak copy for recovery. Nothing leaves your machine except the update check, which only asks GitHub for the latest release.</p></div>
+    <div class="page-box"><h3>What’s new in 0.4.5</h3><ul class="plain-list"><li>Settings and profile recovery — an empty or cut-off file no longer defeats the backup copy; Klick falls back to the last good settings.</li><li>Hotkey listening — a brief tap no longer leaves dead listening unrepaired, and after repeated failures Klick falls back to polling.</li><li>Stuck or forgotten presses — no press can land after the emergency stop or corner stop has tripped.</li><li>Verified update install — the fallback copy path now syncs and hash-checks the new exe like the main path.</li></ul><p><a href="https://github.com/iK4w4/Klick/blob/main/CHANGELOG.md" target="_blank" rel="noopener">Full changelog on GitHub</a></p></div>
+  </div>
+  <div class="page-sec"><h3>Questions</h3><div class="faq-list"><details class="faq"><summary>How do I stop it fast?</summary><p>Ctrl+Shift+F12 from any app, or hold the pointer in the top-left corner of the screen for half a second.</p></details><details class="faq"><summary>Clicks don’t land in my game/app.</summary><p>If that app runs as administrator, Windows blocks the clicks. Klick notices and offers a one-click restart as administrator.</p></details><details class="faq"><summary>Where are my profiles?</summary><p>In a profiles/ folder beside the settings file, next to the exe when that folder is writable.</p></details><details class="faq"><summary>How do updates work?</summary><p>Klick checks on start (can be turned off), shows what changed, and installs only on your click after SHA-256 verification. A version that fails to start rolls back by itself.</p></details></div></div>
+  <div class="page-cols">
+    <div class="page-box"><h3>License</h3><p>CC BY-NC 4.0 — use it and change it with credit to iK4w4, no commercial use. <a href="https://github.com/iK4w4/Klick/blob/main/LICENSE" target="_blank" rel="noopener">Read the license</a>.</p></div>
+    <div class="page-box"><h3>Support</h3><p>Questions or bugs: <a href="https://t.me/AskKawaBot" target="_blank" rel="noopener">@AskKawaBot on Telegram</a>. Releases and source: <a href="https://github.com/iK4w4/Klick" target="_blank" rel="noopener">github.com/iK4w4/Klick</a>.</p></div>
+  </div>
+  <div class="page-others"><h3>Other apps</h3><div class="other-grid"><a href="#/folio" style="--glow:#f97316"><span class="mark" aria-hidden="true"><img src="assets/icons/folio.webp" width="36" height="36" alt="" loading="lazy" decoding="async"></span>Folio</a><a href="#/aethervault" style="--glow:#a855f7"><span class="mark" aria-hidden="true"><img src="assets/icons/aethervault.webp" width="36" height="36" alt="" loading="lazy" decoding="async"></span>AetherVault</a><a href="#/pico" style="--glow:#2dd4bf"><span class="mark" aria-hidden="true"><img src="assets/icons/pico.webp" width="36" height="36" alt="" loading="lazy" decoding="async"></span>Pico</a><a href="#/airo" style="--glow:#8b5cf6"><span class="mark" aria-hidden="true"><img src="assets/icons/airo.webp" width="36" height="36" alt="" loading="lazy" decoding="async"></span>Airo</a><a href="#/aethermode" style="--glow:#38bdf8"><span class="mark" aria-hidden="true"><img src="assets/icons/aethermode.webp" width="36" height="36" alt="" loading="lazy" decoding="async"></span>AetherMode</a><a href="#/mpv-cinema" style="--glow:#9333ea"><span class="mark" aria-hidden="true"><img src="assets/icons/mpv-cinema.webp" width="36" height="36" alt="" loading="lazy" decoding="async"></span>mpv-cinema</a></div></div>
+  <div class="page-top" style="margin:var(--s7) 0 0"><a class="back-home" href="#top">← Back to iK4w4 home</a></div>
+</section>
+
+<section class="app-page" id="page-aethermode" data-slug="aethermode" data-title="AetherMode — Smart Power Plans for Windows | iK4w4" style="--glow:#38bdf8" hidden aria-labelledby="page-aethermode-title">
+  <div class="page-top"><a class="back-home" href="#apps">← All apps</a><span class="page-path mono">ik4w4.github.io/aethermode/</span></div>
+  <div class="page-hero">
+    <span class="mark" aria-hidden="true"><img src="assets/icons/aethermode.webp" width="168" height="168" alt=""></span>
+    <div>
+      <h2 id="page-aethermode-title" tabindex="-1">AetherMode</h2>
+      <p class="page-desc">One switch for your whole machine. Maximum for plugged-in performance, Efficient for battery or a quiet desktop. One portable exe — no installer, no account, no telemetry.</p>
+      <div class="page-meta"><span class="ver mono">Version <span data-page-repo="AetherMode">0.3.4</span></span><span class="ver mono">Power plans · Windows 10/11 64-bit</span><span class="ver mono">~7.5 MB · one exe</span><span class="ver mono">PolyForm Noncommercial 1.0.0</span></div>
+      <div class="page-cta"><a class="btn primary" href="https://github.com/iK4w4/AetherMode/releases" target="_blank" rel="noopener">Download AetherMode <svg aria-hidden="true"><use href="#i-dl"/></svg></a><a class="btn" href="https://github.com/iK4w4/AetherMode" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-github"/></svg>GitHub</a></div>
+    </div>
+  </div>
+  <div class="page-sec"><h3>Screenshots</h3><div class="shots"><figure class="shot"><img src="assets/shots/aethermode-1.webp" width="1100" height="688" alt="Dashboard — Maximum and Efficient mode cards, live load, verified values" loading="lazy" decoding="async"><figcaption>Dashboard — Maximum and Efficient mode cards, live load, verified values</figcaption></figure><figure class="shot"><img src="assets/shots/aethermode-2.webp" width="1100" height="688" alt="Diagnostics — problems worst first, with evidence and the exact next step" loading="lazy" decoding="async"><figcaption>Diagnostics — problems worst first, with evidence and the exact next step</figcaption></figure></div></div>
+  <div class="page-sec"><h3>Features</h3><ul class="feat-grid"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5 9.5 17.5 19.5 6.5"/></svg><span><b>Two modes, done properly</b><span>Maximum: full boost plugged in, highest refresh, no sleep timers. Efficient: stronger saving on battery, earlier Energy Saver — never a forced clock or voltage.</span></span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5 9.5 17.5 19.5 6.5"/></svg><span><b>Machine scan</b><span>CPU, GPU, RAM, storage, display, battery, BIOS and power state, read from the machine itself. Rows that don’t fit your machine are skipped, with the reason shown.</span></span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5 9.5 17.5 19.5 6.5"/></svg><span><b>Verified apply</b><span>Backup first, every value written then read back, mismatches named. Exactly one Maximum and one Efficient plan — duplicates removed.</span></span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5 9.5 17.5 19.5 6.5"/></svg><span><b>Rollback + drift check</b><span>One click back to the state before the first apply. Drift check names every value that no longer matches the mode.</span></span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5 9.5 17.5 19.5 6.5"/></svg><span><b>Diagnostics</b><span>Problems worst first with evidence and the exact next step. Unknown readings stay unknown — never guessed.</span></span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5 9.5 17.5 19.5 6.5"/></svg><span><b>Live dashboard</b><span>Mode cards, CPU and GPU load, RAM, refresh rate and battery — real readings only.</span></span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5 9.5 17.5 19.5 6.5"/></svg><span><b>Apps on GPU</b><span>Add any exe and pick Smart, Discrete, Integrated or Default; the card shows the adapter it actually runs on.</span></span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5 9.5 17.5 19.5 6.5"/></svg><span><b>Safe by design</b><span>No services or drivers disabled, fans never forced, battery guardrails with warning and critical hibernate levels.</span></span></li></ul></div>
+  <div class="page-cols">
+    <div class="page-box"><h3>Install &amp; run</h3><ol class="steps"><li>Download AetherMode.exe from Releases and run it. Windows 10 or 11, 64-bit — nothing else to install.</li><li>It opens without admin rights so you can scan first. Applying a mode needs admin — use the relaunch button in the app.</li><li>Not code-signed yet, so SmartScreen may warn: More info → Run anyway.</li></ol></div>
+    <div class="page-box"><h3>Requirements</h3><ul class="plain-list"><li>Windows 10 or 11, 64-bit</li><li>Admin rights to apply a mode (scanning needs none)</li><li>Works on desktops too — battery and lid settings are simply never touched</li></ul></div>
+  </div>
+  <div class="page-cols">
+    <div class="page-box"><h3>Your data &amp; privacy</h3><p>Settings live in AetherMode.toml beside the exe (or %LOCALAPPDATA%\AetherMode when that folder isn’t writable); rollback backups live in %LOCALAPPDATA%\AetherMode so a newer copy still finds them. To remove it fully: roll back in the app first, close it, delete the exe folder and %LOCALAPPDATA%\AetherMode.</p></div>
+    <div class="page-box"><h3>What’s new in 0.3.4</h3><ul class="plain-list"><li>One right edge everywhere — cards, chips, log rows and diagnostics all end on the same line instead of drifting per tab.</li><li>Focus ring inside the control — the keyboard outline paints inside the exact control, not into card padding.</li><li>Busy Apply label clipped — a long apply step label can no longer paint past the Apply button edges.</li><li>Diagnostics counts wrap to a second row at narrow widths instead of clipping.</li></ul><p><a href="https://github.com/iK4w4/AetherMode/blob/main/CHANGELOG.md" target="_blank" rel="noopener">Full changelog on GitHub</a></p></div>
+  </div>
+  <div class="page-sec"><h3>Questions</h3><div class="faq-list"><details class="faq"><summary>Apply is blocked.</summary><p>Use Relaunch as administrator on the Dashboard. Scanning needs no admin.</p></details><details class="faq"><summary>A value changed back.</summary><p>Check drift on the Dashboard names it — then apply the mode again.</p></details><details class="faq"><summary>I want the old state back.</summary><p>Roll back on the Dashboard restores the snapshot from before the first apply. Deleting files alone leaves the applied mode in place.</p></details><details class="faq"><summary>How do updates work?</summary><p>A banner when a release is out; nothing downloads until you click Update now. The new exe is verified against the release SHA-256, and a failed update restores the old exe.</p></details></div></div>
+  <div class="page-cols">
+    <div class="page-box"><h3>License</h3><p>PolyForm Noncommercial 1.0.0 — free for personal and other noncommercial use with credit to iK4w4. Commercial use needs written permission first. <a href="https://github.com/iK4w4/AetherMode/blob/main/LICENSE" target="_blank" rel="noopener">Read the license</a>.</p></div>
+    <div class="page-box"><h3>Support</h3><p>Questions or bugs: <a href="https://t.me/AskKawaBot" target="_blank" rel="noopener">@AskKawaBot on Telegram</a>. Releases and source: <a href="https://github.com/iK4w4/AetherMode" target="_blank" rel="noopener">github.com/iK4w4/AetherMode</a>.</p></div>
+  </div>
+  <div class="page-others"><h3>Other apps</h3><div class="other-grid"><a href="#/folio" style="--glow:#f97316"><span class="mark" aria-hidden="true"><img src="assets/icons/folio.webp" width="36" height="36" alt="" loading="lazy" decoding="async"></span>Folio</a><a href="#/aethervault" style="--glow:#a855f7"><span class="mark" aria-hidden="true"><img src="assets/icons/aethervault.webp" width="36" height="36" alt="" loading="lazy" decoding="async"></span>AetherVault</a><a href="#/pico" style="--glow:#2dd4bf"><span class="mark" aria-hidden="true"><img src="assets/icons/pico.webp" width="36" height="36" alt="" loading="lazy" decoding="async"></span>Pico</a><a href="#/airo" style="--glow:#8b5cf6"><span class="mark" aria-hidden="true"><img src="assets/icons/airo.webp" width="36" height="36" alt="" loading="lazy" decoding="async"></span>Airo</a><a href="#/klick" style="--glow:#34d399"><span class="mark" aria-hidden="true"><img src="assets/icons/klick.webp" width="36" height="36" alt="" loading="lazy" decoding="async"></span>Klick</a><a href="#/mpv-cinema" style="--glow:#9333ea"><span class="mark" aria-hidden="true"><img src="assets/icons/mpv-cinema.webp" width="36" height="36" alt="" loading="lazy" decoding="async"></span>mpv-cinema</a></div></div>
+  <div class="page-top" style="margin:var(--s7) 0 0"><a class="back-home" href="#top">← Back to iK4w4 home</a></div>
+</section>
+
+<section class="app-page" id="page-mpv-cinema" data-slug="mpv-cinema" data-title="mpv-cinema — Clean mpv Setup for Windows | iK4w4" style="--glow:#9333ea" hidden aria-labelledby="page-mpv-cinema-title">
+  <div class="page-top"><a class="back-home" href="#apps">← All apps</a><span class="page-path mono">ik4w4.github.io/mpv-cinema/</span></div>
+  <div class="page-hero">
+    <span class="mark" aria-hidden="true"><img src="assets/icons/mpv-cinema.webp" width="168" height="168" alt=""></span>
+    <div>
+      <h2 id="page-mpv-cinema-title" tabindex="-1">mpv-cinema</h2>
+      <p class="page-desc">A clean mpv setup for Windows — movies, series and anime. A speech waveform above the timeline, upscalers on keys, and an installer that asks what you watch and sets everything up for it.</p>
+      <div class="page-meta"><span class="ver mono">Version <span data-page-repo="mpv-cinema">0.2.3</span></span><span class="ver mono">Video player · Windows 10/11</span><span class="ver mono">Installer + mpv (~51–62 MB)</span><span class="ver mono">MIT license</span></div>
+      <div class="page-cta"><a class="btn primary" href="https://github.com/iK4w4/mpv-cinema/releases" target="_blank" rel="noopener">Download mpv-cinema <svg aria-hidden="true"><use href="#i-dl"/></svg></a><a class="btn" href="https://github.com/iK4w4/mpv-cinema" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-github"/></svg>GitHub</a></div>
+    </div>
+  </div>
+  
+  <div class="page-sec"><h3>Features</h3><ul class="feat-grid"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5 9.5 17.5 19.5 6.5"/></svg><span><b>Speech waveform</b><span>A waveform track above the controls on the timeline’s time axis — cyan is speech, grey is silence. Jump between speech with Alt+Right / Alt+Left, hide it with w.</span></span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5 9.5 17.5 19.5 6.5"/></svg><span><b>Setup questions</b><span>The installer tunes audio and subtitle language, upscaling, HDR, sound and subtitle size to your answers — and remembers them for updates.</span></span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5 9.5 17.5 19.5 6.5"/></svg><span><b>Upscalers on keys</b><span>Ctrl+1 to Ctrl+4 apply FSRCNNX, FSRCNNX+, FSRCNNX-Anime or Anime4K. Profiles restore cleanly, so nothing leaks into the next file.</span></span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5 9.5 17.5 19.5 6.5"/></svg><span><b>Auto-profiles</b><span>4K gets clean downscaling, anime folders get debanding, HDR tone-maps or passes through, 5.1/7.1 folds to stereo without losing dialogue.</span></span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5 9.5 17.5 19.5 6.5"/></svg><span><b>Clean scaling</b><span>EWA Lanczos sharp upscaling, Mitchell downscaling, sigmoid and linear-light scaling by default. Heavy shaders stay off until you ask with a key.</span></span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5 9.5 17.5 19.5 6.5"/></svg><span><b>uosc interface</b><span>Dark glass look, cyan accent; controls fade when the cursor idles, the waveform stays. OP/ED chapter ranges are coloured on the timeline.</span></span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5 9.5 17.5 19.5 6.5"/></svg><span><b>Sane defaults</b><span>50% start volume, position saved on quit, subtitles found in subs/ folders, interlaced video deinterlaces automatically.</span></span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5 9.5 17.5 19.5 6.5"/></svg><span><b>Dialogue key</b><span>F1 evens out quiet dialogue and loud effects on any file.</span></span></li></ul></div>
+  <div class="page-cols">
+    <div class="page-box"><h3>Install &amp; run</h3><ol class="steps"><li>Download INSTALL-MPV-CINEMA.bat from the latest release and run it.</li><li>Click Yes on the admin prompt, then answer 5 short questions — pressing Enter takes the recommended answer.</li><li>When Default Apps opens at the end, pick mpv and click Set default.</li></ol></div>
+    <div class="page-box"><h3>Requirements</h3><ul class="plain-list"><li>Windows 10 or 11 — 64-bit, 32-bit and ARM</li><li>Admin rights (writes to C:\ and registers mpv for all users)</li><li>Downloads mpv + ffmpeg, about 51–62 MB depending on Windows type; checked by size and SHA-256 where published</li></ul></div>
+  </div>
+  <div class="page-cols">
+    <div class="page-box"><h3>Your data &amp; privacy</h3><p>Everything installs to C:\mpv-cinema with the config in portable_config\, plus Desktop and Start menu shortcuts. Updating is running the installer again — saved answers become the defaults, the old install is moved to a dated backup folder and kept, and playback positions carry over. Removing: run C:\mpv-cinema\UNINSTALL-MPV-CINEMA.bat.</p></div>
+    <div class="page-box"><h3>What’s new in 0.2.3</h3><ul class="plain-list"><li>Weak PC install — the weak or battery-saving answer no longer fails the install; it always rolled back before.</li><li>Waveform — the speech waveform script loads again; it crashed on startup before, so w and the speech jumps did nothing.</li><li>Dialogue key F1 toggles cleanly with 5.1/7.1 files too, and the stereo downmix no longer leaks into the next file.</li><li>Installer safety — system tools are called by full path, saved answers are validated, a declined admin prompt says so instead of closing silently.</li></ul><p><a href="https://github.com/iK4w4/mpv-cinema/blob/main/CHANGELOG.md" target="_blank" rel="noopener">Full changelog on GitHub</a></p></div>
+  </div>
+  <div class="page-sec"><h3>Questions</h3><div class="faq-list"><details class="faq"><summary>SmartScreen warns about the installer.</summary><p>Click More info, then Run anyway — that warning appears for any unsigned script downloaded from the internet. The file is plain text; open it in Notepad and read every line first if you like.</p></details><details class="faq"><summary>How do I update?</summary><p>Run the installer again — your saved answers become the defaults, or use /auto to skip the questions. The old install is kept as a dated backup.</p></details><details class="faq"><summary>How do I remove it?</summary><p>Run C:\mpv-cinema\UNINSTALL-MPV-CINEMA.bat. Backup folders are kept; delete those yourself.</p></details><details class="faq"><summary>Can I install manually?</summary><p>Yes — clone the repo as portable_config next to mpv.exe, or to %APPDATA%\mpv. Any recent mpv build works.</p></details></div></div>
+  <div class="page-cols">
+    <div class="page-box"><h3>License</h3><p>MIT for this repository’s own files; bundled third-party components (uosc, shaders, fonts) keep their own licenses. <a href="https://github.com/iK4w4/mpv-cinema/blob/main/LICENSE" target="_blank" rel="noopener">Read the license</a>.</p></div>
+    <div class="page-box"><h3>Support</h3><p>Questions or bugs: <a href="https://t.me/AskKawaBot" target="_blank" rel="noopener">@AskKawaBot on Telegram</a>. Releases and source: <a href="https://github.com/iK4w4/mpv-cinema" target="_blank" rel="noopener">github.com/iK4w4/mpv-cinema</a>.</p></div>
+  </div>
+  <div class="page-others"><h3>Other apps</h3><div class="other-grid"><a href="#/folio" style="--glow:#f97316"><span class="mark" aria-hidden="true"><img src="assets/icons/folio.webp" width="36" height="36" alt="" loading="lazy" decoding="async"></span>Folio</a><a href="#/aethervault" style="--glow:#a855f7"><span class="mark" aria-hidden="true"><img src="assets/icons/aethervault.webp" width="36" height="36" alt="" loading="lazy" decoding="async"></span>AetherVault</a><a href="#/pico" style="--glow:#2dd4bf"><span class="mark" aria-hidden="true"><img src="assets/icons/pico.webp" width="36" height="36" alt="" loading="lazy" decoding="async"></span>Pico</a><a href="#/airo" style="--glow:#8b5cf6"><span class="mark" aria-hidden="true"><img src="assets/icons/airo.webp" width="36" height="36" alt="" loading="lazy" decoding="async"></span>Airo</a><a href="#/klick" style="--glow:#34d399"><span class="mark" aria-hidden="true"><img src="assets/icons/klick.webp" width="36" height="36" alt="" loading="lazy" decoding="async"></span>Klick</a><a href="#/aethermode" style="--glow:#38bdf8"><span class="mark" aria-hidden="true"><img src="assets/icons/aethermode.webp" width="36" height="36" alt="" loading="lazy" decoding="async"></span>AetherMode</a></div></div>
+  <div class="page-top" style="margin:var(--s7) 0 0"><a class="back-home" href="#top">← Back to iK4w4 home</a></div>
+</section>
 </main>
 
 <footer><div class="wrap">
@@ -952,10 +1269,10 @@ html.js:not(.rm) .panel.live .wave i{animation:wavePulse 1.4s ease-in-out infini
       <p class="foot-note"><b>7</b> apps · <b>3</b> modpacks · <b>1</b> mod</p>
     </div>
     <div class="fcol"><h3>Apps</h3><ul class="cols2">
-      <li><a href="#app-folio">Folio</a></li><li><a href="#app-aethervault">AetherVault</a></li>
-      <li><a href="#app-pico">Pico</a></li><li><a href="#app-airo">Airo</a></li>
-      <li><a href="#app-klick">Klick</a></li><li><a href="#app-aethermode">AetherMode</a></li>
-      <li><a href="#app-mpv-cinema">mpv-cinema</a></li></ul></div>
+      <li><a href="#/folio">Folio</a></li><li><a href="#/aethervault">AetherVault</a></li>
+      <li><a href="#/pico">Pico</a></li><li><a href="#/airo">Airo</a></li>
+      <li><a href="#/klick">Klick</a></li><li><a href="#/aethermode">AetherMode</a></li>
+      <li><a href="#/mpv-cinema">mpv-cinema</a></li></ul></div>
     <div class="fcol"><h3>Modpacks</h3><ul>
       <li><a href="#app-vulkgod">VulkGod</a></li>
       <li><a href="#app-project-quality">Project Quality</a></li>
@@ -1040,9 +1357,11 @@ function fillShowcase(row){
   document.getElementById("showVer").textContent=row.getAttribute("data-ver");
   document.getElementById("showName").textContent=row.getAttribute("data-name");
   document.getElementById("showDesc").textContent=row.querySelector(".row-more p").textContent;
+  document.getElementById("showMeta").textContent=row.getAttribute("data-meta")||"";
   var dl=document.getElementById("showDl");
   dl.href=row.querySelector(".row-dl").href;
   document.getElementById("showDlLabel").textContent="Download "+row.getAttribute("data-name");
+  document.getElementById("showPage").href="#/"+row.id.slice(4);
 }
 function pick(row,animate){
   if(!row||row===current)return;
@@ -1091,13 +1410,41 @@ document.querySelectorAll('a[href^="#app-"]').forEach(function(a){
 addEventListener("hashchange",function(){goHash(location.hash);});
 goHash(location.hash);
 
+/* per-app pages: #/folio opens that app's page, anything else is home.
+   Back/forward work through hashchange; title follows the page. */
+var homeTitle=document.title,appPages={};
+document.querySelectorAll(".app-page").forEach(function(pg){appPages[pg.getAttribute("data-slug")]=pg;});
+function route(){
+  var m=/^#\/([a-z0-9-]+)$/.exec(location.hash),pg=m&&appPages[m[1]];
+  Object.keys(appPages).forEach(function(k){appPages[k].hidden=appPages[k]!==pg;});
+  if(pg){
+    document.body.classList.add("app-open");
+    document.title=pg.getAttribute("data-title");
+    document.documentElement.style.setProperty("--a",pg.style.getPropertyValue("--glow").trim());
+    scrollTo(0,0);measure();
+    var h=pg.querySelector("h2");if(h){try{h.focus({preventScroll:true});}catch(e){}}
+    return;
+  }
+  var wasOpen=document.body.classList.contains("app-open");
+  document.body.classList.remove("app-open");
+  document.title=homeTitle;
+  if(wasOpen){
+    measure();
+    var t=location.hash&&document.getElementById(location.hash.slice(1));
+    if(t)t.scrollIntoView({behavior:RM?"auto":"smooth"});
+    else if(location.hash==="#top"||!location.hash)scrollTo(0,0);
+  }
+}
+addEventListener("hashchange",route);
+route();
+
 /* search dialog: all 11, token match, arrows + enter */
 var dlg=document.getElementById("searchDlg"),qInput=document.getElementById("q"),
     resBox=document.getElementById("res"),sel=0,visible=[];
 var items=rows.concat(Array.prototype.slice.call(document.querySelectorAll("#packGrid .card")))
   .map(function(el){
     var ver=el.getAttribute("data-ver")||"";
-    return{id:el.id,name:el.getAttribute("data-name"),cat:el.getAttribute("data-cat"),ver:ver,
+    return{id:el.id,slug:el.classList.contains("app-row")?el.id.slice(4):null,name:el.getAttribute("data-name"),cat:el.getAttribute("data-cat"),ver:ver,
       icon:el.querySelector(".mark img").getAttribute("src"),
       glow:el.style.getPropertyValue("--glow").trim(),
       hay:((el.getAttribute("data-search")||"")+(ver?" v"+ver:"")).toLowerCase()};
@@ -1126,7 +1473,7 @@ function renderResults(){
   }
   visible.forEach(function(it,i){
     var a=document.createElement("a");
-    a.href="#"+it.id;a.id="res-"+it.id;a.setAttribute("role","option");
+    a.href=it.slug?"#/"+it.slug:"#"+it.id;a.id="res-"+it.id;a.setAttribute("role","option");
     a.style.setProperty("--glow",it.glow);
     var mark=document.createElement("span");mark.className="mark";mark.setAttribute("aria-hidden","true");
     var img=document.createElement("img");img.src=it.icon;img.alt="";img.width=40;img.height=40;
@@ -1138,7 +1485,9 @@ function renderResults(){
     txt.appendChild(b);txt.appendChild(sm);
     a.appendChild(mark);a.appendChild(txt);
     a.addEventListener("click",function(e){
-      e.preventDefault();dlg.close();goHash("#"+it.id);
+      e.preventDefault();dlg.close();
+      if(it.slug){location.hash="#/"+it.slug;return;}
+      goHash("#"+it.id);
       try{history.pushState(null,"","#"+it.id);}catch(err){}
       var dest=document.getElementById(it.id);
       dest.scrollIntoView({behavior:RM?"auto":"smooth",block:"center"});
@@ -1239,6 +1588,8 @@ document.addEventListener("keydown",function(e){
       if(slot)slot.textContent=
         (slot.classList.contains("row-ver")?"v":"")+ver;
       if(current===t.el)document.getElementById("showVer").textContent=ver;
+      var pv=document.querySelector('[data-page-repo="'+repo+'"]');
+      if(pv)pv.textContent=ver;
       items.forEach(function(it){
         if(it.id===t.el.id){
           it.ver=ver;

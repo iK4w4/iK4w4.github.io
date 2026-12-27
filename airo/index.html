@@ -1,0 +1,2065 @@
+<!doctype html>
+<html lang="en">
+<head>
+<base href="/">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f4f0fc">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0a0714">
+<link rel="icon" type="image/webp" sizes="192x192" href="assets/icons/ik4w4.webp">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/icons/apple-touch-icon.png">
+<title>Airo — iK4w4</title>
+<meta name="description" content="Network priority for Windows — limit and boost per app, fail-open.">
+<meta name="author" content="iK4w4">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://ik4w4.github.io/airo/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="iK4w4">
+<meta property="og:title" content="iK4w4 — Portable Windows Apps, Minecraft Modpacks &amp; Anime Videos">
+<meta property="og:description" content="Portable Windows apps with no account and no telemetry, optimized Minecraft modpacks, and anime voice videos.">
+<meta property="og:url" content="https://ik4w4.github.io/">
+<meta property="og:image" content="https://ik4w4.github.io/assets/icons/ik4w4-320.webp">
+<meta property="og:image:width" content="320"><meta property="og:image:height" content="320">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://ik4w4.github.io/assets/icons/ik4w4-320.webp">
+<meta name="twitter:title" content="iK4w4 — Portable Windows Apps, Minecraft Modpacks &amp; Anime Videos">
+<meta name="twitter:description" content="Portable Windows apps with no account and no telemetry, optimized Minecraft modpacks, and anime voice videos.">
+<script>document.documentElement.classList.add("js");if(matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("rm");</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"Person","name":"iK4w4","url":"https://ik4w4.github.io/","sameAs":["https://github.com/iK4w4","https://www.youtube.com/@iK4w4","https://t.me/iK4w4","https://modrinth.com/user/Amoiee"]},
+{"@type":"WebSite","name":"iK4w4","url":"https://ik4w4.github.io/","author":{"@type":"Person","name":"iK4w4"}},
+{"@type":"ItemList","name":"iK4w4 apps","itemListElement":[
+{"@type":"SoftwareApplication","position":1,"name":"Folio","softwareVersion":"2.3.3","applicationCategory":"Productivity","operatingSystem":"Windows","author":{"@type":"Person","name":"iK4w4"}},
+{"@type":"SoftwareApplication","position":2,"name":"AetherVault","softwareVersion":"2.3.2","applicationCategory":"Security","operatingSystem":"Windows","author":{"@type":"Person","name":"iK4w4"}},
+{"@type":"SoftwareApplication","position":3,"name":"Pico","softwareVersion":"0.45.1","applicationCategory":"Browser","operatingSystem":"Windows","author":{"@type":"Person","name":"iK4w4"}},
+{"@type":"SoftwareApplication","position":4,"name":"Airo","softwareVersion":"0.5.2","applicationCategory":"Utilities","operatingSystem":"Windows","author":{"@type":"Person","name":"iK4w4"}},
+{"@type":"SoftwareApplication","position":5,"name":"Klick","softwareVersion":"0.4.5","applicationCategory":"Utilities","operatingSystem":"Windows","author":{"@type":"Person","name":"iK4w4"}},
+{"@type":"SoftwareApplication","position":6,"name":"AetherMode","softwareVersion":"0.3.4","applicationCategory":"Utilities","operatingSystem":"Windows","author":{"@type":"Person","name":"iK4w4"}},
+{"@type":"SoftwareApplication","position":7,"name":"mpv-cinema","softwareVersion":"0.2.3","applicationCategory":"Multimedia","operatingSystem":"Windows","author":{"@type":"Person","name":"iK4w4"}}]},
+{"@type":"ItemList","name":"iK4w4 Minecraft modpacks and mods","itemListElement":[
+{"@type":"SoftwareApplication","position":1,"name":"VulkGod","applicationCategory":"Game","author":{"@type":"Person","name":"iK4w4"}},
+{"@type":"SoftwareApplication","position":2,"name":"Project Quality","applicationCategory":"Game","author":{"@type":"Person","name":"iK4w4"}},
+{"@type":"SoftwareApplication","position":3,"name":"Hypixel Skyblock - Vulkan","applicationCategory":"Game","author":{"@type":"Person","name":"iK4w4"}},
+{"@type":"SoftwareApplication","position":4,"name":"Hermes","softwareVersion":"0.2.0","applicationCategory":"Game","author":{"@type":"Person","name":"iK4w4"}}]}]}
+</script>
+<style>
+/* iK4w4 — standardized design system, purple glow signature.
+   Type scale (px): 12 caption-xs · 13 caption · 14 small · 15 body ·
+   16 lead · 17 title-sm · 20 title · 32 display-sm · 40 h2 · 72 h1.
+   Weights: 400 / 600 / 700 / 800 only. Spacing: 4·8·12·16·24·32·48·64·80.
+   Radii: 12 · 16 · 20 · pill. One 1120 grid, same edges everywhere.
+   Signature: clean glossy panels over a remastered purple dot field —
+   translucent frosted surfaces, one bright top edge, a soft sheen that
+   follows the pointer, and standard hover/press motion. No refraction,
+   no distortion: text stays crisp, dots glow through softly.
+   Opaque fallback for no-blur / reduced-transparency / print.
+   Motion: transform + opacity only, one easing, nothing hides content. */
+@property --a{syntax:"<color>";inherits:true;initial-value:#f97316}
+:root{
+  color-scheme:light dark;--a:#f97316;transition:--a .45s ease;
+  /* color */
+  --bg:light-dark(#f4f0fc,#0a0714);--panel:light-dark(#fff,#151021);
+  --ink:light-dark(#171126,#f6f2fe);--muted:light-dark(#4c4266,#c9bde0);
+  --line:light-dark(rgba(124,58,237,.16),rgba(168,85,247,.24));
+  --chip:light-dark(rgba(255,255,255,.55),rgba(168,85,247,.16));
+  --accent:light-dark(#7c3aed,#a855f7);--accent-text:light-dark(#6d28d9,#d8b4fe);
+  --accent-ink:light-dark(#fff,#160a2e);--stage:rgba(13,8,25,.68);
+  /* glossy material: frosted, fairly solid so copy stays readable,
+     one specular top edge. Modest blur keeps compositing over the
+     animated dots cheap; the field shows through, softened. */
+  --glass:light-dark(rgba(255,255,255,.6),rgba(30,22,56,.54));
+  --glass-strong:light-dark(rgba(255,255,255,.74),rgba(38,28,70,.68));
+  --glass-soft:light-dark(rgba(255,255,255,.44),rgba(30,22,56,.4));
+  --glass-edge:light-dark(rgba(124,58,237,.16),rgba(216,180,254,.26));
+  --glass-hi:light-dark(rgba(255,255,255,.95),rgba(255,255,255,.24));
+  --sheen:light-dark(rgba(255,255,255,.42),rgba(255,255,255,.09));
+  --spec:light-dark(rgba(255,255,255,.8),rgba(255,255,255,.32));
+  --blur:blur(14px) saturate(1.45) brightness(1.02);
+  --glow:light-dark(rgba(124,58,237,.15),rgba(168,85,247,.24));
+  --glow-mag:light-dark(rgba(217,70,239,.11),rgba(217,70,239,.18));
+  --glow-indigo:light-dark(rgba(99,102,241,.12),rgba(99,102,241,.2));
+  --dot:light-dark(rgba(124,58,237,.24),rgba(192,132,252,.42));
+  --shadow:0 1px 2px rgba(23,10,46,.05),0 12px 32px -20px rgba(23,10,46,.28);
+  --glass-shadow:inset 0 1px 0 var(--glass-hi),inset 0 -1px 0 rgba(23,10,46,.06),
+    0 1px 2px rgba(23,10,46,.05),0 16px 36px -24px rgba(23,10,46,.42);
+  --shadow-hover:inset 0 1px 0 var(--glass-hi),
+    0 2px 4px rgba(23,10,46,.06),0 22px 42px -24px rgba(23,10,46,.5),
+    0 0 18px -10px color-mix(in srgb,var(--accent) 40%,transparent);
+  --ease:cubic-bezier(.22,1,.36,1);--dur-1:.16s;--dur-2:.24s;--dur-3:.36s;
+  /* type */
+  --t-caption-xs:12px;--t-caption:13px;--t-small:14px;--t-body:15px;
+  --t-lead:16px;--t-title-sm:17px;--t-title:20px;
+  /* spacing */
+  --s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:24px;--s6:32px;
+  --s7:48px;--s8:64px;--s9:80px;
+  /* radius */
+  --r-s:12px;--r-m:18px;--r-l:24px;--r-pill:999px;
+}
+:root[data-theme="light"]{color-scheme:light}
+:root[data-theme="dark"]{color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:92px;overflow-x:clip;scrollbar-gutter:stable}
+body{margin:0;background:var(--bg);color:var(--ink);overflow-x:clip;
+  font:400 var(--t-lead)/1.6 "Segoe UI Variable",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+main,footer,header{position:relative;z-index:1}
+a{color:inherit}
+a,button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+button{font:inherit;color:inherit}
+img{-webkit-user-drag:none;user-select:none}
+p{text-wrap:pretty}
+::selection{background:color-mix(in srgb,var(--accent) 30%,transparent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+.wrap{width:min(1120px,calc(100% - 48px));margin-inline:auto}
+.mono{font-family:ui-monospace,"Cascadia Mono",Consolas,monospace}
+.ver,.row-ver,.hero-note,.show-chip,.foot-note{font-variant-numeric:tabular-nums}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-thumb{background:color-mix(in srgb,var(--accent) 35%,var(--line));border-radius:99px;border:3px solid var(--bg)}
+::-webkit-scrollbar-track{background:transparent}
+.acc{color:var(--accent-text)}
+kbd{font-family:inherit;background:var(--chip);border:1px solid var(--line);
+  border-bottom-width:2px;border-radius:6px;padding:0 6px;
+  font-size:var(--t-caption-xs);line-height:18px}
+.skip{position:fixed;left:var(--s4);top:var(--s4);z-index:60;background:var(--accent);
+  color:var(--accent-ink);font-weight:700;text-decoration:none;
+  padding:var(--s3) var(--s5);border-radius:var(--r-pill);
+  transform:translateY(-240%);transition:transform var(--dur-2) var(--ease)}
+.skip:focus-visible{transform:none}
+
+/* dot field: one canvas over layered purple glows; CSS grid is the
+   no-JS fallback. Vignette calms the edges so copy stays readable. */
+.ambient{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;contain:strict}
+.ambient .glow{position:absolute;inset:0;
+  background:
+    radial-gradient(90% 55% at 50% -10%,var(--glow),transparent 70%),
+    radial-gradient(48% 40% at 92% 14%,var(--glow-mag),transparent 72%),
+    radial-gradient(44% 38% at 4% 76%,var(--glow-indigo),transparent 72%),
+    radial-gradient(52% 42% at 78% 88%,var(--glow),transparent 74%),
+    radial-gradient(38% 32% at 14% 30%,var(--glow-mag),transparent 74%)}
+.ambient::after{content:"";position:absolute;inset:0;
+  background:radial-gradient(125% 95% at 50% 42%,transparent 58%,
+    light-dark(rgba(244,240,252,.26),rgba(10,7,20,.3)) 100%)}
+.ambient .dots-fallback{position:absolute;inset:0;opacity:.32;
+  background-image:
+    radial-gradient(circle,var(--dot) 1.4px,transparent 2.1px),
+    radial-gradient(circle,var(--dot) .9px,transparent 1.6px);
+  background-size:34px 34px,53px 53px;
+  background-position:17px 17px,9px 31px;
+  -webkit-mask-image:linear-gradient(#000,rgba(0,0,0,.72) 55%,rgba(0,0,0,.45));
+  mask-image:linear-gradient(#000,rgba(0,0,0,.72) 55%,rgba(0,0,0,.45))}
+html.dots-live .ambient .dots-fallback{display:none}
+.ambient canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+
+/* floating pill nav; active pill neutral, exact link box */
+nav{position:sticky;top:var(--s3);z-index:30;margin-top:var(--s3)}
+nav .wrap{display:flex;align-items:center;gap:var(--s1);
+  padding:var(--s2) var(--s2) var(--s2) var(--s4);
+  background:linear-gradient(180deg,var(--sheen),transparent 55%),var(--glass-strong);
+  -webkit-backdrop-filter:blur(14px) saturate(1.45) brightness(1.02);backdrop-filter:blur(14px) saturate(1.45) brightness(1.02);
+  border:1px solid var(--glass-edge);border-radius:var(--r-pill);
+  box-shadow:inset 0 1px 0 var(--glass-hi),0 14px 36px -20px rgba(23,10,46,.5);
+  transition:box-shadow var(--dur-2) var(--ease)}
+nav.scrolled .wrap{box-shadow:inset 0 1px 0 var(--glass-hi),
+  0 18px 44px -20px rgba(23,10,46,.62),0 0 22px -10px color-mix(in srgb,var(--accent) 50%,transparent)}
+.nav-links{position:relative;display:flex;align-items:center;gap:var(--s1);margin-left:auto}
+nav a{position:relative;z-index:1;display:inline-flex;align-items:center;gap:var(--s2);
+  min-height:40px;padding:0 var(--s4);border-radius:var(--r-pill);white-space:nowrap;
+  color:var(--muted);font-size:var(--t-small);font-weight:600;line-height:20px;
+  text-decoration:none;transition:color var(--dur-1) var(--ease)}
+@media (hover:hover){nav a:hover{color:var(--ink)}}
+nav a[aria-current="true"]{color:var(--ink)}
+nav a.brand{flex:none;padding:0 var(--s2) 0 0;font-size:var(--t-lead);font-weight:800;
+  letter-spacing:-.02em;color:var(--ink)}
+nav a.brand img,.foot-brand img{width:32px;height:32px;flex:none;display:block;object-fit:cover;
+  border-radius:22.5%;outline:1px solid rgba(127,127,127,.28);outline-offset:-1px}
+nav a.brand b,.foot-brand b{color:var(--accent);
+  text-shadow:0 0 8px color-mix(in srgb,var(--accent) 45%,transparent)}
+#navPill{position:absolute;z-index:0;top:0;left:0;width:100px;height:40px;border-radius:var(--r-pill);
+  opacity:0;pointer-events:none;
+  background:linear-gradient(180deg,var(--sheen),transparent),
+    color-mix(in srgb,var(--accent) 15%,transparent);
+  box-shadow:inset 0 1px 0 var(--glass-hi),inset 0 0 0 1px var(--glass-edge);
+  transform-origin:0 0;will-change:transform;
+  transition:transform var(--dur-3) var(--ease),opacity var(--dur-1) var(--ease)}
+.icon-btn{flex:none;width:40px;height:40px;border:0;border-radius:var(--r-pill);
+  background:transparent;color:var(--muted);cursor:pointer;display:grid;place-items:center;
+  transition:background-color var(--dur-1) var(--ease),color var(--dur-1) var(--ease)}
+.icon-btn:hover{background:var(--chip);color:var(--ink)}
+.icon-btn svg{display:block;width:20px;height:20px}
+
+/* hero — clean type, glowy purple only on the 4 and full stops */
+.hero-grid{display:grid;grid-template-columns:1fr 1fr;gap:var(--s7);align-items:center;
+  padding:var(--s8) 0 var(--s7)}
+.hero-grid>*{min-width:0}
+h1{margin:0;font-size:clamp(56px,6.4vw,72px);line-height:1;letter-spacing:-.04em;font-weight:800}
+h1 .four{color:var(--accent);text-shadow:0 0 18px color-mix(in srgb,var(--accent) 42%,transparent)}
+.tagline{margin:var(--s5) 0 0;font-size:clamp(26px,3vw,32px);font-weight:800;
+  letter-spacing:-.03em;line-height:1.2;text-wrap:balance}
+.lede{margin:var(--s4) 0 0;max-width:52ch;color:var(--muted);
+  font-size:var(--t-lead);line-height:28px}
+.cta{display:flex;flex-wrap:wrap;gap:var(--s3);margin-top:var(--s6)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--s2);
+  min-height:48px;padding:0 var(--s5);border-radius:var(--r-pill);
+  border:1px solid var(--glass-edge);
+  background:linear-gradient(180deg,var(--sheen),transparent 55%),var(--glass-strong);
+  -webkit-backdrop-filter:blur(6px) saturate(1.35) brightness(1.02);backdrop-filter:blur(6px) saturate(1.35) brightness(1.02);
+  box-shadow:inset 0 1px 0 var(--glass-hi),0 10px 26px -18px rgba(23,10,46,.5);
+  font-size:var(--t-body);font-weight:700;line-height:20px;text-decoration:none;cursor:pointer;
+  transition:transform var(--dur-1) var(--ease),border-color var(--dur-1) var(--ease),
+    background-color var(--dur-1) var(--ease),color var(--dur-1) var(--ease),box-shadow var(--dur-1) var(--ease)}
+.btn:hover{transform:translateY(-1px);border-color:var(--accent)}
+.btn:active{transform:translateY(0)}
+.btn.primary{background:linear-gradient(180deg,
+    color-mix(in srgb,#fff 24%,var(--accent)),var(--accent) 55%,
+    color-mix(in srgb,#000 9%,var(--accent)));
+  border-color:color-mix(in srgb,#fff 28%,var(--accent));color:var(--accent-ink);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.5),
+    0 10px 24px -12px color-mix(in srgb,var(--accent) 70%,transparent),
+    0 0 16px -8px color-mix(in srgb,var(--accent) 45%,transparent)}
+.btn.primary:hover{box-shadow:0 14px 30px -12px color-mix(in srgb,var(--accent) 78%,transparent),
+    0 0 22px -6px color-mix(in srgb,var(--accent) 52%,transparent)}
+.btn svg{display:block;width:18px;height:18px;flex:none}
+.btn svg.yt{width:24px;height:24px;margin:-4px 0}
+.hero-note{margin:var(--s5) 0 0;color:var(--muted);
+  font-size:var(--t-caption);font-weight:600;line-height:18px}
+.hero-note b{color:var(--ink)}
+
+/* square icon tile — one standard at every size, glow outside the art */
+.mark{position:relative;flex:none;width:64px;aspect-ratio:1;border-radius:22.5%;overflow:hidden;
+  background:var(--chip);display:grid;place-items:center;color:#fff;
+  box-shadow:0 8px 16px -8px rgba(23,10,46,.45),
+    0 12px 24px -12px color-mix(in srgb,var(--glow,var(--accent)) 30%,transparent);
+  transition:transform var(--dur-2) var(--ease)}
+.mark::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  box-shadow:inset 0 0 0 1px rgba(127,127,127,.22)}
+.mark img{width:100%;height:100%;object-fit:cover;display:block}
+.mark svg{display:block;width:52%;height:52%}
+.mark.brand-github{background:#24292f}
+.mark.brand-telegram{background:linear-gradient(180deg,#37aee2,#1e96c8)}
+@media (hover:hover){
+  .card:hover .mark,.link-card:hover .mark,.shelf-grid a:hover .mark{transform:translateY(-2px)}
+}
+
+/* shelf */
+.shelf{border:1px solid var(--line);border-radius:var(--r-l);padding:var(--s5);
+  background:var(--panel);box-shadow:var(--shadow)}
+.shelf-head{display:flex;align-items:center;justify-content:space-between;gap:var(--s4)}
+.shelf-head b{font-size:var(--t-lead);line-height:24px}
+.shelf-head span{color:var(--muted);font-size:var(--t-caption);font-weight:600;line-height:18px}
+.shelf-head .live-dot{display:inline-block;width:8px;height:8px;border-radius:99px;
+  background:var(--accent);margin-right:var(--s2);vertical-align:1px;
+  box-shadow:0 0 7px color-mix(in srgb,var(--accent) 65%,transparent)}
+.shelf-grid{display:flex;flex-wrap:wrap;justify-content:center;gap:var(--s5) var(--s4);margin-top:var(--s5)}
+.shelf-grid a{flex:0 0 calc((100% - 3*var(--s4))/4);display:flex;flex-direction:column;align-items:center;gap:var(--s2);min-width:0;
+  font-size:var(--t-caption);font-weight:600;line-height:18px;color:var(--muted);
+  text-align:center;text-decoration:none;transition:color var(--dur-1) var(--ease)}
+.shelf-grid a:hover{color:var(--ink)}
+.shelf-grid .mark{width:min(100%,96px)}
+.shelf-grid .lbl{max-width:100%;white-space:nowrap}
+
+/* principles */
+.principles{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--s5);margin:0;
+  padding:0 var(--s5);list-style:none;border:1px solid var(--glass-edge);
+  border-radius:var(--r-l);box-shadow:var(--glass-shadow);
+  background:linear-gradient(180deg,var(--sheen),transparent 44%),var(--glass-soft);
+  -webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur)}
+.principles li{display:flex;gap:var(--s3);align-items:flex-start;padding:var(--s5) 0}
+.principles svg{display:block;width:22px;height:22px;flex:none;color:var(--accent);margin-top:1px}
+.principles b{display:block;font-size:var(--t-body);line-height:20px}
+.principles span span{display:block;color:var(--muted);font-size:var(--t-small);
+  line-height:20px;margin-top:var(--s1)}
+
+/* sections — head, then content 32 below, every section the same */
+section{padding:var(--s9) 0 0}
+section:focus{outline:none}
+.sec-head{max-width:720px}
+h2{margin:0;font-size:clamp(30px,3.6vw,40px);letter-spacing:-.03em;font-weight:800;
+  line-height:1.12;text-wrap:balance}
+.sub{margin:var(--s3) 0 0;color:var(--muted);
+  font-size:var(--t-lead);line-height:28px}
+
+/* search trigger — looks like a field, opens the dialog */
+html:not(.js) .search-open,html:not(.js) #navSearch,html:not(.js) #theme{display:none}
+.search-open{display:flex;align-items:center;gap:var(--s3);width:100%;min-height:56px;
+  margin-top:var(--s6);padding:0 var(--s5);border-radius:var(--r-m);
+  border:1px solid var(--line);background:var(--panel);color:var(--muted);
+  font-size:var(--t-lead);line-height:24px;text-align:left;cursor:pointer;box-shadow:var(--shadow);
+  transition:border-color var(--dur-1) var(--ease),color var(--dur-1) var(--ease)}
+.search-open:hover{border-color:var(--accent);color:var(--ink)}
+.search-open svg{display:block;width:22px;height:22px;flex:none}
+.search-open .hint{margin-left:auto;display:flex;align-items:center;gap:6px;
+  font-size:var(--t-caption);font-weight:600;line-height:18px}
+
+/* app selector: list + sticky showcase */
+.selector{display:grid;grid-template-columns:1fr 1fr;gap:var(--s4);align-items:start;margin-top:var(--s4)}
+.app-list{list-style:none;margin:0;padding:0;display:grid;gap:var(--s2)}
+.app-row{position:relative;border:1px solid var(--line);border-radius:var(--r-m);
+  background:var(--panel);box-shadow:var(--shadow);scroll-margin-top:100px;
+  transition:border-color var(--dur-2) var(--ease),background-color var(--dur-2) var(--ease),transform var(--dur-3) var(--ease)}
+.app-row.on{border-color:color-mix(in srgb,var(--glow) 55%,var(--glass-edge));
+  background:linear-gradient(180deg,var(--sheen),transparent 44%),
+    color-mix(in srgb,var(--glow) 17%,var(--glass))}
+@media (min-width:901px){.app-row.on{transform:translateX(4px)}}
+.app-row:target{border-color:var(--accent);
+  box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 28%,transparent),var(--shadow)}
+.row-main{display:flex;align-items:center;gap:var(--s2);padding:var(--s3) var(--s4)}
+.row-pick{flex:1;min-width:0;display:grid;grid-template-columns:52px minmax(0,1fr);
+  column-gap:var(--s4);align-items:center;padding:0;border:0;background:none;
+  cursor:pointer;text-align:left;border-radius:var(--r-s)}
+.row-pick .mark{width:52px;grid-row:span 2}
+.row-pick b{display:block;font-size:var(--t-title-sm);line-height:24px;letter-spacing:-.01em;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row-pick small{display:block;color:var(--muted);font-size:var(--t-small);line-height:20px;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row-pick small .cat{color:var(--accent-text);font-weight:700}
+.row-dl{flex:none;width:44px;height:44px;border-radius:var(--r-pill);display:grid;place-items:center;
+  border:1px solid var(--glass-edge);background:var(--chip);text-decoration:none;
+  box-shadow:inset 0 1px 0 var(--glass-hi);
+  transition:background-color var(--dur-1) var(--ease),color var(--dur-1) var(--ease),
+    border-color var(--dur-1) var(--ease),transform var(--dur-1) var(--ease)}
+.row-dl svg{display:block;width:18px;height:18px}
+.row-dl:hover{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);
+  transform:translateY(-1px)}
+.row-more{display:grid;grid-template-rows:0fr;visibility:hidden;
+  transition:grid-template-rows var(--dur-3) var(--ease),visibility 0s var(--dur-3)}
+.row-more>div{overflow:hidden;min-height:0}
+.row-more p{margin:0;padding:0 var(--s4) var(--s4);color:var(--muted);
+  font-size:var(--t-body);line-height:24px}
+@media (max-width:900px){
+  .selector{grid-template-columns:1fr}
+  .showcase{display:none}
+  .app-row.on .row-more{grid-template-rows:1fr;visibility:visible;transition-delay:0s}
+}
+html:not(.js) .selector{grid-template-columns:1fr}
+html:not(.js) .showcase{display:none}
+html:not(.js) .row-more{grid-template-rows:1fr;visibility:visible}
+
+/* showcase — accent tint follows the selected app */
+.showcase{position:sticky;top:92px;min-height:min(580px,calc(100vh - 112px));
+  display:grid;place-content:center;justify-items:center;text-align:center;
+  padding:var(--s6);border-radius:var(--r-l);
+  border:1px solid color-mix(in srgb,var(--a) 34%,var(--glass-edge));
+  background:linear-gradient(180deg,var(--sheen),transparent 40%),
+    linear-gradient(165deg,color-mix(in srgb,var(--a) 21%,transparent),transparent 70%),
+    var(--glass);
+  overflow:hidden}
+@media (max-width:900px){.showcase{display:none}}
+.show-inner{display:grid;justify-items:center}
+.show-inner .mark{width:168px;--glow:var(--a);border-radius:22.5%;
+  box-shadow:0 20px 40px -20px color-mix(in srgb,var(--a) 50%,transparent),
+    0 10px 20px -10px rgba(23,10,46,.4)}
+.show-chip{margin-top:var(--s6);font-size:var(--t-caption);font-weight:600;line-height:18px;
+  color:var(--muted);background:var(--chip);
+  border:1px solid var(--glass-edge);border-radius:var(--r-pill);padding:6px var(--s4);
+  box-shadow:inset 0 1px 0 var(--glass-hi)}
+.show-chip b{color:var(--accent-text)}
+.show-inner h3{margin:var(--s4) 0 0;font-size:32px;letter-spacing:-.03em;line-height:1.12}
+.show-desc{margin:var(--s3) 0 0;max-width:38ch;color:var(--muted);
+  font-size:var(--t-lead);line-height:26px}
+.show-meta{margin:var(--s4) 0 0;color:var(--muted);
+  font-size:var(--t-caption);font-weight:600;line-height:18px}
+.show-inner .btn{margin-top:var(--s5);min-width:220px}
+
+/* cards — modpacks, uniform grid, titles reserve two lines so
+   category, copy and buttons line up across the row */
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--s4);margin-top:var(--s6)}
+.card{position:relative;display:flex;flex-direction:column;border:1px solid var(--line);
+  border-radius:var(--r-l);padding:var(--s5);background:var(--panel);box-shadow:var(--shadow);
+  scroll-margin-top:100px;
+  transition:transform var(--dur-2) var(--ease),border-color var(--dur-1) var(--ease),box-shadow var(--dur-2) var(--ease)}
+@media (hover:hover){
+  .card:hover{transform:translateY(-2px);box-shadow:var(--shadow-hover);
+    border-color:color-mix(in srgb,var(--glow,var(--accent)) 45%,var(--line))}
+}
+.card:target{border-color:var(--accent);
+  box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 28%,transparent),var(--shadow)}
+.card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:var(--s4)}
+.ver{font-size:var(--t-caption);font-weight:600;line-height:18px;color:var(--muted);
+  background:var(--chip);border:1px solid var(--glass-edge);border-radius:var(--r-pill);
+  padding:6px var(--s3);white-space:nowrap;box-shadow:inset 0 1px 0 var(--glass-hi)}
+.card h3{display:flex;align-items:flex-end;margin:var(--s5) 0 0;min-height:56px;font-size:var(--t-title);
+  letter-spacing:-.02em;line-height:28px;text-wrap:balance}
+.card .cat{margin-top:var(--s1);font-size:var(--t-small);font-weight:700;line-height:20px;
+  color:var(--accent-text)}
+.card p{flex:1;margin:var(--s3) 0 0;color:var(--muted);
+  font-size:var(--t-body);line-height:24px}
+.card .go{align-self:flex-start;display:inline-flex;align-items:center;gap:var(--s2);
+  min-height:44px;margin-top:var(--s5);padding:0 var(--s5);border-radius:var(--r-pill);
+  border:1px solid var(--glass-edge);background:var(--chip);text-decoration:none;
+  box-shadow:inset 0 1px 0 var(--glass-hi);
+  font-size:var(--t-small);font-weight:700;line-height:20px;
+  transition:background-color var(--dur-1) var(--ease),color var(--dur-1) var(--ease),border-color var(--dur-1) var(--ease)}
+.card .go svg{display:block;width:16px;height:16px}
+.card:hover .go,.card .go:focus-visible{background:var(--accent);
+  color:var(--accent-ink);border-color:var(--accent)}
+
+/* video panel */
+.panel{display:grid;grid-template-columns:1fr 1fr;gap:var(--s6);align-items:center;
+  margin-top:var(--s6);padding:var(--s6);border:1px solid var(--line);
+  border-radius:var(--r-l);background:var(--panel);box-shadow:var(--shadow)}
+.panel .big{margin:0;color:var(--ink);font-size:clamp(26px,3vw,32px);font-weight:800;
+  letter-spacing:-.03em;line-height:1.2;text-wrap:balance}
+.panel .big-dim{color:var(--muted)}
+.panel p{margin:var(--s4) 0 0;max-width:52ch;color:var(--muted);
+  font-size:var(--t-lead);line-height:26px}
+.panel .cta{margin-top:var(--s5)}
+.stage{--wave-c:76px;position:relative;overflow:hidden;padding:var(--s6) var(--s5);
+  border:1px solid var(--glass-edge);border-radius:var(--r-m);
+  background:linear-gradient(160deg,rgba(255,255,255,.1),transparent 45%),var(--stage);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.16),inset 0 0 44px rgba(168,85,247,.14)}
+.wave{display:flex;align-items:center;justify-content:center;gap:4px;height:88px}
+.wave i{width:4px;border-radius:99px;height:calc(var(--h)*1.4px);background:#c084fc;opacity:.8}
+.play{position:absolute;left:50%;top:var(--wave-c);width:64px;height:64px;margin:-32px 0 0 -32px;
+  border-radius:var(--r-pill);display:grid;place-items:center;background:#a855f7;color:#160a2e;
+  box-shadow:0 14px 32px -12px rgba(168,85,247,.75),0 0 18px -6px rgba(168,85,247,.5);
+  transition:transform var(--dur-2) var(--ease)}
+.play svg{display:block;width:24px;height:24px;margin-left:4px}
+.play:hover{transform:scale(1.04)}
+.play:active{transform:scale(.96)}
+.stage .stage-note{margin:var(--s4) 0 0;max-width:none;text-align:center;color:#c0b5d6;
+  font-size:var(--t-caption);font-weight:600;line-height:18px}
+
+/* follow */
+.links{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--s4);margin-top:var(--s6)}
+.link-card{position:relative;display:flex;align-items:center;gap:var(--s4);
+  border:1px solid var(--line);border-radius:var(--r-l);padding:var(--s5);
+  background:var(--panel);box-shadow:var(--shadow);text-decoration:none;
+  transition:transform var(--dur-2) var(--ease),border-color var(--dur-1) var(--ease),box-shadow var(--dur-2) var(--ease)}
+@media (hover:hover){
+  .link-card:hover{transform:translateY(-2px);box-shadow:var(--shadow-hover);
+    border-color:color-mix(in srgb,var(--glow,var(--accent)) 45%,var(--line))}
+}
+.link-card:active{transform:translateY(-1px)}
+.link-card .mark{width:56px}
+.link-card .txt{flex:1;min-width:0}
+.link-card .txt b{display:block;font-size:var(--t-title-sm);line-height:24px;letter-spacing:-.01em}
+.link-card .txt span{display:block;color:var(--muted);font-size:var(--t-small);
+  line-height:20px;overflow-wrap:anywhere}
+.link-card .handle{color:var(--accent-text);font-weight:700}
+.link-card .ext-arrow{position:absolute;top:var(--s4);right:var(--s4);color:var(--muted)}
+.link-card .ext-arrow svg{display:block;width:16px;height:16px}
+
+/* footer — same 4 columns as the cards */
+footer{margin-top:var(--s9);border-top:1px solid var(--glass-edge);color:var(--muted);
+  font-size:var(--t-small);line-height:20px;
+  background:linear-gradient(180deg,var(--sheen),transparent 34%),var(--glass-soft);
+  -webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);
+  box-shadow:inset 0 1px 0 var(--glass-hi)}
+.foot-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--s4);
+  align-items:start;padding:var(--s8) 0 var(--s7)}
+.foot-brand{display:inline-flex;align-items:center;gap:var(--s3);color:var(--ink);
+  font-size:var(--t-title);font-weight:800;letter-spacing:-.02em;line-height:28px;
+  text-decoration:none}
+.foot-tag{margin:var(--s4) 0 0;max-width:30ch;line-height:24px}
+.foot-note{margin:var(--s3) 0 0;font-size:var(--t-caption);font-weight:600;line-height:18px}
+.foot-note b{color:var(--accent-text)}
+.fcol h3{margin:var(--s1) 0 var(--s3);font-size:var(--t-caption);font-weight:700;
+  line-height:18px;color:var(--ink);letter-spacing:.08em;text-transform:uppercase}
+.fcol ul{margin:0;padding:0;list-style:none}
+.fcol .cols2{display:grid;grid-template-rows:repeat(4,auto);grid-auto-flow:column;grid-auto-columns:max-content;column-gap:var(--s6)}
+.fcol a{display:inline-block;padding:6px 0;color:var(--muted);font-weight:600;line-height:20px;
+  text-decoration:none;transition:color var(--dur-1) var(--ease)}
+.fcol a:hover{color:var(--accent-text)}
+.foot-base{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:var(--s2) var(--s6);
+  padding:var(--s5) 0 var(--s7);border-top:1px solid var(--line);
+  font-size:var(--t-caption);line-height:18px}
+.foot-base a{justify-self:end;color:var(--muted);font-weight:600;text-decoration:none}
+.foot-base a:hover{color:var(--accent-text)}
+
+/* search dialog */
+dialog{width:min(560px,calc(100% - 32px));margin:min(12vh,96px) auto auto;
+  margin-top:min(12dvh,96px);padding:var(--s3);
+  border:1px solid var(--glass-edge);border-radius:var(--r-l);color:var(--ink);
+  background:linear-gradient(180deg,var(--sheen),transparent 40%),var(--glass-strong);
+  -webkit-backdrop-filter:blur(16px) saturate(1.45) brightness(1.02);backdrop-filter:blur(16px) saturate(1.45) brightness(1.02);
+  box-shadow:inset 0 1px 0 var(--glass-hi),0 32px 64px -24px rgba(23,10,46,.55)}
+dialog::backdrop{background:rgba(10,5,20,.42);
+  -webkit-backdrop-filter:blur(6px) saturate(1.3);backdrop-filter:blur(6px) saturate(1.3)}
+dialog[open]{animation:dlgIn var(--dur-2) var(--ease)}
+@keyframes dlgIn{from{opacity:0;transform:translateY(8px) scale(.99)}}
+.dlg-search{position:relative}
+.dlg-search svg{position:absolute;left:var(--s4);top:50%;width:20px;height:20px;
+  color:var(--muted);pointer-events:none;transform:translateY(-50%)}
+.dlg-search input{width:100%;min-height:52px;padding:0 var(--s4) 0 48px;
+  border-radius:var(--r-m);border:1px solid var(--glass-edge);background:var(--glass-soft);color:var(--ink);
+  font:inherit;font-size:var(--t-lead);line-height:24px;outline:none;
+  transition:border-color var(--dur-1) var(--ease),box-shadow var(--dur-1) var(--ease)}
+.dlg-search input::placeholder{color:var(--muted)}
+.dlg-search input:focus{border-color:var(--accent);
+  box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 25%,transparent)}
+#res{max-height:52vh;max-height:52dvh;overflow:auto;margin-top:var(--s2);display:grid;gap:2px}
+#res a{display:flex;align-items:center;gap:var(--s4);padding:var(--s2);
+  border-radius:var(--r-s);text-decoration:none}
+#res a .mark{width:40px;box-shadow:none}
+#res a b{display:block;font-size:var(--t-body);line-height:20px}
+#res a small{display:block;color:var(--muted);font-size:var(--t-caption);line-height:18px}
+#res a.sel,#res a:hover{background:var(--chip)}
+#res .none{margin:0;padding:var(--s4) var(--s3);color:var(--muted);font-weight:600}
+.dlg-foot{display:flex;gap:var(--s4);padding:var(--s3) var(--s3) var(--s1);color:var(--muted);
+  font-size:var(--t-caption-xs);font-weight:600;line-height:18px}
+
+/* glossy material — every panel frosted over the dot field: one
+   shared rule, modest blur so the animated background stays cheap
+   to composite, dots glowing through softened. */
+.shelf,.search-open,.app-row,.showcase,.card,.panel,.link-card{
+  -webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);
+  box-shadow:var(--glass-shadow)}
+.shelf,.search-open,.app-row,.card,.panel,.link-card{
+  border-color:var(--glass-edge);
+  background:linear-gradient(180deg,var(--sheen),transparent 44%),var(--glass)}
+@media (hover:hover){
+  .card:hover,.link-card:hover{
+    background:linear-gradient(180deg,var(--sheen),transparent 52%),
+      color-mix(in srgb,#fff 5%,var(--glass))}
+}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  .shelf,.search-open,.app-row,.card,.panel,.link-card,.principles,.btn,dialog,nav .wrap,footer{background:var(--panel)}
+  .showcase{background:linear-gradient(165deg,color-mix(in srgb,var(--a) 9%,var(--panel)),var(--panel) 68%)}
+}
+@media (prefers-reduced-transparency:reduce){
+  .shelf,.search-open,.app-row,.card,.panel,.link-card,.principles,.btn,dialog,nav .wrap,footer{background:var(--panel)}
+  .showcase{background:linear-gradient(165deg,color-mix(in srgb,var(--a) 9%,var(--panel)),var(--panel) 68%)}
+  .shelf,.search-open,.app-row,.showcase,.card,.panel,.link-card,.principles,.btn,dialog,nav .wrap,footer{
+    -webkit-backdrop-filter:none;backdrop-filter:none}
+}
+
+/* glossy finish — one clean specular rim + a soft pointer sheen.
+   ::before = 1px rim, bright along the top, fading down the sides.
+   ::after  = gentle sheen pool at the pointer (--mx/--my from JS)
+   over a faint top gloss band. Standard motion, nothing morphs. */
+nav .wrap,.shelf,.principles,.search-open,.app-row,.showcase,.card,.panel,
+.link-card,.btn,.icon-btn,.row-dl,.card .go{position:relative}
+nav .wrap::before,.shelf::before,.principles::before,.search-open::before,
+.app-row::before,.showcase::before,.card::before,.panel::before,
+.link-card::before,footer::before,.btn::before,.icon-btn::before,
+.row-dl::before,.card .go::before,dialog::before{
+  content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;
+  pointer-events:none;z-index:2;opacity:.85;
+  background:linear-gradient(180deg,var(--spec),transparent 42%,
+    color-mix(in srgb,var(--spec) 28%,transparent));
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  -webkit-mask-composite:xor;
+  mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  mask-composite:exclude}
+nav .wrap::after,.shelf::after,.principles::after,.search-open::after,
+.app-row::after,.showcase::after,.card::after,.panel::after,
+.link-card::after,dialog::after{
+  content:"";position:absolute;inset:0;border-radius:inherit;
+  pointer-events:none;z-index:2;opacity:0;transition:opacity var(--dur-2) var(--ease);
+  background:
+    radial-gradient(340px circle at var(--mx,50%) var(--my,0%),
+      color-mix(in srgb,var(--sheen) 55%,transparent),transparent 65%),
+    linear-gradient(180deg,color-mix(in srgb,var(--spec) 16%,transparent),transparent 38%)}
+@media (hover:hover){
+  nav .wrap:hover::after,.shelf:hover::after,.principles:hover::after,
+  .search-open:hover::after,.app-row:hover::after,.showcase:hover::after,
+  .card:hover::after,.panel:hover::after,.link-card:hover::after{opacity:1}
+}
+/* nav pill + icon buttons: glossy capsules, exact link box */
+#navPill{background:linear-gradient(180deg,var(--sheen),transparent 58%),
+    color-mix(in srgb,var(--accent) 14%,transparent);
+  box-shadow:inset 0 1px 0 var(--glass-hi),inset 0 0 0 1px var(--glass-edge),
+    0 4px 14px -8px rgba(23,10,46,.4);
+  transition:transform var(--dur-3) var(--ease),opacity var(--dur-1) var(--ease)}
+.icon-btn{background:var(--glass-soft);border:1px solid var(--glass-edge);
+  -webkit-backdrop-filter:blur(8px) saturate(1.35);backdrop-filter:blur(8px) saturate(1.35);
+  box-shadow:inset 0 1px 0 var(--glass-hi)}
+.icon-btn:hover{background:var(--glass-strong)}
+.play{background:linear-gradient(180deg,rgba(255,255,255,.38),transparent 52%),#a855f7;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.55),
+    0 14px 32px -12px rgba(168,85,247,.75),0 0 18px -6px rgba(168,85,247,.5)}
+/* standard control motion: 1px lift on hover, gentle press */
+.btn,.icon-btn,.row-dl,.card .go,.play{
+  transition:transform var(--dur-1) var(--ease),border-color var(--dur-1) var(--ease),
+    background-color var(--dur-1) var(--ease),color var(--dur-1) var(--ease),
+    box-shadow var(--dur-2) var(--ease)}
+.btn:hover,.icon-btn:hover,.row-dl:hover,.card .go:hover{transform:translateY(-1px)}
+.btn:active,.card .go:active{transform:translateY(0) scale(.98)}
+.icon-btn:active,.row-dl:active{transform:scale(.95)}
+.play:hover{transform:scale(1.04)}
+.play:active{transform:scale(.97)}
+nav a{transition:color var(--dur-1) var(--ease)}
+nav a:active{transform:scale(.97)}
+.mark{transition:transform var(--dur-2) var(--ease)}
+@media (hover:hover){
+  .card:hover .mark,.link-card:hover .mark,.shelf-grid a:hover .mark{
+    transform:translateY(-2px)}
+  .card:hover,.link-card:hover{transform:translateY(-2px)}
+}
+.card,.link-card{transition:transform var(--dur-2) var(--ease),
+  border-color var(--dur-1) var(--ease),box-shadow var(--dur-2) var(--ease)}
+.card:active,.link-card:active{transform:translateY(-1px)}
+.app-row{transition:border-color var(--dur-2) var(--ease),
+  background-color var(--dur-2) var(--ease),transform var(--dur-2) var(--ease)}
+.shelf-grid a:active .mark{transform:scale(.96)}
+dialog[open]{animation:dlgIn var(--dur-2) var(--ease)}
+@keyframes dlgIn{from{opacity:0;transform:translateY(6px) scale(.985)}}
+/* glossy fallbacks: no blur / reduced transparency / forced colors /
+   print drop the rim and sheen, keep opaque panels */
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  nav .wrap::before,nav .wrap::after,.shelf::before,.shelf::after,
+  .principles::before,.principles::after,.search-open::before,.search-open::after,
+  .app-row::before,.app-row::after,.showcase::before,.showcase::after,
+  .card::before,.card::after,.panel::before,.panel::after,
+  .link-card::before,.link-card::after,footer::before,.btn::before,
+  .icon-btn::before,.row-dl::before,.card .go::before,
+  dialog::before,dialog::after{display:none}
+  .icon-btn{background:var(--chip)}
+}
+@media (prefers-reduced-transparency:reduce){
+  nav .wrap::before,nav .wrap::after,.shelf::before,.shelf::after,
+  .principles::before,.principles::after,.search-open::before,.search-open::after,
+  .app-row::before,.app-row::after,.showcase::before,.showcase::after,
+  .card::before,.card::after,.panel::before,.panel::after,
+  .link-card::before,.link-card::after,footer::before,.btn::before,
+  .icon-btn::before,.row-dl::before,.card .go::before,
+  dialog::before,dialog::after{display:none}
+  .icon-btn{background:var(--panel);-webkit-backdrop-filter:none;backdrop-filter:none}
+}
+@media (forced-colors:active){
+  nav .wrap::before,nav .wrap::after,.shelf::before,.shelf::after,
+  .principles::before,.principles::after,.search-open::before,.search-open::after,
+  .app-row::before,.app-row::after,.showcase::before,.showcase::after,
+  .card::before,.card::after,.panel::before,.panel::after,
+  .link-card::before,.link-card::after,footer::before,.btn::before,
+  .icon-btn::before,.row-dl::before,.card .go::before,
+  dialog::before,dialog::after{display:none}
+}
+@media print{
+  nav .wrap::before,.shelf::before,.principles::before,.card::before,
+  .panel::before,.link-card::before,.app-row::before,footer::before{display:none}
+}
+
+
+/* per-app pages (preview): one openable page per app, same glossy
+   material, tinted by the app's own glow. Hash route #/folio etc. */
+body.app-open .hero,body.app-open main>section:not(.app-page){display:none}
+.app-page{padding:var(--s7) 0 0}
+.app-page[hidden]{display:none}
+html:not(.js) .app-page{display:block}
+.page-top{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s3) var(--s4);margin-bottom:var(--s5)}
+.back-home{display:inline-flex;align-items:center;gap:var(--s2);min-height:44px;padding:0 var(--s4);
+  border-radius:var(--r-pill);border:1px solid var(--glass-edge);background:var(--chip);
+  box-shadow:inset 0 1px 0 var(--glass-hi);font-size:var(--t-small);font-weight:700;
+  line-height:20px;text-decoration:none}
+.back-home:hover{border-color:var(--accent)}
+.page-path{color:var(--muted);font-size:var(--t-caption);font-weight:600;line-height:18px}
+.page-hero{display:grid;grid-template-columns:168px minmax(0,1fr);gap:var(--s6);align-items:center;
+  padding:var(--s6);border:1px solid color-mix(in srgb,var(--glow) 34%,var(--glass-edge));
+  border-radius:var(--r-l);overflow:hidden;
+  background:linear-gradient(180deg,var(--sheen),transparent 40%),
+    linear-gradient(165deg,color-mix(in srgb,var(--glow) 20%,transparent),transparent 70%),var(--glass);
+  -webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);box-shadow:var(--glass-shadow)}
+.page-hero .mark{width:168px;box-shadow:0 20px 40px -20px color-mix(in srgb,var(--glow) 50%,transparent),0 10px 20px -10px rgba(23,10,46,.4)}
+.page-hero h2{font-size:clamp(36px,5vw,52px)}
+.page-hero h2:focus{outline:none}
+.page-desc{margin:var(--s3) 0 0;max-width:52ch;color:var(--muted);font-size:var(--t-lead);line-height:28px}
+.page-meta{display:flex;flex-wrap:wrap;gap:var(--s2);margin-top:var(--s4)}
+.page-meta .ver{font-size:var(--t-caption)}
+.page-cta{display:flex;flex-wrap:wrap;gap:var(--s3);margin-top:var(--s5)}
+.page-feats{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--s4);margin:var(--s4) 0 0;padding:0;list-style:none}
+.page-feats li{border:1px solid var(--glass-edge);border-radius:var(--r-m);padding:var(--s5);
+  background:linear-gradient(180deg,var(--sheen),transparent 44%),var(--glass);
+  -webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);box-shadow:var(--glass-shadow);
+  font-size:var(--t-body);font-weight:600;line-height:24px}
+.page-feats svg{display:block;width:22px;height:22px;color:var(--glow,var(--accent));margin-bottom:var(--s3)}
+.page-cols{display:grid;grid-template-columns:1fr 1fr;gap:var(--s4);margin-top:var(--s4)}
+.page-box{border:1px solid var(--glass-edge);border-radius:var(--r-m);padding:var(--s5);
+  background:linear-gradient(180deg,var(--sheen),transparent 44%),var(--glass);
+  -webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);box-shadow:var(--glass-shadow)}
+.page-box h3{margin:0;font-size:var(--t-title);letter-spacing:-.02em;line-height:28px}
+.page-box p{margin:var(--s2) 0 0;color:var(--muted);font-size:var(--t-body);line-height:24px}
+.page-box a{color:var(--accent-text);font-weight:700}
+.page-others{margin-top:var(--s7)}
+.page-others h3{margin:0 0 var(--s4);font-size:var(--t-title);letter-spacing:-.02em;line-height:28px}
+.other-grid{display:flex;flex-wrap:wrap;gap:var(--s3)}
+.other-grid a{display:inline-flex;align-items:center;gap:var(--s3);min-height:52px;padding:var(--s2) var(--s4) var(--s2) var(--s2);
+  border:1px solid var(--glass-edge);border-radius:var(--r-pill);text-decoration:none;
+  background:linear-gradient(180deg,var(--sheen),transparent 44%),var(--glass);
+  box-shadow:inset 0 1px 0 var(--glass-hi);font-size:var(--t-small);font-weight:700;line-height:20px}
+.other-grid a:hover{border-color:var(--glow,var(--accent))}
+.other-grid .mark{width:36px;box-shadow:none}
+.row-open{flex:none;width:44px;height:44px;border-radius:var(--r-pill);display:grid;place-items:center;
+  border:1px solid var(--glass-edge);background:var(--chip);text-decoration:none;
+  box-shadow:inset 0 1px 0 var(--glass-hi)}
+.row-open svg{display:block;width:18px;height:18px}
+.row-open:hover{border-color:var(--glow,var(--accent));color:var(--accent-text)}
+.show-ctas{display:flex;flex-wrap:wrap;justify-content:center;gap:var(--s3);margin-top:var(--s5)}
+.show-inner .show-ctas .btn{margin-top:0;min-width:0}
+@media (max-width:900px){.page-feats{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:640px){
+  .page-hero{grid-template-columns:1fr;justify-items:start;gap:var(--s5);padding:var(--s5)}
+  .page-hero .mark{width:112px}
+  .page-cols{grid-template-columns:1fr}
+  .page-feats{grid-template-columns:1fr;gap:var(--s3)}
+  .page-cta .btn{flex:1 1 100%}
+  .row-dl,.row-open{width:40px;height:40px}
+  .row-main{gap:var(--s2);padding:var(--s3)}
+  .row-pick{grid-template-columns:44px minmax(0,1fr);column-gap:var(--s3)}
+  .row-pick .mark{width:44px}
+  .row-pick small{font-size:var(--t-caption)}
+}
+.page-sec{margin-top:var(--s7)}
+.page-sec>h3{margin:0 0 var(--s4);font-size:var(--t-title);letter-spacing:-.02em;line-height:28px}
+.shots{display:grid;grid-template-columns:1fr 1fr;gap:var(--s4)}
+.shot{margin:0;border:1px solid var(--glass-edge);border-radius:var(--r-m);overflow:hidden;
+  background:linear-gradient(180deg,var(--sheen),transparent 44%),var(--glass);
+  -webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);box-shadow:var(--glass-shadow)}
+.shot img{display:block;width:100%;height:auto}
+.shot figcaption{padding:var(--s3) var(--s4) var(--s4);color:var(--muted);
+  font-size:var(--t-small);line-height:20px}
+.feat-grid{display:grid;grid-template-columns:1fr 1fr;gap:var(--s4);margin:0;padding:0;list-style:none}
+.feat-grid li{display:flex;gap:var(--s3);align-items:flex-start;border:1px solid var(--glass-edge);
+  border-radius:var(--r-m);padding:var(--s5);
+  background:linear-gradient(180deg,var(--sheen),transparent 44%),var(--glass);
+  -webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);box-shadow:var(--glass-shadow)}
+.feat-grid svg{display:block;width:20px;height:20px;flex:none;color:var(--glow,var(--accent));margin-top:2px}
+.feat-grid b{display:block;font-size:var(--t-body);line-height:22px}
+.feat-grid span span{display:block;color:var(--muted);font-size:var(--t-small);line-height:21px;margin-top:var(--s1)}
+.steps,.plain-list{margin:var(--s3) 0 0;padding-left:22px;color:var(--muted);
+  font-size:var(--t-body);line-height:24px}
+.steps li,.plain-list li{margin-top:var(--s2)}
+.steps li::marker{color:var(--accent-text);font-weight:700}
+.faq-list{display:grid;gap:var(--s3)}
+.faq{border:1px solid var(--glass-edge);border-radius:var(--r-m);padding:0 var(--s5);
+  background:linear-gradient(180deg,var(--sheen),transparent 44%),var(--glass);
+  -webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);box-shadow:var(--glass-shadow)}
+.faq summary{cursor:pointer;padding:var(--s4) 0;font-weight:700;font-size:var(--t-body);line-height:24px}
+.faq summary:hover{color:var(--accent-text)}
+.faq p{margin:0 0 var(--s4);color:var(--muted);font-size:var(--t-body);line-height:24px;max-width:72ch}
+@media (max-width:760px){.shots,.feat-grid{grid-template-columns:1fr}}
+@media print{.app-page[hidden]{display:none!important}.faq p{display:block}}
+
+/* motion — one reveal, staggered by row; nothing hides content */
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes wavePulse{from{transform:scaleY(.4);opacity:.55}to{transform:scaleY(1);opacity:.95}}
+@keyframes dotPulse{0%,100%{opacity:1}50%{opacity:.35}}
+html.js:not(.rm) .hero .fade{animation:fadeUp .45s var(--ease) backwards;animation-delay:calc(var(--i,0)*50ms)}
+html.js:not(.rm) .reveal.in,html.js:not(.rm) .app-row.in,html.js:not(.rm) .card.in,
+html.js:not(.rm) .link-card.in,html.js:not(.rm) .principles li.in{
+  animation:fadeUp .45s var(--ease) backwards;animation-delay:calc(var(--i,0)*35ms)}
+html.js:not(.rm) .shelf.live .live-dot{animation:dotPulse 2.2s ease-in-out infinite}
+html.js:not(.rm) .panel.live .wave i{animation:wavePulse 1.4s ease-in-out infinite alternate backwards;
+  animation-delay:calc(var(--d,0)*90ms)}
+::view-transition-group(*){animation-duration:.3s;animation-timing-function:var(--ease)}
+.in.settled{animation:none!important}
+
+/* responsive — same grid, fewer columns, same tokens */
+@media (max-width:1024px){
+  .grid,.links{grid-template-columns:repeat(2,1fr)}
+  .foot-grid{grid-template-columns:repeat(2,1fr);gap:var(--s6) var(--s4)}
+  .foot-tag{max-width:44ch}
+}
+@media (max-width:900px){
+  .hero-grid{grid-template-columns:1fr;gap:var(--s6);padding:var(--s7) 0 var(--s6)}
+  .lede{max-width:62ch}
+  .panel{grid-template-columns:1fr;gap:var(--s5);padding:var(--s6)}
+  .panel p{max-width:62ch}
+}
+@media (max-width:760px){
+  .principles{grid-template-columns:repeat(2,1fr);gap:0 var(--s4)}
+  .principles li{padding:var(--s5) 0}
+  .principles li:nth-child(n+3){border-top:1px solid var(--line)}
+}
+@media (max-width:640px){
+  :root{--blur:blur(10px) saturate(1.35) brightness(1.02)}
+  .principles{padding-inline:var(--s4)}
+  .wrap{width:calc(100% - 32px)}
+  section{padding-top:var(--s8)}
+  .hero-grid{padding:var(--s6) 0 var(--s5)}
+  .grid,.links{grid-template-columns:1fr;gap:var(--s3)}
+  .card{display:grid;grid-template-columns:56px minmax(0,1fr);column-gap:var(--s4);padding:var(--s5)}
+  .card .mark{width:56px}
+  .card-top{grid-row:1/3}
+  .card .ver{position:absolute;top:var(--s5);right:var(--s5)}
+  .card h3{grid-column:2;margin:var(--s1) 0 0;min-height:0;padding-right:88px}
+  .card .cat{grid-column:2}
+  .card p{grid-column:1/-1;margin-top:var(--s4)}
+  .card .go{grid-column:1/-1;justify-self:stretch;justify-content:center;margin-top:var(--s4)}
+  .shelf{padding:var(--s5) var(--s4)}
+  .shelf-grid{gap:var(--s4) var(--s3)}
+  .shelf-grid a{flex-basis:calc((100% - 3*var(--s3))/4)}
+  .shelf-grid a{font-size:min(var(--t-caption-xs),2.9vw);letter-spacing:-.01em}
+  .panel{padding:var(--s5)}
+  .stage{--wave-c:64px;padding:var(--s5) var(--s4)}
+  .wave{gap:3px;height:80px}
+  .wave i{width:3px;height:calc(var(--h)*1.25px)}
+  .foot-grid{padding:var(--s7) 0 var(--s6)}
+  .foot-base{grid-template-columns:1fr;gap:var(--s2)}
+  .foot-base a{justify-self:start}
+  #navSearch{display:none}
+  .search-open .hint{display:none}
+  .fcol .cols2{grid-auto-flow:row;grid-template-rows:none}
+}
+@media (max-width:560px){
+  nav .wrap{padding-left:var(--s3)}
+  nav a{padding:0 var(--s3);font-size:var(--t-caption)}
+  nav a.brand{padding:0 var(--s1) 0 0}
+  .icon-btn{width:36px;height:36px}
+  h1{font-size:56px}
+}
+@media (max-width:520px){
+  nav a.brand .brand-name{display:none}
+  nav .wrap{gap:2px;padding:6px 6px 6px var(--s3)}
+  nav a{padding:0 7px}
+  .nav-links{gap:2px}
+}
+@media (max-width:400px){nav a{padding:0 6px;font-size:var(--t-caption-xs)}}
+@media (max-width:380px){
+  nav a{padding:0 5px}
+  nav a.brand img{width:28px;height:28px}
+  .icon-btn{width:34px;height:34px}
+  nav .wrap{padding-left:var(--s3)}
+}
+@media (max-width:340px){nav a{padding:0 4px;font-size:var(--t-caption-xs)}.nav-links{gap:0}}
+@media (hover:none){
+  .card:hover,.link-card:hover,.btn:hover,.play:hover{transform:none}
+  .card:hover .mark,.link-card:hover .mark,.shelf-grid a:hover .mark{transform:none}
+  .btn:hover{border-color:var(--line)}
+  .btn.primary:hover{border-color:var(--accent)}
+  .row-dl:hover{background:var(--chip);color:inherit;border-color:var(--line)}
+  .card:hover .go{background:var(--chip);color:inherit;border-color:var(--line)}
+  .icon-btn:hover{background:transparent;color:var(--muted)}
+  .search-open:hover{border-color:var(--line);color:var(--muted)}
+}
+@media (min-width:901px) and (max-height:780px){
+  .showcase{padding:var(--s5) var(--s6)}
+  .show-inner .mark{width:128px}
+  .show-chip{margin-top:var(--s5)}
+  .show-inner h3{margin-top:var(--s3);font-size:28px}
+  .show-desc{margin-top:var(--s2)}
+  .show-meta{margin-top:var(--s3)}
+  .show-inner .btn{margin-top:var(--s4)}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+@media (prefers-contrast:more){:root{--muted:light-dark(#332a47,#e6def7);--line:light-dark(#b7a6dd,#52427d)}}
+@media (forced-colors:active){
+  .ambient{display:none}
+  #navPill{box-shadow:inset 0 0 0 1px ButtonText}
+  .shelf,.search-open,.app-row,.showcase,.card,.panel,.link-card,.principles,.btn,dialog,nav .wrap,footer{backdrop-filter:none}
+}
+@media print{
+  nav,.search-open,.cta,.shelf,.skip,.ambient,.showcase{display:none!important}
+  body{background:#fff;color:#000}
+  .card,.panel,.link-card,.app-row,.principles{background:#fff;backdrop-filter:none;box-shadow:none;break-inside:avoid}
+  footer{background:#fff;backdrop-filter:none}
+  .hero-grid,.selector{grid-template-columns:1fr;padding:var(--s5) 0}
+  .row-more{grid-template-rows:1fr;visibility:visible}
+  .foot-grid{grid-template-columns:repeat(2,1fr)}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#apps">Skip to apps</a>
+<div class="ambient" aria-hidden="true"><span class="glow"></span><span class="dots-fallback"></span><canvas id="dots"></canvas></div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+<symbol id="i-dl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v10.5M7.5 10.5 12 15l4.5-4.5M5 19.5h14"/></symbol>
+<symbol id="i-ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 5h5v5M19 5l-7.5 7.5M18 13.5V18a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h4.5"/></symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></symbol>
+<symbol id="i-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v13M6.5 12 12 17.5 17.5 12"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></symbol>
+<symbol id="i-github" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></symbol>
+<symbol id="i-telegram" viewBox="0.49 0.925 22.19 22.19"><path fill="currentColor" transform="translate(-.7 .8)" d="M9.04 15.31l-.38 4.24c.55 0 .79-.24 1.08-.53l2.6-2.35 5.38 3.73c.99.55 1.72.26 1.99-.92l3.61-16.03c.32-1.38-.5-1.92-1.42-1.58L1.9 9.7C.98 10.04.99 10.6 1.74 10.84l5.37 1.58L19.6 4.55c.59-.37 1.12-.16.68.21L9.04 15.31z"/></symbol>
+<symbol id="i-youtube" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></symbol>
+</svg>
+
+<nav aria-label="Sections" id="nav"><div class="wrap">
+  <a class="brand" href="#top" aria-label="iK4w4 — back to top"><img src="assets/icons/ik4w4.webp" width="32" height="32" alt="" fetchpriority="high"><span class="brand-name">iK<b>4</b>w4</span></a>
+  <span class="nav-links"><span id="navPill" aria-hidden="true"></span><a href="#apps" data-sec="apps">Apps</a><a href="#modpacks" data-sec="modpacks">Modpacks</a><a href="#videos" data-sec="videos">Videos</a><a href="#follow" data-sec="follow">Follow</a></span>
+  <button class="icon-btn" id="navSearch" type="button" aria-label="Search apps and modpacks"><svg aria-hidden="true"><use href="#i-search"/></svg></button>
+  <button class="icon-btn" id="theme" type="button" aria-label="Switch light or dark theme" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></svg></button>
+</div></nav>
+
+<header class="hero" id="top"><div class="wrap">
+  <div class="hero-grid">
+    <div>
+      <h1 class="fade" style="--i:0">iK<span class="four">4</span>w4</h1>
+      <p class="tagline fade" style="--i:1">Portable apps<span class="acc">.</span> Optimized packs<span class="acc">.</span> Clean voices<span class="acc">.</span></p>
+      <p class="lede fade" style="--i:2">Software and modpacks built to just work — one portable exe, no installer, no account, and nothing phoning home.</p>
+      <div class="cta fade" style="--i:3">
+        <a class="btn primary" href="#apps">Explore apps <svg aria-hidden="true"><use href="#i-down"/></svg></a>
+        <a class="btn" href="https://github.com/iK4w4" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-github"/></svg>GitHub</a>
+      </div>
+      <p class="hero-note fade" style="--i:4"><b>7</b> apps &nbsp;·&nbsp; <b>3</b> modpacks &nbsp;·&nbsp; <b>1</b> mod &nbsp;·&nbsp; Windows 10/11</p>
+    </div>
+    <div class="shelf fade" style="--i:2">
+      <div class="shelf-head"><b>Windows apps</b><span><span class="live-dot" aria-hidden="true"></span>7 · portable</span></div>
+      <div class="shelf-grid">
+        <a href="#/folio" style="--glow:#f97316" aria-label="Open the Folio page"><span class="mark" aria-hidden="true"><img src="assets/icons/folio.webp" width="192" height="192" alt="" fetchpriority="high"></span><span class="lbl">Folio</span></a>
+        <a href="#/aethervault" style="--glow:#a855f7" aria-label="Open the AetherVault page"><span class="mark" aria-hidden="true"><img src="assets/icons/aethervault.webp" width="192" height="192" alt=""></span><span class="lbl">AetherVault</span></a>
+        <a href="#/pico" style="--glow:#2dd4bf" aria-label="Open the Pico page"><span class="mark" aria-hidden="true"><img src="assets/icons/pico.webp" width="192" height="192" alt=""></span><span class="lbl">Pico</span></a>
+        <a href="#/airo" style="--glow:#8b5cf6" aria-label="Open the Airo page"><span class="mark" aria-hidden="true"><img src="assets/icons/airo.webp" width="192" height="192" alt=""></span><span class="lbl">Airo</span></a>
+        <a href="#/klick" style="--glow:#34d399" aria-label="Open the Klick page"><span class="mark" aria-hidden="true"><img src="assets/icons/klick.webp" width="192" height="192" alt=""></span><span class="lbl">Klick</span></a>
+        <a href="#/aethermode" style="--glow:#38bdf8" aria-label="Open the AetherMode page"><span class="mark" aria-hidden="true"><img src="assets/icons/aethermode.webp" width="192" height="192" alt=""></span><span class="lbl">AetherMode</span></a>
+        <a href="#/mpv-cinema" style="--glow:#9333ea" aria-label="Open the mpv-cinema page"><span class="mark" aria-hidden="true"><img src="assets/icons/mpv-cinema.webp" width="192" height="192" alt=""></span><span class="lbl">mpv-cinema</span></a>
+      </div>
+    </div>
+  </div>
+  <ul class="principles">
+    <li style="--i:0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 7v10l8 4 8-4V7z"/><path d="M4 7l8 4 8-4M12 11v10"/></svg><span><b>Portable</b><span>One exe. No installer.</span></span></li>
+    <li style="--i:1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.4"/><path d="M3.4 20c.7-3.1 2.9-4.7 5.6-4.7 1.1 0 2.2.3 3.1.8M16 16l5 5M21 16l-5 5"/></svg><span><b>No account</b><span>Open it and use it.</span></span></li>
+    <li style="--i:2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 18.5h9.5a4.2 4.2 0 0 0 .7-8.3A6.2 6.2 0 0 0 5.4 12 3.6 3.6 0 0 0 7 18.5z"/><path d="M4 4l16 16"/></svg><span><b>No cloud</b><span>Data stays on your machine.</span></span></li>
+    <li style="--i:3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 12S6 5.6 12 5.6c1.9 0 3.6.7 5 1.8M21.5 12S18 18.4 12 18.4c-1.9 0-3.6-.7-5-1.8"/><circle cx="12" cy="12" r="3"/><path d="M4 4l16 16"/></svg><span><b>No telemetry</b><span>Nothing phones home.</span></span></li>
+  </ul>
+</div></header>
+
+<main class="wrap">
+
+<section id="apps" tabindex="-1">
+  <div class="sec-head reveal"><h2>Portable Windows apps</h2><p class="sub">Seven apps for Windows 10 and 11 — download, run, done. Pick one to preview it.</p></div>
+  <button class="search-open reveal" style="--i:1" id="searchOpen" type="button" aria-haspopup="dialog" aria-controls="searchDlg">
+    <svg aria-hidden="true"><use href="#i-search"/></svg>
+    <span>Search apps &amp; modpacks…</span>
+    <span class="hint">Press <kbd>/</kbd> to search</span>
+  </button>
+  <div class="selector">
+    <ul class="app-list" id="appList">
+      <li class="app-row" id="app-folio" style="--i:0;--glow:#f97316" data-name="Folio" data-cat="Notes" data-ver="2.3.3" data-repo="Folio" data-search="folio notes portable notes that stay on your machine fast private yours 2.3.3" data-meta="Windows 10/11 · Portable exe · No account · No telemetry">
+        <div class="row-main">
+          <button class="row-pick" type="button"><span class="mark" aria-hidden="true"><img src="assets/icons/folio.webp" width="52" height="52" alt="" loading="lazy" decoding="async"></span><b>Folio</b><small><span class="cat">Notes</span> · <span class="row-ver">v2.3.3</span></small></button>
+          <a class="row-dl" href="https://github.com/iK4w4/Folio/releases" target="_blank" rel="noopener" aria-label="Download Folio from GitHub"><svg aria-hidden="true"><use href="#i-dl"/></svg></a>
+          <a class="row-open" href="#/folio" aria-label="Open Folio page"><svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </div>
+        <div class="row-more"><div><p>Portable Markdown notes — plain files on disk, no account, no cloud, no lock-in.</p></div></div>
+      </li>
+      <li class="app-row" id="app-aethervault" style="--i:1;--glow:#a855f7" data-name="AetherVault" data-cat="Password manager" data-ver="2.3.2" data-repo="AetherVault" data-search="aethervault password manager security portable vault your device no cloud 2.3.2" data-meta="Windows 10/11 · Portable exe · Offline vault · No account">
+        <div class="row-main">
+          <button class="row-pick" type="button"><span class="mark" aria-hidden="true"><img src="assets/icons/aethervault.webp" width="52" height="52" alt="" loading="lazy" decoding="async"></span><b>AetherVault</b><small><span class="cat">Password manager</span> · <span class="row-ver">v2.3.2</span></small></button>
+          <a class="row-dl" href="https://github.com/iK4w4/AetherVault/releases" target="_blank" rel="noopener" aria-label="Download AetherVault from GitHub"><svg aria-hidden="true"><use href="#i-dl"/></svg></a>
+          <a class="row-open" href="#/aethervault" aria-label="Open AetherVault page"><svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </div>
+        <div class="row-more"><div><p>Portable password manager. Your vault, your device, no cloud.</p></div></div>
+      </li>
+      <li class="app-row" id="app-pico" style="--i:2;--glow:#2dd4bf" data-name="Pico" data-cat="Browser" data-ver="0.45.1" data-repo="Pico" data-search="pico browser portable no accounts no sync no telemetry 0.45.1" data-meta="Windows 10/11 · Portable exe · Needs WebView2 · No account">
+        <div class="row-main">
+          <button class="row-pick" type="button"><span class="mark" aria-hidden="true"><img src="assets/icons/pico.webp" width="52" height="52" alt="" loading="lazy" decoding="async"></span><b>Pico</b><small><span class="cat">Browser</span> · <span class="row-ver">v0.45.1</span></small></button>
+          <a class="row-dl" href="https://github.com/iK4w4/Pico/releases" target="_blank" rel="noopener" aria-label="Download Pico from GitHub"><svg aria-hidden="true"><use href="#i-dl"/></svg></a>
+          <a class="row-open" href="#/pico" aria-label="Open Pico page"><svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </div>
+        <div class="row-more"><div><p>Tiny portable browser — finds your local projects, blocks ads, manages downloads.</p></div></div>
+      </li>
+      <li class="app-row" id="app-airo" style="--i:3;--glow:#8b5cf6" data-name="Airo" data-cat="Network" data-ver="0.5.2" data-repo="Airo" data-search="airo network priority windows limit boost per app fail-open bandwidth 0.5.2" data-meta="Windows 10/11 64-bit · Portable exe · Admin rights · No account">
+        <div class="row-main">
+          <button class="row-pick" type="button"><span class="mark" aria-hidden="true"><img src="assets/icons/airo.webp" width="52" height="52" alt="" loading="lazy" decoding="async"></span><b>Airo</b><small><span class="cat">Network</span> · <span class="row-ver">v0.5.2</span></small></button>
+          <a class="row-dl" href="https://github.com/iK4w4/Airo/releases" target="_blank" rel="noopener" aria-label="Download Airo from GitHub"><svg aria-hidden="true"><use href="#i-dl"/></svg></a>
+          <a class="row-open" href="#/airo" aria-label="Open Airo page"><svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </div>
+        <div class="row-more"><div><p>Per-app internet priority — Boost, Limit, Block or Kill any app, fail-open.</p></div></div>
+      </li>
+      <li class="app-row" id="app-klick" style="--i:4;--glow:#34d399" data-name="Klick" data-cat="Auto clicker" data-ver="0.4.5" data-repo="Klick" data-search="klick auto clicker precise timing clean aligned layout mouse 0.4.5" data-meta="Windows 10/11 · Portable exe · No account · No telemetry">
+        <div class="row-main">
+          <button class="row-pick" type="button"><span class="mark" aria-hidden="true"><img src="assets/icons/klick.webp" width="52" height="52" alt="" loading="lazy" decoding="async"></span><b>Klick</b><small><span class="cat">Auto clicker</span> · <span class="row-ver">v0.4.5</span></small></button>
+          <a class="row-dl" href="https://github.com/iK4w4/Klick/releases" target="_blank" rel="noopener" aria-label="Download Klick from GitHub"><svg aria-hidden="true"><use href="#i-dl"/></svg></a>
+          <a class="row-open" href="#/klick" aria-label="Open Klick page"><svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </div>
+        <div class="row-more"><div><p>Auto clicker with precise timing and a clean, aligned layout.</p></div></div>
+      </li>
+      <li class="app-row" id="app-aethermode" style="--i:5;--glow:#38bdf8" data-name="AetherMode" data-cat="Power plans" data-ver="0.3.4" data-repo="AetherMode" data-search="aethermode power plans laptop battery plugged smart safe performance 0.3.4" data-meta="Windows 10/11 64-bit · Portable exe · Admin to apply · No account">
+        <div class="row-main">
+          <button class="row-pick" type="button"><span class="mark" aria-hidden="true"><img src="assets/icons/aethermode.webp" width="52" height="52" alt="" loading="lazy" decoding="async"></span><b>AetherMode</b><small><span class="cat">Power plans</span> · <span class="row-ver">v0.3.4</span></small></button>
+          <a class="row-dl" href="https://github.com/iK4w4/AetherMode/releases" target="_blank" rel="noopener" aria-label="Download AetherMode from GitHub"><svg aria-hidden="true"><use href="#i-dl"/></svg></a>
+          <a class="row-open" href="#/aethermode" aria-label="Open AetherMode page"><svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </div>
+        <div class="row-more"><div><p>Smart, safe power plans for laptops — plugged in and on battery.</p></div></div>
+      </li>
+      <li class="app-row" id="app-mpv-cinema" style="--i:6;--glow:#9333ea" data-name="mpv-cinema" data-cat="Video player" data-ver="0.2.3" data-repo="mpv-cinema" data-search="mpv-cinema mpv cinema video player watching properly film 0.2.3" data-meta="Windows 10/11 · Guided installer · Admin rights · No account">
+        <div class="row-main">
+          <button class="row-pick" type="button"><span class="mark" aria-hidden="true"><img src="assets/icons/mpv-cinema.webp" width="52" height="52" alt="" loading="lazy" decoding="async"></span><b>mpv-cinema</b><small><span class="cat">Video player</span> · <span class="row-ver">v0.2.3</span></small></button>
+          <a class="row-dl" href="https://github.com/iK4w4/mpv-cinema/releases" target="_blank" rel="noopener" aria-label="Download mpv-cinema from GitHub"><svg aria-hidden="true"><use href="#i-dl"/></svg></a>
+          <a class="row-open" href="#/mpv-cinema" aria-label="Open mpv-cinema page"><svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </div>
+        <div class="row-more"><div><p>A clean mpv setup for movies, series and anime — speech waveform, upscalers on keys.</p></div></div>
+      </li>
+    </ul>
+    <div class="showcase reveal" id="showcase" style="--i:1">
+      <div class="show-inner" id="showInner">
+        <span class="mark" aria-hidden="true"><img id="showIcon" src="assets/icons/folio.webp" width="168" height="168" alt=""></span>
+        <span class="show-chip"><b id="showCat">Notes</b> · v<span id="showVer">2.3.3</span></span>
+        <h3 id="showName">Folio</h3>
+        <p class="show-desc" id="showDesc">Portable Markdown notes — plain files on disk, no account, no cloud, no lock-in.</p>
+        <p class="show-meta" id="showMeta">Windows 10/11 · Portable exe · No account · No telemetry</p>
+        <div class="show-ctas"><a class="btn primary" id="showDl" href="https://github.com/iK4w4/Folio/releases" target="_blank" rel="noopener"><span id="showDlLabel">Download Folio</span> <svg aria-hidden="true"><use href="#i-dl"/></svg></a><a class="btn" id="showPage" href="#/folio">Open page <svg aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="modpacks">
+  <div class="sec-head reveal"><h2>Minecraft modpacks &amp; mods</h2><p class="sub">Three packs, three jobs — pure optimization, full visuals, and SkyBlock. Plus one small mod.</p></div>
+  <div class="grid" id="packGrid">
+    <article class="card" id="app-vulkgod" style="--i:0;--glow:#f43f5e" data-name="VulkGod" data-cat="Minecraft modpack" data-search="vulkgod modpack minecraft optimization vulkan renderer performance no shaders modrinth">
+      <div class="card-top"><div class="mark" aria-hidden="true"><img src="assets/icons/vulkgod.webp" width="64" height="64" alt="" loading="lazy" decoding="async"></div><span class="ver mono">Modpack</span></div>
+      <h3>VulkGod</h3><div class="cat">Minecraft modpack</div><p>Optimization only — Minecraft on the built-in Vulkan renderer. No shaders, no content, nothing else changed.</p>
+      <a class="go" href="https://modrinth.com/modpack/vulkgod" target="_blank" rel="noopener" aria-label="Get VulkGod on Modrinth">Get on Modrinth <svg aria-hidden="true"><use href="#i-ext"/></svg></a></article>
+    <article class="card" id="app-project-quality" style="--i:1;--glow:#ec4899" data-name="Project Quality" data-cat="Minecraft modpack" data-search="project quality modpack minecraft shaders textures visuals client-side fast modrinth">
+      <div class="card-top"><div class="mark" aria-hidden="true"><img src="assets/icons/project-quality.webp" width="64" height="64" alt="" loading="lazy" decoding="async"></div><span class="ver mono">Modpack</span></div>
+      <h3>Project Quality</h3><div class="cat">Minecraft modpack</div><p>Minecraft at its best — shaders, 64x textures and a full visual set, tuned before you press play and still fast.</p>
+      <a class="go" href="https://modrinth.com/modpack/project-quality" target="_blank" rel="noopener" aria-label="Get Project Quality on Modrinth">Get on Modrinth <svg aria-hidden="true"><use href="#i-ext"/></svg></a></article>
+    <article class="card" id="app-hypixel-skyblock-vulkan" style="--i:2;--glow:#d946ef" data-name="Hypixel Skyblock - Vulkan" data-cat="Minecraft modpack" data-search="hypixel skyblock vulkan modpack minecraft skyhanni skyblocker renderer modrinth">
+      <div class="card-top"><div class="mark" aria-hidden="true"><img src="assets/icons/hypixel-skyblock-vulkan.webp" width="64" height="64" alt="" loading="lazy" decoding="async"></div><span class="ver mono">Modpack</span></div>
+      <h3>Hypixel Skyblock - Vulkan</h3><div class="cat">Minecraft modpack</div><p>SkyBlock on the built-in Vulkan renderer — the core SkyBlock mods, tuned so no two do the same job.</p>
+      <a class="go" href="https://modrinth.com/modpack/hypixel-skyblock-vulkan" target="_blank" rel="noopener" aria-label="Get Hypixel Skyblock - Vulkan on Modrinth">Get on Modrinth <svg aria-hidden="true"><use href="#i-ext"/></svg></a></article>
+    <article class="card" id="app-hermes" style="--i:3;--glow:#e879f9" data-name="Hermes" data-cat="Fabric mod" data-ver="0.2.0" data-repo="Hermes" data-search="hermes mod fabric minecraft controlling in-game time 0.2.0">
+      <div class="card-top"><div class="mark" aria-hidden="true"><img src="assets/icons/hermes.webp" width="64" height="64" alt="" loading="lazy" decoding="async"></div><span class="ver mono">0.2.0</span></div>
+      <h3>Hermes</h3><div class="cat">Fabric mod</div><p>Fabric mod for controlling in-game time.</p>
+      <a class="go" href="https://github.com/iK4w4/Hermes/releases" target="_blank" rel="noopener" aria-label="Download Hermes from GitHub">Download <svg aria-hidden="true"><use href="#i-dl"/></svg></a></article>
+  </div>
+</section>
+
+<section id="videos">
+  <div class="sec-head reveal"><h2>Anime voice videos</h2><p class="sub">The scenes and the voices, without AMV edits layered over them.</p></div>
+  <div class="panel reveal" style="--i:1">
+    <div>
+      <p class="big">Clean <span class="acc">voice.</span><br><span class="big-dim">Nothing else.</span></p>
+      <p>Anime voice videos on YouTube — just the scene and the voice, exactly as it was performed.</p>
+      <div class="cta"><a class="btn primary" href="https://www.youtube.com/@iK4w4" target="_blank" rel="noopener"><svg class="yt" aria-hidden="true"><use href="#i-youtube"/></svg>Watch on YouTube — @iK4w4</a></div>
+    </div>
+    <div class="stage">
+      <div class="wave" aria-hidden="true"><i style="--h:16;--d:0"></i><i style="--h:28;--d:1"></i><i style="--h:42;--d:2"></i><i style="--h:54;--d:3"></i><i style="--h:36;--d:4"></i><i style="--h:60;--d:5"></i><i style="--h:46;--d:6"></i><i style="--h:24;--d:7"></i><i style="--h:40;--d:0"></i><i style="--h:56;--d:1"></i><i style="--h:32;--d:2"></i><i style="--h:50;--d:3"></i><i style="--h:62;--d:4"></i><i style="--h:44;--d:5"></i><i style="--h:26;--d:6"></i><i style="--h:48;--d:7"></i><i style="--h:58;--d:0"></i><i style="--h:38;--d:1"></i><i style="--h:22;--d:2"></i><i style="--h:44;--d:3"></i><i style="--h:54;--d:4"></i><i style="--h:34;--d:5"></i><i style="--h:52;--d:6"></i><i style="--h:40;--d:7"></i><i style="--h:28;--d:0"></i><i style="--h:46;--d:1"></i><i style="--h:58;--d:2"></i><i style="--h:36;--d:3"></i><i style="--h:50;--d:4"></i><i style="--h:30;--d:5"></i><i style="--h:42;--d:6"></i><i style="--h:20;--d:7"></i></div>
+      <a class="play" href="https://www.youtube.com/@iK4w4" target="_blank" rel="noopener" aria-label="Watch iK4w4 on YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></a>
+      <p class="stage-note">youtube.com/@iK4w4</p>
+    </div>
+  </div>
+</section>
+
+<section id="follow">
+  <div class="sec-head reveal"><h2>Follow &amp; support</h2><p class="sub">Releases, packs, videos — plus one bot to ask for help.</p></div>
+  <div class="links">
+    <a class="link-card" style="--i:0;--glow:#6e7781" href="https://github.com/iK4w4" target="_blank" rel="noopener">
+      <span class="mark brand-github" aria-hidden="true"><svg aria-hidden="true"><use href="#i-github"/></svg></span>
+      <span class="txt"><b>GitHub</b><span class="handle">github.com/iK4w4</span><span>Apps &amp; releases</span></span>
+      <span class="ext-arrow" aria-hidden="true"><svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a>
+    <a class="link-card" style="--i:1;--glow:#2aabee" href="https://t.me/iK4w4" target="_blank" rel="noopener">
+      <span class="mark brand-telegram" aria-hidden="true"><svg aria-hidden="true"><use href="#i-telegram"/></svg></span>
+      <span class="txt"><b>Telegram</b><span class="handle">t.me/iK4w4</span><span>News &amp; releases</span></span>
+      <span class="ext-arrow" aria-hidden="true"><svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a>
+    <a class="link-card" style="--i:2;--glow:#ff0033" href="https://www.youtube.com/@iK4w4" target="_blank" rel="noopener">
+      <span class="mark" aria-hidden="true"><img src="assets/icons/youtube.webp" width="56" height="56" alt="" loading="lazy" decoding="async"></span>
+      <span class="txt"><b>YouTube</b><span class="handle">@iK4w4</span><span>Anime voice videos</span></span>
+      <span class="ext-arrow" aria-hidden="true"><svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a>
+    <a class="link-card" style="--i:3;--glow:#facc15" href="https://t.me/AskKawaBot" target="_blank" rel="noopener">
+      <span class="mark" aria-hidden="true"><img src="assets/icons/askkawabot.webp" width="56" height="56" alt="" loading="lazy" decoding="async"></span>
+      <span class="txt"><b>Support</b><span class="handle">@AskKawaBot</span><span>Help on Telegram</span></span>
+      <span class="ext-arrow" aria-hidden="true"><svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a>
+  </div>
+</section>
+
+<section class="app-page" id="page-folio" data-slug="folio" data-title="Folio — Portable Markdown Notes App for Windows | iK4w4" style="--glow:#f97316" hidden aria-labelledby="page-folio-title">
+  <div class="page-top"><a class="back-home" href="#apps">← All apps</a><span class="page-path mono">ik4w4.github.io/folio/</span></div>
+  <div class="page-hero">
+    <span class="mark" aria-hidden="true"><img src="assets/icons/folio.webp" width="168" height="168" alt=""></span>
+    <div>
+      <h2 id="page-folio-title" tabindex="-1">Folio</h2>
+      <p class="page-desc">A portable Markdown notes app for Windows. Notes are plain Markdown files on disk — no account, no cloud, no lock-in. If the app ever goes away, your notes stay readable.</p>
+      <div class="page-meta"><span class="ver mono">Version <span data-page-repo="Folio">2.3.3</span></span><span class="ver mono">Notes · Windows 10/11</span><span class="ver mono">3.9 MB · one exe</span><span class="ver mono">MIT license</span></div>
+      <div class="page-cta"><a class="btn primary" href="https://github.com/iK4w4/Folio/releases" target="_blank" rel="noopener">Download Folio <svg aria-hidden="true"><use href="#i-dl"/></svg></a><a class="btn" href="https://github.com/iK4w4/Folio" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-github"/></svg>GitHub</a></div>
+    </div>
+  </div>
+  <div class="page-sec"><h3>Screenshots</h3><div class="shots"><figure class="shot"><img src="assets/shots/folio-1.webp" width="1100" height="688" alt="Folio in split view — folders and notes on the left, Markdown and preview side by side" loading="lazy" decoding="async"><figcaption>Folio in split view — folders and notes on the left, Markdown and preview side by side</figcaption></figure><figure class="shot"><img src="assets/shots/folio-2.webp" width="1100" height="688" alt="Folio in light mode with the rendered preview" loading="lazy" decoding="async"><figcaption>Folio in light mode with the rendered preview</figcaption></figure></div></div>
+  <div class="page-sec"><h3>Features</h3><ul class="feat-grid"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5 9.5 17.5 19.5 6.5"/></svg><span><b>Plain Markdown files</b><span>The first line is the note — no titles to fill in. Files are named from the date and first words, in any script.</span></span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5 9.5 17.5 19.5 6.5"/></svg><span><b>Autosave + undo</b><span>Saves 500 ms after every keystroke; undo and redo survive autosave. Work in progress is offered back after a crash or power cut.</span></span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5 9.5 17.5 19.5 6.5"/></svg><span><b>Search that understands</b><span>Phrases, exclusions and typo tolerance, plus tag:, folder:, after: and before: filters. Persian and Arabic spelling variants match each other.</span></span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5 9.5 17.5 19.5 6.5"/></svg><span><b>Folders, archive, trash</b><span>Real subfolders under Notes/. Pin, move, duplicate, export and trash from the right-click menu; archived notes stay plain files.</span></span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5 9.5 17.5 19.5 6.5"/></svg><span><b>Pictures + import</b><span>Paste a screenshot or drop a picture in; import folders of .md and .txt files — duplicates skipped, nothing overwritten.</span></span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5 9.5 17.5 19.5 6.5"/></svg><span><b>Previous versions</b><span>Every note keeps earlier versions of itself, restorable from the note’s menu.</span></span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5 9.5 17.5 19.5 6.5"/></svg><span><b>Right-to-left done right</b><span>Persian, Arabic and Hebrew notes shape and edit correctly, including mixed-direction lines. Older text encodings open with the right characters.</span></span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5 9.5 17.5 19.5 6.5"/></svg><span><b>Themes</b><span>Dark and Light, seventeen color palettes, twelve one-tap presets, adjustable glass, zoom 90–150%.</span></span></li></ul></div>
+  <div class="page-cols">
+    <div class="page-box"><h3>Install &amp; run</h3><ol class="steps"><li>Download Folio.exe from the latest GitHub release.</li><li>Put it in any folder — or on a USB drive — and run it. No installer.</li><li>Everything it needs lives next to the exe. GitHub lists the SHA-256 digest beside the asset, so you can verify the download.</li></ol></div>
+    <div class="page-box"><h3>Requirements</h3><ul class="plain-list"><li>Windows 10 or 11</li><li>No admin rights, no account</li><li>A folder you can write to — notes, settings and backups live beside the exe</li></ul></div>
+  </div>
+  <div class="page-cols">
+    <div class="page-box"><h3>Your data &amp; privacy</h3><p>Everything sits next to the exe: Notes/ holds plain .md files, plus settings, pins, trash, history and All Notes.txt — the whole collection as one backup file, rewritten after every change. Plain files means no encryption: anyone who can open the folder can read the notes, so do not keep secrets in Folio unless the folder itself is protected. The only network use is the optional update check against GitHub releases, which can be turned off in Preferences.</p></div>
+    <div class="page-box"><h3>What’s new in 2.3.3</h3><ul class="plain-list"><li>Large libraries open faster — scanning 10,000 notes dropped from about 570 ms to about 440 ms in local measurement.</li><li>Autosave while typing — a long unbroken typing burst now saves at least every five seconds, so a crash cannot lose the whole burst.</li><li>Backup freshness — notes changed outside Folio now mark All Notes.txt for rewrite instead of leaving it stale.</li><li>File publishing is one atomic swap on Windows, so a crash never leaves a note deleted with its new content lost.</li></ul><p><a href="https://github.com/iK4w4/Folio/blob/main/CHANGELOG.md" target="_blank" rel="noopener">Full changelog on GitHub</a></p></div>
+  </div>
+  <div class="page-sec"><h3>Questions</h3><div class="faq-list"><details class="faq"><summary>Where are my notes?</summary><p>In the Notes/ folder next to Folio.exe, as plain .md files. Move the folder and your notes move with it.</p></details><details class="faq"><summary>Is there a cloud or account?</summary><p>No. No account, no cloud, no tracking. The only network use is the optional GitHub update check, and it can be turned off.</p></details><details class="faq"><summary>Are my notes encrypted?</summary><p>No — plain files, readable by anyone who can open the folder. Keep secrets in a password manager instead.</p></details><details class="faq"><summary>How do updates work?</summary><p>Folio checks GitHub on start and shows the release notes; installing is always your click, the download is verified against GitHub’s SHA-256 digest, and a failed update rolls back.</p></details></div></div>
+  <div class="page-cols">
+    <div class="page-box"><h3>License</h3><p>MIT — free and open source. <a href="https://github.com/iK4w4/Folio/blob/main/LICENSE" target="_blank" rel="noopener">Read the license</a>.</p></div>
+    <div class="page-box"><h3>Support</h3><p>Questions or bugs: <a href="https://t.me/AskKawaBot" target="_blank" rel="noopener">@AskKawaBot on Telegram</a>. Releases and source: <a href="https://github.com/iK4w4/Folio" target="_blank" rel="noopener">github.com/iK4w4/Folio</a>.</p></div>
+  </div>
+  <div class="page-others"><h3>Other apps</h3><div class="other-grid"><a href="#/aethervault" style="--glow:#a855f7"><span class="mark" aria-hidden="true"><img src="assets/icons/aethervault.webp" width="36" height="36" alt="" loading="lazy" decoding="async"></span>AetherVault</a><a href="#/pico" style="--glow:#2dd4bf"><span class="mark" aria-hidden="true"><img src="assets/icons/pico.webp" width="36" height="36" alt="" loading="lazy" decoding="async"></span>Pico</a><a href="#/airo" style="--glow:#8b5cf6"><span class="mark" aria-hidden="true"><img src="assets/icons/airo.webp" width="36" height="36" alt="" loading="lazy" decoding="async"></span>Airo</a><a href="#/klick" style="--glow:#34d399"><span class="mark" aria-hidden="true"><img src="assets/icons/klick.webp" width="36" height="36" alt="" loading="lazy" decoding="async"></span>Klick</a><a href="#/aethermode" style="--glow:#38bdf8"><span class="mark" aria-hidden="true"><img src="assets/icons/aethermode.webp" width="36" height="36" alt="" loading="lazy" decoding="async"></span>AetherMode</a><a href="#/mpv-cinema" style="--glow:#9333ea"><span class="mark" aria-hidden="true"><img src="assets/icons/mpv-cinema.webp" width="36" height="36" alt="" loading="lazy" decoding="async"></span>mpv-cinema</a></div></div>
+  <div class="page-top" style="margin:var(--s7) 0 0"><a class="back-home" href="#top">← Back to iK4w4 home</a></div>
+</section>
+
+<section class="app-page" id="page-aethervault" data-slug="aethervault" data-title="AetherVault — Offline Password Manager for Windows | iK4w4" style="--glow:#a855f7" hidden aria-labelledby="page-aethervault-title">
+  <div class="page-top"><a class="back-home" href="#apps">← All apps</a><span class="page-path mono">ik4w4.github.io/aethervault/</span></div>
+  <div class="page-hero">
+    <span class="mark" aria-hidden="true"><img src="assets/icons/aethervault.webp" width="168" height="168" alt=""></span>
+    <div>
+      <h2 id="page-aethervault-title" tabindex="-1">AetherVault</h2>
+      <p class="page-desc">A local-first password manager for Windows — one portable exe, no installer. No account, no cloud, no telemetry. Your vault never leaves your machine.</p>
+      <div class="page-meta"><span class="ver mono">Version <span data-page-repo="AetherVault">2.3.2</span></span><span class="ver mono">Password manager · Windows 10/11</span><span class="ver mono">~12.3 MB · one exe</span><span class="ver mono">MIT license</span></div>
+      <div class="page-cta"><a class="btn primary" href="https://github.com/iK4w4/AetherVault/releases" target="_blank" rel="noopener">Download AetherVault <svg aria-hidden="true"><use href="#i-dl"/></svg></a><a class="btn" href="https://github.com/iK4w4/AetherVault" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-github"/></svg>GitHub</a></div>
+    </div>
+  </div>
+  <div class="page-sec"><h3>Screenshots</h3><div class="shots"><figure class="shot"><img src="assets/shots/aethervault-1.webp" width="1100" height="727" alt="Your vault — entries, TOTP codes, and details in one place" loading="lazy" decoding="async"><figcaption>Your vault — entries, TOTP codes, and details in one place</figcaption></figure><figure class="shot"><img src="assets/shots/aethervault-2.webp" width="1100" height="727" alt="Health audit — vault score, weak and reused passwords, missing 2FA" loading="lazy" decoding="async"><figcaption>Health audit — vault score, weak and reused passwords, missing 2FA</figcaption></figure></div></div>
+  <div class="page-sec"><h3>Features</h3><ul class="feat-grid"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5 9.5 17.5 19.5 6.5"/></svg><span><b>Strong encryption</b><span>Argon2id (64 MiB, 3 rounds) + XChaCha20-Poly1305, fresh nonce on every write. A tampered vault is reported as damaged — not as a wrong password.</span></span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5 9.5 17.5 19.5 6.5"/></svg><span><b>Unlock protection</b><span>5 failed attempts trigger a lockout that grows each time; the recovery key still works during a lockout. Auto-lock after 5 idle minutes by default.</span></span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5 9.5 17.5 19.5 6.5"/></svg><span><b>TOTP codes</b><span>Authenticator codes (6, 7 or 8 digits) and Steam Guard codes, computed in Rust.</span></span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5 9.5 17.5 19.5 6.5"/></svg><span><b>Generator</b><span>Random passwords and passphrases from the full 7,776-word EFF list, made fully offline.</span></span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5 9.5 17.5 19.5 6.5"/></svg><span><b>Health audit</b><span>Finds weak, reused and duplicate passwords, insecure http:// sites, missing 2FA, and expired or expiring cards.</span></span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5 9.5 17.5 19.5 6.5"/></svg><span><b>Clipboard that cleans up</b><span>Copied secrets clear themselves after a delay you set and stay out of clipboard history and cloud sync.</span></span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5 9.5 17.5 19.5 6.5"/></svg><span><b>Imports</b><span>Bitwarden (incl. encrypted exports), 1Password, Proton, LastPass, KeePassXC, Chrome, Firefox, Safari, Dashlane and generic CSV.</span></span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5 9.5 17.5 19.5 6.5"/></svg><span><b>Backups</b><span>Encrypted backup export locked with a password you choose, plus a recovery key. Saving a backup or CSV export asks for your master password again.</span></span></li></ul></div>
+  <div class="page-cols">
+    <div class="page-box"><h3>Install &amp; run</h3><ol class="steps"><li>Download AetherVault.exe from the latest GitHub release and run it. One file, no installer, no admin rights.</li><li>Create a master password. The recovery key is shown once — write it down somewhere safe.</li><li>Your vault file (vault.dat) lives next to the exe. Keep the exe in a folder you can write to, and back up vault.dat.</li></ol></div>
+    <div class="page-box"><h3>Requirements</h3><ul class="plain-list"><li>Windows 10 or 11 with a normal graphics driver (it draws with OpenGL)</li><li>A virtual machine on the Microsoft Basic Display Adapter may not be able to open it</li><li>No account — and no password reset: lose both the master password and recovery key and the vault cannot be opened</li></ul></div>
+  </div>
+  <div class="page-cols">
+    <div class="page-box"><h3>Your data &amp; privacy</h3><p>Everything is encrypted on your machine; keys stay in Rust memory and are zeroized when the vault locks. The only automatic network request is the update check (on by default, turn it off in Settings → Security): it asks GitHub for the latest release and downloads only after you click Install. Nothing about your vault is ever sent.</p></div>
+    <div class="page-box"><h3>What’s new in 2.3.2</h3><ul class="plain-list"><li>Faster on large vaults — health check, duplicate detection, search, opening and saving do far less repeated work; the encryption is unchanged.</li><li>Auto-lock is always armed — recovery screens no longer hold it off, and a new vault locks on the idle timeout from the start.</li><li>Clipboard clearing never gives up — a copied secret whose clear keeps failing is retried until it comes off the clipboard.</li><li>Backup export asks again — saving an encrypted backup now re-asks for your master password, like CSV export already did.</li></ul><p><a href="https://github.com/iK4w4/AetherVault/blob/main/CHANGELOG.md" target="_blank" rel="noopener">Full changelog on GitHub</a></p></div>
+  </div>
+  <div class="page-sec"><h3>Questions</h3><div class="faq-list"><details class="faq"><summary>What if I forget my master password?</summary><p>There is no cloud copy and no password reset. The recovery key is the way back in — keep it somewhere safe, and back up vault.dat.</p></details><details class="faq"><summary>Does it phone home?</summary><p>No telemetry. The only automatic request is the GitHub update check, and you can turn it off; then the app makes no network requests on its own.</p></details><details class="faq"><summary>Can I import from another manager?</summary><p>Yes — Bitwarden, 1Password, Proton, LastPass, KeePassXC, browsers and generic CSV.</p></details><details class="faq"><summary>How do updates work?</summary><p>Release notes first, install only on your click, download checked against the SHA-256 published with the release, previous version kept until the new one unlocks your vault. The vault file is never touched.</p></details></div></div>
+  <div class="page-cols">
+    <div class="page-box"><h3>License</h3><p>MIT — free and open source. Bundled third-party components keep their own licenses. <a href="https://github.com/iK4w4/AetherVault/blob/main/LICENSE" target="_blank" rel="noopener">Read the license</a>.</p></div>
+    <div class="page-box"><h3>Support</h3><p>Questions or bugs: <a href="https://t.me/AskKawaBot" target="_blank" rel="noopener">@AskKawaBot on Telegram</a>. Releases and source: <a href="https://github.com/iK4w4/AetherVault" target="_blank" rel="noopener">github.com/iK4w4/AetherVault</a>.</p></div>
+  </div>
+  <div class="page-others"><h3>Other apps</h3><div class="other-grid"><a href="#/folio" style="--glow:#f97316"><span class="mark" aria-hidden="true"><img src="assets/icons/folio.webp" width="36" height="36" alt="" loading="lazy" decoding="async"></span>Folio</a><a href="#/pico" style="--glow:#2dd4bf"><span class="mark" aria-hidden="true"><img src="assets/icons/pico.webp" width="36" height="36" alt="" loading="lazy" decoding="async"></span>Pico</a><a href="#/airo" style="--glow:#8b5cf6"><span class="mark" aria-hidden="true"><img src="assets/icons/airo.webp" width="36" height="36" alt="" loading="lazy" decoding="async"></span>Airo</a><a href="#/klick" style="--glow:#34d399"><span class="mark" aria-hidden="true"><img src="assets/icons/klick.webp" width="36" height="36" alt="" loading="lazy" decoding="async"></span>Klick</a><a href="#/aethermode" style="--glow:#38bdf8"><span class="mark" aria-hidden="true"><img src="assets/icons/aethermode.webp" width="36" height="36" alt="" loading="lazy" decoding="async"></span>AetherMode</a><a href="#/mpv-cinema" style="--glow:#9333ea"><span class="mark" aria-hidden="true"><img src="assets/icons/mpv-cinema.webp" width="36" height="36" alt="" loading="lazy" decoding="async"></span>mpv-cinema</a></div></div>
+  <div class="page-top" style="margin:var(--s7) 0 0"><a class="back-home" href="#top">← Back to iK4w4 home</a></div>
+</section>
+
+<section class="app-page" id="page-pico" data-slug="pico" data-title="Pico — Lightweight Portable Web Browser for Windows | iK4w4" style="--glow:#2dd4bf" hidden aria-labelledby="page-pico-title">
+  <div class="page-top"><a class="back-home" href="#apps">← All apps</a><span class="page-path mono">ik4w4.github.io/pico/</span></div>
+  <div class="page-hero">
+    <span class="mark" aria-hidden="true"><img src="assets/icons/pico.webp" width="168" height="168" alt=""></span>
+    <div>
+      <h2 id="page-pico-title" tabindex="-1">Pico</h2>
+      <p class="page-desc">A tiny browser for Windows that fits in a single file — nothing to install. It finds your running local projects on its own, blocks ads, and manages your downloads. No accounts, no tracking.</p>
+      <div class="page-meta"><span class="ver mono">Version <span data-page-repo="Pico">0.45.1</span></span><span class="ver mono">Browser · Windows 10/11</span><span class="ver mono">~2.7 MB · one exe</span><span class="ver mono">MIT license</span></div>
+      <div class="page-cta"><a class="btn primary" href="https://github.com/iK4w4/Pico/releases" target="_blank" rel="noopener">Download Pico <svg aria-hidden="true"><use href="#i-dl"/></svg></a><a class="btn" href="https://github.com/iK4w4/Pico" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-github"/></svg>GitHub</a></div>
+    </div>
+  </div>
+  <div class="page-sec"><h3>Screenshots</h3><div class="shots"><figure class="shot"><img src="assets/shots/pico-1.webp" width="1100" height="619" alt="The start page: what the Shield and Lite have saved, bookmarks, running dev servers, live downloads and recent pages" loading="lazy" decoding="async"><figcaption>The start page: what the Shield and Lite have saved, bookmarks, running dev servers, live downloads and recent pages</figcaption></figure><figure class="shot"><img src="assets/shots/pico-2.webp" width="1100" height="619" alt="The download manager: every file with progress, live speed and controls; finished files carry a SHA-256" loading="lazy" decoding="async"><figcaption>The download manager: every file with progress, live speed and controls; finished files carry a SHA-256</figcaption></figure></div></div>
+  <div class="page-sec"><h3>Features</h3><ul class="feat-grid"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5 9.5 17.5 19.5 6.5"/></svg><span><b>Finds your servers</b><span>Dev servers already running on your machine appear as cards on the start page. Local .html files live-reload when they change.</span></span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5 9.5 17.5 19.5 6.5"/></svg><span><b>Real download manager</b><span>Multi-connection ranged segments, pause and resume across restarts, optional speed limit down to 32 KB/s. An expired signed link can be refreshed without losing progress.</span></span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5 9.5 17.5 19.5 6.5"/></svg><span><b>The Shield</b><span>Three-layer ad and tracker blocking on the real EasyList, EasyPrivacy and uBlock lists — downloaded in the background, kept fresh, fails open.</span></span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5 9.5 17.5 19.5 6.5"/></svg><span><b>Lite mode</b><span>A page diet for heavy sites: exactly one video per page may play — the one you chose.</span></span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5 9.5 17.5 19.5 6.5"/></svg><span><b>Address-bar answers</b><span>Calculations, unit conversions, encoders, hashes, cron schedules and timestamps answered in the dropdown. Enter copies the result; F1 lists the tips.</span></span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5 9.5 17.5 19.5 6.5"/></svg><span><b>Tabs that behave</b><span>Drag to reorder, pin, mute, duplicate; open tabs come back after a restart or crash, Ctrl+Shift+T reopens closed ones.</span></span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5 9.5 17.5 19.5 6.5"/></svg><span><b>Phone Teleport</b><span>A QR code sends the current page to your phone over your local network.</span></span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5 9.5 17.5 19.5 6.5"/></svg><span><b>No extras</b><span>No accounts, no sync, no telemetry, no extensions, no settings page. 16 themes in light and dark.</span></span></li></ul></div>
+  <div class="page-cols">
+    <div class="page-box"><h3>Install &amp; run</h3><ol class="steps"><li>Download Pico.exe from the Releases page and run it — nothing to install.</li><li>It needs the Microsoft Edge WebView2 Runtime, which ships with Windows 11 and recent Windows 10.</li><li>Each release also carries a .7z of the same exe for slow connections, and the exe’s SHA-256 in its notes.</li></ol></div>
+    <div class="page-box"><h3>Requirements</h3><ul class="plain-list"><li>Windows 10 or 11</li><li>Microsoft Edge WebView2 Runtime (ships with Windows 11 and most Windows 10 PCs)</li><li>No account, no sync</li></ul></div>
+  </div>
+  <div class="page-cols">
+    <div class="page-box"><h3>Your data &amp; privacy</h3><p>Settings, bookmarks, history, the open-tab session and download state live in %LOCALAPPDATA%\Pico; downloaded files land in your Windows Downloads folder. Pico stores no passwords and sends nothing anywhere except the requests your browsing makes, the downloads you start, filter-list downloads and the update check.</p></div>
+    <div class="page-box"><h3>What’s new in 0.45.1</h3><ul class="plain-list"><li>Rolled-back versions stay refused — a version that failed to start is refused on every install path, manual check included.</li><li>Shortcut help completed — F1 now lists the real chords it was missing, with proper screen-reader names on Shield/Lite toggles.</li><li>Local server credential stores — serving a broad folder no longer exposes other browsers’ credential stores or cloud credential files.</li><li>Shield list sanity — a stub list on first fetch is no longer cached as ready for 30 days; the mirror is tried instead.</li></ul><p><a href="https://github.com/iK4w4/Pico/blob/main/CHANGELOG.md" target="_blank" rel="noopener">Full changelog on GitHub</a></p></div>
+  </div>
+  <div class="page-sec"><h3>Questions</h3><div class="faq-list"><details class="faq"><summary>Pico says WebView2 is not installed — now what?</summary><p>Get the free Evergreen Bootstrapper from Microsoft’s WebView2 download page, run it, then start Pico again. Pico itself never downloads it for you.</p></details><details class="faq"><summary>A site looks broken.</summary><p>Turn the Shield or Lite off for a moment with the toolbar toggles — both fail open by design.</p></details><details class="faq"><summary>A download failed with an expired link.</summary><p>Open the downloads page (Ctrl+J) and use Refresh link on that row — progress is kept.</p></details><details class="faq"><summary>How do updates work?</summary><p>Pico checks at startup at most once every six hours and tells you when one is ready. Nothing installs until you click, the download must match the release SHA-256, and a failed update rolls back.</p></details></div></div>
+  <div class="page-cols">
+    <div class="page-box"><h3>License</h3><p>MIT — free and open source. Filter lists are downloaded, never bundled; their licenses stay with them. <a href="https://github.com/iK4w4/Pico/blob/main/LICENSE" target="_blank" rel="noopener">Read the license</a>.</p></div>
+    <div class="page-box"><h3>Support</h3><p>Questions or bugs: <a href="https://t.me/AskKawaBot" target="_blank" rel="noopener">@AskKawaBot on Telegram</a>. Releases and source: <a href="https://github.com/iK4w4/Pico" target="_blank" rel="noopener">github.com/iK4w4/Pico</a>.</p></div>
+  </div>
+  <div class="page-others"><h3>Other apps</h3><div class="other-grid"><a href="#/folio" style="--glow:#f97316"><span class="mark" aria-hidden="true"><img src="assets/icons/folio.webp" width="36" height="36" alt="" loading="lazy" decoding="async"></span>Folio</a><a href="#/aethervault" style="--glow:#a855f7"><span class="mark" aria-hidden="true"><img src="assets/icons/aethervault.webp" width="36" height="36" alt="" loading="lazy" decoding="async"></span>AetherVault</a><a href="#/airo" style="--glow:#8b5cf6"><span class="mark" aria-hidden="true"><img src="assets/icons/airo.webp" width="36" height="36" alt="" loading="lazy" decoding="async"></span>Airo</a><a href="#/klick" style="--glow:#34d399"><span class="mark" aria-hidden="true"><img src="assets/icons/klick.webp" width="36" height="36" alt="" loading="lazy" decoding="async"></span>Klick</a><a href="#/aethermode" style="--glow:#38bdf8"><span class="mark" aria-hidden="true"><img src="assets/icons/aethermode.webp" width="36" height="36" alt="" loading="lazy" decoding="async"></span>AetherMode</a><a href="#/mpv-cinema" style="--glow:#9333ea"><span class="mark" aria-hidden="true"><img src="assets/icons/mpv-cinema.webp" width="36" height="36" alt="" loading="lazy" decoding="async"></span>mpv-cinema</a></div></div>
+  <div class="page-top" style="margin:var(--s7) 0 0"><a class="back-home" href="#top">← Back to iK4w4 home</a></div>
+</section>
+
+<section class="app-page" id="page-airo" data-slug="airo" data-title="Airo — Per-App Internet Priority for Windows | iK4w4" style="--glow:#8b5cf6" hidden aria-labelledby="page-airo-title">
+  <div class="page-top"><a class="back-home" href="#apps">← All apps</a><span class="page-path mono">ik4w4.github.io/airo/</span></div>
+  <div class="page-hero">
+    <span class="mark" aria-hidden="true"><img src="assets/icons/airo.webp" width="168" height="168" alt=""></span>
+    <div>
+      <h2 id="page-airo-title" tabindex="-1">Airo</h2>
+      <p class="page-desc">Per-app internet priority for Windows. See what is using the network right now, then Boost, Limit, Block or Kill any app. One portable exe — no installer, no accounts.</p>
+      <div class="page-meta"><span class="ver mono">Version <span data-page-repo="Airo">0.5.2</span></span><span class="ver mono">Network · Windows 10/11 64-bit</span><span class="ver mono">~2.7 MB · one exe</span><span class="ver mono">MIT license</span></div>
+      <div class="page-cta"><a class="btn primary" href="https://github.com/iK4w4/Airo/releases" target="_blank" rel="noopener">Download Airo <svg aria-hidden="true"><use href="#i-dl"/></svg></a><a class="btn" href="https://github.com/iK4w4/Airo" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-github"/></svg>GitHub</a></div>
+    </div>
+  </div>
+  <div class="page-sec"><h3>Screenshots</h3><div class="shots"><figure class="shot"><img src="assets/shots/airo-1.webp" width="1100" height="699" alt="Apps — apps on the network, with live speeds and activity graphs, one boosted and one limited" loading="lazy" decoding="async"><figcaption>Apps — apps on the network, with live speeds and activity graphs, one boosted and one limited</figcaption></figure><figure class="shot"><img src="assets/shots/airo-2.webp" width="1100" height="699" alt="Latency — ping graded and explained in plain words, with the last two minutes as a graph" loading="lazy" decoding="async"><figcaption>Latency — ping graded and explained in plain words, with the last two minutes as a graph</figcaption></figure></div></div>
+  <div class="page-sec"><h3>Features</h3><ul class="feat-grid"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5 9.5 17.5 19.5 6.5"/></svg><span><b>Live app list</b><span>Apps using the network with download/upload speeds, session totals and a 24-second activity graph. The list never reorders under your pointer.</span></span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5 9.5 17.5 19.5 6.5"/></svg><span><b>Boost, Limit, Block</b><span>A boosted app’s traffic goes first. Cap any app each way, 10 to 100,000 KB/s. Firewall-block an app and unblock it any time.</span></span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5 9.5 17.5 19.5 6.5"/></svg><span><b>Focus + Latency Guard</b><span>Background apps share one capped budget; Latency Guard lowers it when that traffic raises your ping and gives it back when the line is clean.</span></span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5 9.5 17.5 19.5 6.5"/></svg><span><b>Schedules + profiles</b><span>Limit or Boost an app only during set hours and days. Save rule sets as named profiles and apply them in two clicks.</span></span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5 9.5 17.5 19.5 6.5"/></svg><span><b>Latency, plainly</b><span>Ping with a grade and a plain verdict, jitter, loss, router ping and a two-minute graph.</span></span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5 9.5 17.5 19.5 6.5"/></svg><span><b>Game Boost</b><span>Five reversible Windows tweaks, each saved first and restored exactly when Airo quits.</span></span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5 9.5 17.5 19.5 6.5"/></svg><span><b>Usage history</b><span>Bytes per day and per app for 31 days, a monthly budget bar, and one-click CSV export.</span></span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5 9.5 17.5 19.5 6.5"/></svg><span><b>Fail-open</b><span>If the rate driver can’t load, saved rules stay saved and Block, Kill and monitoring still work.</span></span></li></ul></div>
+  <div class="page-cols">
+    <div class="page-box"><h3>Install &amp; run</h3><ol class="steps"><li>Download Airo.exe from the Releases page.</li><li>Run it on 64-bit Windows 10/11 — Windows will ask for administrator rights (needed for the firewall, traffic measurement and system tweaks).</li><li>Drop it in any folder you can write to; its files live next to the exe. To move Airo, move the whole folder.</li></ol></div>
+    <div class="page-box"><h3>Requirements</h3><ul class="plain-list"><li>64-bit Windows 10 or 11</li><li>Administrator rights</li><li>A writable folder — rules live in airo.cfg beside the exe</li></ul></div>
+  </div>
+  <div class="page-cols">
+    <div class="page-box"><h3>Your data &amp; privacy</h3><p>Airo’s files sit next to the exe, so the folder is portable: settings and rules, 31 days of usage, tweak restore points and logs. No user data is sent anywhere — the only requests are the Latency view’s ping probes and the GitHub update check, which you can turn off. No account, no identifier, no telemetry.</p></div>
+    <div class="page-box"><h3>What’s new in 0.5.2</h3><ul class="plain-list"><li>The window always opens on screen — centred in the visible work area and pulled back onto a real monitor if it ever lands off-screen.</li><li>In-app update can no longer strand a windowless process — the swap proceeds after a bounded shutdown window and the new copy opens.</li><li>A rolled-back version can be retried by hand with Check for updates, so one bad update cannot lock out every later try.</li><li>Update failures reopen Airo first, then tell you — the message comes to the front instead of sitting unseen.</li></ul><p><a href="https://github.com/iK4w4/Airo/blob/main/CHANGELOG.md" target="_blank" rel="noopener">Full changelog on GitHub</a></p></div>
+  </div>
+  <div class="page-sec"><h3>Questions</h3><div class="faq-list"><details class="faq"><summary>Why does it need administrator rights?</summary><p>The firewall, traffic measurement and system tweaks need it. Only run a copy you trust — check the SHA-256 on the release page against your download.</p></details><details class="faq"><summary>What is the packet driver?</summary><p>Rate controls load a signed packet driver embedded in the exe, extracted to the engine folder on first use. If it can’t load, Airo runs fully without it and hides only the rate controls.</p></details><details class="faq"><summary>Closing the window didn’t quit?</summary><p>Tray mode is on by default: closing hides Airo to the tray and your rules keep working. Quit from the tray menu, or turn tray mode off.</p></details><details class="faq"><summary>How do updates work?</summary><p>A banner when a release is out, release notes first, nothing downloads until you click Install, SHA-256 verified, and a failed start rolls back.</p></details></div></div>
+  <div class="page-cols">
+    <div class="page-box"><h3>License</h3><p>MIT — free and open source. The bundled packet driver is under its own license. <a href="https://github.com/iK4w4/Airo/blob/main/LICENSE" target="_blank" rel="noopener">Read the license</a>.</p></div>
+    <div class="page-box"><h3>Support</h3><p>Questions or bugs: <a href="https://t.me/AskKawaBot" target="_blank" rel="noopener">@AskKawaBot on Telegram</a>. Releases and source: <a href="https://github.com/iK4w4/Airo" target="_blank" rel="noopener">github.com/iK4w4/Airo</a>.</p></div>
+  </div>
+  <div class="page-others"><h3>Other apps</h3><div class="other-grid"><a href="#/folio" style="--glow:#f97316"><span class="mark" aria-hidden="true"><img src="assets/icons/folio.webp" width="36" height="36" alt="" loading="lazy" decoding="async"></span>Folio</a><a href="#/aethervault" style="--glow:#a855f7"><span class="mark" aria-hidden="true"><img src="assets/icons/aethervault.webp" width="36" height="36" alt="" loading="lazy" decoding="async"></span>AetherVault</a><a href="#/pico" style="--glow:#2dd4bf"><span class="mark" aria-hidden="true"><img src="assets/icons/pico.webp" width="36" height="36" alt="" loading="lazy" decoding="async"></span>Pico</a><a href="#/klick" style="--glow:#34d399"><span class="mark" aria-hidden="true"><img src="assets/icons/klick.webp" width="36" height="36" alt="" loading="lazy" decoding="async"></span>Klick</a><a href="#/aethermode" style="--glow:#38bdf8"><span class="mark" aria-hidden="true"><img src="assets/icons/aethermode.webp" width="36" height="36" alt="" loading="lazy" decoding="async"></span>AetherMode</a><a href="#/mpv-cinema" style="--glow:#9333ea"><span class="mark" aria-hidden="true"><img src="assets/icons/mpv-cinema.webp" width="36" height="36" alt="" loading="lazy" decoding="async"></span>mpv-cinema</a></div></div>
+  <div class="page-top" style="margin:var(--s7) 0 0"><a class="back-home" href="#top">← Back to iK4w4 home</a></div>
+</section>
+
+<section class="app-page" id="page-klick" data-slug="klick" data-title="Klick — Precise Auto Clicker for Windows | iK4w4" style="--glow:#34d399" hidden aria-labelledby="page-klick-title">
+  <div class="page-top"><a class="back-home" href="#apps">← All apps</a><span class="page-path mono">ik4w4.github.io/klick/</span></div>
+  <div class="page-hero">
+    <span class="mark" aria-hidden="true"><img src="assets/icons/klick.webp" width="168" height="168" alt=""></span>
+    <div>
+      <h2 id="page-klick-title" tabindex="-1">Klick</h2>
+      <p class="page-desc">A precise, minimal auto clicker for Windows 10/11. One portable exe — no installer, no accounts, no cloud. Set the speed, press START, or tap the hotkey anywhere.</p>
+      <div class="page-meta"><span class="ver mono">Version <span data-page-repo="Klick">0.4.5</span></span><span class="ver mono">Auto clicker · Windows 10/11</span><span class="ver mono">~6.3 MB · one exe</span><span class="ver mono">CC BY-NC 4.0</span></div>
+      <div class="page-cta"><a class="btn primary" href="https://github.com/iK4w4/Klick/releases" target="_blank" rel="noopener">Download Klick <svg aria-hidden="true"><use href="#i-dl"/></svg></a><a class="btn" href="https://github.com/iK4w4/Klick" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-github"/></svg>GitHub</a></div>
+    </div>
+  </div>
+  <div class="page-sec"><h3>Screenshots</h3><div class="shots"><figure class="shot"><img src="assets/shots/klick-1.webp" width="960" height="660" alt="Clicker — set the speed, pick the button, press START" loading="lazy" decoding="async"><figcaption>Clicker — set the speed, pick the button, press START</figcaption></figure><figure class="shot"><img src="assets/shots/klick-2.webp" width="960" height="660" alt="Profiles — saved setups and auto profile switch" loading="lazy" decoding="async"><figcaption>Profiles — saved setups and auto profile switch</figcaption></figure></div></div>
+  <div class="page-sec"><h3>Features</h3><ul class="feat-grid"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5 9.5 17.5 19.5 6.5"/></svg><span><b>Any button, any key</b><span>Clicks any mouse button or keyboard key, single or double. Speed as clicks per second or an interval in milliseconds.</span></span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5 9.5 17.5 19.5 6.5"/></svg><span><b>Hotkey your way</b><span>Any mouse button or key (Mouse 5 by default). Toggle mode: tap to start, tap again to stop. Hold mode: clicks only while held.</span></span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5 9.5 17.5 19.5 6.5"/></svg><span><b>Where to click</b><span>At the pointer, one fixed spot, a random pixel in an area, or along a route of points — loop, back and forth, or random.</span></span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5 9.5 17.5 19.5 6.5"/></svg><span><b>Human rhythm</b><span>Rhythm presets (Exact, Subtle, Natural, Bursty), timing variation, breaks, rest periods and a warm-up that eases to full speed.</span></span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5 9.5 17.5 19.5 6.5"/></svg><span><b>Profiles</b><span>Named setups saved and loaded on the Profiles tab, with optional auto-switch when a matching app comes to the front.</span></span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5 9.5 17.5 19.5 6.5"/></svg><span><b>Live numbers</b><span>Clicks per second, count, time and measured-vs-target timing while running, plus all-time totals across restarts.</span></span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5 9.5 17.5 19.5 6.5"/></svg><span><b>Test pad + input check</b><span>A pad that counts the clicks it receives, and a card showing whether your hotkey and input are arriving.</span></span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5 9.5 17.5 19.5 6.5"/></svg><span><b>Safety stops</b><span>Ctrl+Shift+F12 stops instantly from any app; holding the pointer in the top-left corner for half a second also stops it.</span></span></li></ul></div>
+  <div class="page-cols">
+    <div class="page-box"><h3>Install &amp; run</h3><ol class="steps"><li>Download Klick.exe from the Releases page and run it. No install.</li><li>Set the speed and press START — or tap the hotkey (Mouse 5 by default) anywhere. Tap it again to stop.</li><li>Stop instantly any time with Ctrl+Shift+F12.</li></ol></div>
+    <div class="page-box"><h3>Requirements</h3><ul class="plain-list"><li>Windows 10 or 11</li><li>No installer, no account</li><li>If the app in front runs as administrator, Klick offers a one-click restart as administrator</li></ul></div>
+  </div>
+  <div class="page-cols">
+    <div class="page-box"><h3>Your data &amp; privacy</h3><p>Settings save automatically to klick.toml next to the exe (or %LOCALAPPDATA%\Klick when that folder isn’t writable), with named profiles beside it and a .bak copy for recovery. Nothing leaves your machine except the update check, which only asks GitHub for the latest release.</p></div>
+    <div class="page-box"><h3>What’s new in 0.4.5</h3><ul class="plain-list"><li>Settings and profile recovery — an empty or cut-off file no longer defeats the backup copy; Klick falls back to the last good settings.</li><li>Hotkey listening — a brief tap no longer leaves dead listening unrepaired, and after repeated failures Klick falls back to polling.</li><li>Stuck or forgotten presses — no press can land after the emergency stop or corner stop has tripped.</li><li>Verified update install — the fallback copy path now syncs and hash-checks the new exe like the main path.</li></ul><p><a href="https://github.com/iK4w4/Klick/blob/main/CHANGELOG.md" target="_blank" rel="noopener">Full changelog on GitHub</a></p></div>
+  </div>
+  <div class="page-sec"><h3>Questions</h3><div class="faq-list"><details class="faq"><summary>How do I stop it fast?</summary><p>Ctrl+Shift+F12 from any app, or hold the pointer in the top-left corner of the screen for half a second.</p></details><details class="faq"><summary>Clicks don’t land in my game/app.</summary><p>If that app runs as administrator, Windows blocks the clicks. Klick notices and offers a one-click restart as administrator.</p></details><details class="faq"><summary>Where are my profiles?</summary><p>In a profiles/ folder beside the settings file, next to the exe when that folder is writable.</p></details><details class="faq"><summary>How do updates work?</summary><p>Klick checks on start (can be turned off), shows what changed, and installs only on your click after SHA-256 verification. A version that fails to start rolls back by itself.</p></details></div></div>
+  <div class="page-cols">
+    <div class="page-box"><h3>License</h3><p>CC BY-NC 4.0 — use it and change it with credit to iK4w4, no commercial use. <a href="https://github.com/iK4w4/Klick/blob/main/LICENSE" target="_blank" rel="noopener">Read the license</a>.</p></div>
+    <div class="page-box"><h3>Support</h3><p>Questions or bugs: <a href="https://t.me/AskKawaBot" target="_blank" rel="noopener">@AskKawaBot on Telegram</a>. Releases and source: <a href="https://github.com/iK4w4/Klick" target="_blank" rel="noopener">github.com/iK4w4/Klick</a>.</p></div>
+  </div>
+  <div class="page-others"><h3>Other apps</h3><div class="other-grid"><a href="#/folio" style="--glow:#f97316"><span class="mark" aria-hidden="true"><img src="assets/icons/folio.webp" width="36" height="36" alt="" loading="lazy" decoding="async"></span>Folio</a><a href="#/aethervault" style="--glow:#a855f7"><span class="mark" aria-hidden="true"><img src="assets/icons/aethervault.webp" width="36" height="36" alt="" loading="lazy" decoding="async"></span>AetherVault</a><a href="#/pico" style="--glow:#2dd4bf"><span class="mark" aria-hidden="true"><img src="assets/icons/pico.webp" width="36" height="36" alt="" loading="lazy" decoding="async"></span>Pico</a><a href="#/airo" style="--glow:#8b5cf6"><span class="mark" aria-hidden="true"><img src="assets/icons/airo.webp" width="36" height="36" alt="" loading="lazy" decoding="async"></span>Airo</a><a href="#/aethermode" style="--glow:#38bdf8"><span class="mark" aria-hidden="true"><img src="assets/icons/aethermode.webp" width="36" height="36" alt="" loading="lazy" decoding="async"></span>AetherMode</a><a href="#/mpv-cinema" style="--glow:#9333ea"><span class="mark" aria-hidden="true"><img src="assets/icons/mpv-cinema.webp" width="36" height="36" alt="" loading="lazy" decoding="async"></span>mpv-cinema</a></div></div>
+  <div class="page-top" style="margin:var(--s7) 0 0"><a class="back-home" href="#top">← Back to iK4w4 home</a></div>
+</section>
+
+<section class="app-page" id="page-aethermode" data-slug="aethermode" data-title="AetherMode — Smart Power Plans for Windows | iK4w4" style="--glow:#38bdf8" hidden aria-labelledby="page-aethermode-title">
+  <div class="page-top"><a class="back-home" href="#apps">← All apps</a><span class="page-path mono">ik4w4.github.io/aethermode/</span></div>
+  <div class="page-hero">
+    <span class="mark" aria-hidden="true"><img src="assets/icons/aethermode.webp" width="168" height="168" alt=""></span>
+    <div>
+      <h2 id="page-aethermode-title" tabindex="-1">AetherMode</h2>
+      <p class="page-desc">One switch for your whole machine. Maximum for plugged-in performance, Efficient for battery or a quiet desktop. One portable exe — no installer, no account, no telemetry.</p>
+      <div class="page-meta"><span class="ver mono">Version <span data-page-repo="AetherMode">0.3.4</span></span><span class="ver mono">Power plans · Windows 10/11 64-bit</span><span class="ver mono">~7.5 MB · one exe</span><span class="ver mono">PolyForm Noncommercial 1.0.0</span></div>
+      <div class="page-cta"><a class="btn primary" href="https://github.com/iK4w4/AetherMode/releases" target="_blank" rel="noopener">Download AetherMode <svg aria-hidden="true"><use href="#i-dl"/></svg></a><a class="btn" href="https://github.com/iK4w4/AetherMode" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-github"/></svg>GitHub</a></div>
+    </div>
+  </div>
+  <div class="page-sec"><h3>Screenshots</h3><div class="shots"><figure class="shot"><img src="assets/shots/aethermode-1.webp" width="1100" height="688" alt="Dashboard — Maximum and Efficient mode cards, live load, verified values" loading="lazy" decoding="async"><figcaption>Dashboard — Maximum and Efficient mode cards, live load, verified values</figcaption></figure><figure class="shot"><img src="assets/shots/aethermode-2.webp" width="1100" height="688" alt="Diagnostics — problems worst first, with evidence and the exact next step" loading="lazy" decoding="async"><figcaption>Diagnostics — problems worst first, with evidence and the exact next step</figcaption></figure></div></div>
+  <div class="page-sec"><h3>Features</h3><ul class="feat-grid"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5 9.5 17.5 19.5 6.5"/></svg><span><b>Two modes, done properly</b><span>Maximum: full boost plugged in, highest refresh, no sleep timers. Efficient: stronger saving on battery, earlier Energy Saver — never a forced clock or voltage.</span></span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5 9.5 17.5 19.5 6.5"/></svg><span><b>Machine scan</b><span>CPU, GPU, RAM, storage, display, battery, BIOS and power state, read from the machine itself. Rows that don’t fit your machine are skipped, with the reason shown.</span></span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5 9.5 17.5 19.5 6.5"/></svg><span><b>Verified apply</b><span>Backup first, every value written then read back, mismatches named. Exactly one Maximum and one Efficient plan — duplicates removed.</span></span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5 9.5 17.5 19.5 6.5"/></svg><span><b>Rollback + drift check</b><span>One click back to the state before the first apply. Drift check names every value that no longer matches the mode.</span></span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5 9.5 17.5 19.5 6.5"/></svg><span><b>Diagnostics</b><span>Problems worst first with evidence and the exact next step. Unknown readings stay unknown — never guessed.</span></span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5 9.5 17.5 19.5 6.5"/></svg><span><b>Live dashboard</b><span>Mode cards, CPU and GPU load, RAM, refresh rate and battery — real readings only.</span></span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5 9.5 17.5 19.5 6.5"/></svg><span><b>Apps on GPU</b><span>Add any exe and pick Smart, Discrete, Integrated or Default; the card shows the adapter it actually runs on.</span></span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5 9.5 17.5 19.5 6.5"/></svg><span><b>Safe by design</b><span>No services or drivers disabled, fans never forced, battery guardrails with warning and critical hibernate levels.</span></span></li></ul></div>
+  <div class="page-cols">
+    <div class="page-box"><h3>Install &amp; run</h3><ol class="steps"><li>Download AetherMode.exe from Releases and run it. Windows 10 or 11, 64-bit — nothing else to install.</li><li>It opens without admin rights so you can scan first. Applying a mode needs admin — use the relaunch button in the app.</li><li>Not code-signed yet, so SmartScreen may warn: More info → Run anyway.</li></ol></div>
+    <div class="page-box"><h3>Requirements</h3><ul class="plain-list"><li>Windows 10 or 11, 64-bit</li><li>Admin rights to apply a mode (scanning needs none)</li><li>Works on desktops too — battery and lid settings are simply never touched</li></ul></div>
+  </div>
+  <div class="page-cols">
+    <div class="page-box"><h3>Your data &amp; privacy</h3><p>Settings live in AetherMode.toml beside the exe (or %LOCALAPPDATA%\AetherMode when that folder isn’t writable); rollback backups live in %LOCALAPPDATA%\AetherMode so a newer copy still finds them. To remove it fully: roll back in the app first, close it, delete the exe folder and %LOCALAPPDATA%\AetherMode.</p></div>
+    <div class="page-box"><h3>What’s new in 0.3.4</h3><ul class="plain-list"><li>One right edge everywhere — cards, chips, log rows and diagnostics all end on the same line instead of drifting per tab.</li><li>Focus ring inside the control — the keyboard outline paints inside the exact control, not into card padding.</li><li>Busy Apply label clipped — a long apply step label can no longer paint past the Apply button edges.</li><li>Diagnostics counts wrap to a second row at narrow widths instead of clipping.</li></ul><p><a href="https://github.com/iK4w4/AetherMode/blob/main/CHANGELOG.md" target="_blank" rel="noopener">Full changelog on GitHub</a></p></div>
+  </div>
+  <div class="page-sec"><h3>Questions</h3><div class="faq-list"><details class="faq"><summary>Apply is blocked.</summary><p>Use Relaunch as administrator on the Dashboard. Scanning needs no admin.</p></details><details class="faq"><summary>A value changed back.</summary><p>Check drift on the Dashboard names it — then apply the mode again.</p></details><details class="faq"><summary>I want the old state back.</summary><p>Roll back on the Dashboard restores the snapshot from before the first apply. Deleting files alone leaves the applied mode in place.</p></details><details class="faq"><summary>How do updates work?</summary><p>A banner when a release is out; nothing downloads until you click Update now. The new exe is verified against the release SHA-256, and a failed update restores the old exe.</p></details></div></div>
+  <div class="page-cols">
+    <div class="page-box"><h3>License</h3><p>PolyForm Noncommercial 1.0.0 — free for personal and other noncommercial use with credit to iK4w4. Commercial use needs written permission first. <a href="https://github.com/iK4w4/AetherMode/blob/main/LICENSE" target="_blank" rel="noopener">Read the license</a>.</p></div>
+    <div class="page-box"><h3>Support</h3><p>Questions or bugs: <a href="https://t.me/AskKawaBot" target="_blank" rel="noopener">@AskKawaBot on Telegram</a>. Releases and source: <a href="https://github.com/iK4w4/AetherMode" target="_blank" rel="noopener">github.com/iK4w4/AetherMode</a>.</p></div>
+  </div>
+  <div class="page-others"><h3>Other apps</h3><div class="other-grid"><a href="#/folio" style="--glow:#f97316"><span class="mark" aria-hidden="true"><img src="assets/icons/folio.webp" width="36" height="36" alt="" loading="lazy" decoding="async"></span>Folio</a><a href="#/aethervault" style="--glow:#a855f7"><span class="mark" aria-hidden="true"><img src="assets/icons/aethervault.webp" width="36" height="36" alt="" loading="lazy" decoding="async"></span>AetherVault</a><a href="#/pico" style="--glow:#2dd4bf"><span class="mark" aria-hidden="true"><img src="assets/icons/pico.webp" width="36" height="36" alt="" loading="lazy" decoding="async"></span>Pico</a><a href="#/airo" style="--glow:#8b5cf6"><span class="mark" aria-hidden="true"><img src="assets/icons/airo.webp" width="36" height="36" alt="" loading="lazy" decoding="async"></span>Airo</a><a href="#/klick" style="--glow:#34d399"><span class="mark" aria-hidden="true"><img src="assets/icons/klick.webp" width="36" height="36" alt="" loading="lazy" decoding="async"></span>Klick</a><a href="#/mpv-cinema" style="--glow:#9333ea"><span class="mark" aria-hidden="true"><img src="assets/icons/mpv-cinema.webp" width="36" height="36" alt="" loading="lazy" decoding="async"></span>mpv-cinema</a></div></div>
+  <div class="page-top" style="margin:var(--s7) 0 0"><a class="back-home" href="#top">← Back to iK4w4 home</a></div>
+</section>
+
+<section class="app-page" id="page-mpv-cinema" data-slug="mpv-cinema" data-title="mpv-cinema — Clean mpv Setup for Windows | iK4w4" style="--glow:#9333ea" hidden aria-labelledby="page-mpv-cinema-title">
+  <div class="page-top"><a class="back-home" href="#apps">← All apps</a><span class="page-path mono">ik4w4.github.io/mpv-cinema/</span></div>
+  <div class="page-hero">
+    <span class="mark" aria-hidden="true"><img src="assets/icons/mpv-cinema.webp" width="168" height="168" alt=""></span>
+    <div>
+      <h2 id="page-mpv-cinema-title" tabindex="-1">mpv-cinema</h2>
+      <p class="page-desc">A clean mpv setup for Windows — movies, series and anime. A speech waveform above the timeline, upscalers on keys, and an installer that asks what you watch and sets everything up for it.</p>
+      <div class="page-meta"><span class="ver mono">Version <span data-page-repo="mpv-cinema">0.2.3</span></span><span class="ver mono">Video player · Windows 10/11</span><span class="ver mono">Installer + mpv (~51–62 MB)</span><span class="ver mono">MIT license</span></div>
+      <div class="page-cta"><a class="btn primary" href="https://github.com/iK4w4/mpv-cinema/releases" target="_blank" rel="noopener">Download mpv-cinema <svg aria-hidden="true"><use href="#i-dl"/></svg></a><a class="btn" href="https://github.com/iK4w4/mpv-cinema" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-github"/></svg>GitHub</a></div>
+    </div>
+  </div>
+  
+  <div class="page-sec"><h3>Features</h3><ul class="feat-grid"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5 9.5 17.5 19.5 6.5"/></svg><span><b>Speech waveform</b><span>A waveform track above the controls on the timeline’s time axis — cyan is speech, grey is silence. Jump between speech with Alt+Right / Alt+Left, hide it with w.</span></span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5 9.5 17.5 19.5 6.5"/></svg><span><b>Setup questions</b><span>The installer tunes audio and subtitle language, upscaling, HDR, sound and subtitle size to your answers — and remembers them for updates.</span></span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5 9.5 17.5 19.5 6.5"/></svg><span><b>Upscalers on keys</b><span>Ctrl+1 to Ctrl+4 apply FSRCNNX, FSRCNNX+, FSRCNNX-Anime or Anime4K. Profiles restore cleanly, so nothing leaks into the next file.</span></span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5 9.5 17.5 19.5 6.5"/></svg><span><b>Auto-profiles</b><span>4K gets clean downscaling, anime folders get debanding, HDR tone-maps or passes through, 5.1/7.1 folds to stereo without losing dialogue.</span></span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5 9.5 17.5 19.5 6.5"/></svg><span><b>Clean scaling</b><span>EWA Lanczos sharp upscaling, Mitchell downscaling, sigmoid and linear-light scaling by default. Heavy shaders stay off until you ask with a key.</span></span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5 9.5 17.5 19.5 6.5"/></svg><span><b>uosc interface</b><span>Dark glass look, cyan accent; controls fade when the cursor idles, the waveform stays. OP/ED chapter ranges are coloured on the timeline.</span></span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5 9.5 17.5 19.5 6.5"/></svg><span><b>Sane defaults</b><span>50% start volume, position saved on quit, subtitles found in subs/ folders, interlaced video deinterlaces automatically.</span></span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5 9.5 17.5 19.5 6.5"/></svg><span><b>Dialogue key</b><span>F1 evens out quiet dialogue and loud effects on any file.</span></span></li></ul></div>
+  <div class="page-cols">
+    <div class="page-box"><h3>Install &amp; run</h3><ol class="steps"><li>Download INSTALL-MPV-CINEMA.bat from the latest release and run it.</li><li>Click Yes on the admin prompt, then answer 5 short questions — pressing Enter takes the recommended answer.</li><li>When Default Apps opens at the end, pick mpv and click Set default.</li></ol></div>
+    <div class="page-box"><h3>Requirements</h3><ul class="plain-list"><li>Windows 10 or 11 — 64-bit, 32-bit and ARM</li><li>Admin rights (writes to C:\ and registers mpv for all users)</li><li>Downloads mpv + ffmpeg, about 51–62 MB depending on Windows type; checked by size and SHA-256 where published</li></ul></div>
+  </div>
+  <div class="page-cols">
+    <div class="page-box"><h3>Your data &amp; privacy</h3><p>Everything installs to C:\mpv-cinema with the config in portable_config\, plus Desktop and Start menu shortcuts. Updating is running the installer again — saved answers become the defaults, the old install is moved to a dated backup folder and kept, and playback positions carry over. Removing: run C:\mpv-cinema\UNINSTALL-MPV-CINEMA.bat.</p></div>
+    <div class="page-box"><h3>What’s new in 0.2.3</h3><ul class="plain-list"><li>Weak PC install — the weak or battery-saving answer no longer fails the install; it always rolled back before.</li><li>Waveform — the speech waveform script loads again; it crashed on startup before, so w and the speech jumps did nothing.</li><li>Dialogue key F1 toggles cleanly with 5.1/7.1 files too, and the stereo downmix no longer leaks into the next file.</li><li>Installer safety — system tools are called by full path, saved answers are validated, a declined admin prompt says so instead of closing silently.</li></ul><p><a href="https://github.com/iK4w4/mpv-cinema/blob/main/CHANGELOG.md" target="_blank" rel="noopener">Full changelog on GitHub</a></p></div>
+  </div>
+  <div class="page-sec"><h3>Questions</h3><div class="faq-list"><details class="faq"><summary>SmartScreen warns about the installer.</summary><p>Click More info, then Run anyway — that warning appears for any unsigned script downloaded from the internet. The file is plain text; open it in Notepad and read every line first if you like.</p></details><details class="faq"><summary>How do I update?</summary><p>Run the installer again — your saved answers become the defaults, or use /auto to skip the questions. The old install is kept as a dated backup.</p></details><details class="faq"><summary>How do I remove it?</summary><p>Run C:\mpv-cinema\UNINSTALL-MPV-CINEMA.bat. Backup folders are kept; delete those yourself.</p></details><details class="faq"><summary>Can I install manually?</summary><p>Yes — clone the repo as portable_config next to mpv.exe, or to %APPDATA%\mpv. Any recent mpv build works.</p></details></div></div>
+  <div class="page-cols">
+    <div class="page-box"><h3>License</h3><p>MIT for this repository’s own files; bundled third-party components (uosc, shaders, fonts) keep their own licenses. <a href="https://github.com/iK4w4/mpv-cinema/blob/main/LICENSE" target="_blank" rel="noopener">Read the license</a>.</p></div>
+    <div class="page-box"><h3>Support</h3><p>Questions or bugs: <a href="https://t.me/AskKawaBot" target="_blank" rel="noopener">@AskKawaBot on Telegram</a>. Releases and source: <a href="https://github.com/iK4w4/mpv-cinema" target="_blank" rel="noopener">github.com/iK4w4/mpv-cinema</a>.</p></div>
+  </div>
+  <div class="page-others"><h3>Other apps</h3><div class="other-grid"><a href="#/folio" style="--glow:#f97316"><span class="mark" aria-hidden="true"><img src="assets/icons/folio.webp" width="36" height="36" alt="" loading="lazy" decoding="async"></span>Folio</a><a href="#/aethervault" style="--glow:#a855f7"><span class="mark" aria-hidden="true"><img src="assets/icons/aethervault.webp" width="36" height="36" alt="" loading="lazy" decoding="async"></span>AetherVault</a><a href="#/pico" style="--glow:#2dd4bf"><span class="mark" aria-hidden="true"><img src="assets/icons/pico.webp" width="36" height="36" alt="" loading="lazy" decoding="async"></span>Pico</a><a href="#/airo" style="--glow:#8b5cf6"><span class="mark" aria-hidden="true"><img src="assets/icons/airo.webp" width="36" height="36" alt="" loading="lazy" decoding="async"></span>Airo</a><a href="#/klick" style="--glow:#34d399"><span class="mark" aria-hidden="true"><img src="assets/icons/klick.webp" width="36" height="36" alt="" loading="lazy" decoding="async"></span>Klick</a><a href="#/aethermode" style="--glow:#38bdf8"><span class="mark" aria-hidden="true"><img src="assets/icons/aethermode.webp" width="36" height="36" alt="" loading="lazy" decoding="async"></span>AetherMode</a></div></div>
+  <div class="page-top" style="margin:var(--s7) 0 0"><a class="back-home" href="#top">← Back to iK4w4 home</a></div>
+</section>
+</main>
+
+<footer><div class="wrap">
+  <div class="foot-grid">
+    <div>
+      <a class="foot-brand" href="#top" aria-label="iK4w4 — back to top"><img src="assets/icons/ik4w4.webp" width="32" height="32" alt="" loading="lazy" decoding="async"><span>iK<b>4</b>w4</span></a>
+      <p class="foot-tag">Portable Windows apps, optimized Minecraft modpacks, and anime voice videos.</p>
+      <p class="foot-note"><b>7</b> apps · <b>3</b> modpacks · <b>1</b> mod</p>
+    </div>
+    <div class="fcol"><h3>Apps</h3><ul class="cols2">
+      <li><a href="#/folio">Folio</a></li><li><a href="#/aethervault">AetherVault</a></li>
+      <li><a href="#/pico">Pico</a></li><li><a href="#/airo">Airo</a></li>
+      <li><a href="#/klick">Klick</a></li><li><a href="#/aethermode">AetherMode</a></li>
+      <li><a href="#/mpv-cinema">mpv-cinema</a></li></ul></div>
+    <div class="fcol"><h3>Modpacks</h3><ul>
+      <li><a href="#app-vulkgod">VulkGod</a></li>
+      <li><a href="#app-project-quality">Project Quality</a></li>
+      <li><a href="#app-hypixel-skyblock-vulkan">Hypixel Skyblock - Vulkan</a></li>
+      <li><a href="#app-hermes">Hermes</a></li></ul></div>
+    <div class="fcol"><h3>Follow</h3><ul>
+      <li><a href="https://github.com/iK4w4" target="_blank" rel="noopener">GitHub</a></li>
+      <li><a href="https://t.me/iK4w4" target="_blank" rel="noopener">Telegram</a></li>
+      <li><a href="https://www.youtube.com/@iK4w4" target="_blank" rel="noopener">YouTube</a></li>
+      <li><a href="https://modrinth.com/user/Amoiee" target="_blank" rel="noopener">Modrinth</a></li>
+      <li><a href="https://t.me/AskKawaBot" target="_blank" rel="noopener">Support — @AskKawaBot</a></li></ul></div>
+  </div>
+  <div class="foot-base"><span>© <span id="yr">2026</span> iK4w4</span><span>Portable · No account · No telemetry</span><a href="#top">Back to top ↑</a></div>
+</div></footer>
+
+<dialog id="searchDlg" aria-label="Search apps and modpacks">
+  <div class="dlg-search">
+    <svg aria-hidden="true"><use href="#i-search"/></svg>
+    <input id="q" type="search" placeholder="Search apps &amp; modpacks…" aria-label="Search apps and modpacks" autocomplete="off" role="combobox" aria-expanded="true" aria-controls="res" aria-autocomplete="list">
+  </div>
+  <div id="res" role="listbox" aria-label="Search results"></div>
+  <div class="dlg-foot"><span><kbd>↑</kbd> <kbd>↓</kbd> navigate</span><span><kbd>Enter</kbd> open</span><span><kbd>Esc</kbd> close</span></div>
+</dialog>
+
+<script>
+"use strict";
+var RM=document.documentElement.classList.contains("rm");
+var FINE=matchMedia("(hover:hover) and (pointer:fine)").matches;
+var nav=document.getElementById("nav");
+var themeBtn=document.getElementById("theme");
+function effectiveDark(){
+  var t=document.documentElement.getAttribute("data-theme");
+  return t?t==="dark":matchMedia("(prefers-color-scheme: dark)").matches;
+}
+function syncThemeBtn(){
+  var dark=effectiveDark();
+  themeBtn.setAttribute("aria-pressed",dark?"true":"false");
+  document.querySelectorAll('meta[name="theme-color"]').forEach(function(m){
+    m.setAttribute("content",dark?"#0a0714":"#f4f0fc");
+  });
+}
+syncThemeBtn();
+themeBtn.addEventListener("click",function(){
+  var next=effectiveDark()?"light":"dark";
+  var apply=function(){
+    document.documentElement.setAttribute("data-theme",next);
+    syncThemeBtn();
+    document.dispatchEvent(new Event("themechange"));
+  };
+  if(document.startViewTransition&&!RM)document.startViewTransition(apply);else apply();
+});
+
+/* reveal once, pre-triggered below the fold so it never flashes */
+var revealEls=document.querySelectorAll(".reveal,.app-row,.card,.link-card,.principles li");
+if(RM||!("IntersectionObserver" in window)){
+  revealEls.forEach(function(el){el.classList.add("in");});
+}else{
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){if(e.isIntersecting){
+      if(e.boundingClientRect.top<innerHeight*.6)e.target.classList.add("settled");
+      e.target.classList.add("in");io.unobserve(e.target);
+    }});
+  },{rootMargin:"0px 0px 12% 0px"});
+  revealEls.forEach(function(el){io.observe(el);});
+  /* loop animations run only while on screen */
+  var liveIO=new IntersectionObserver(function(es){
+    es.forEach(function(e){e.target.classList.toggle("live",e.isIntersecting);});
+  });
+  document.querySelectorAll(".shelf,.panel").forEach(function(el){liveIO.observe(el);});
+}
+
+/* app selector: hover / focus / click picks, showcase + accent follow.
+   Mobile: the picked row expands inline instead. Download stays direct
+   on every row, in the expansion, and in the showcase. */
+var rows=Array.prototype.slice.call(document.querySelectorAll(".app-row"));
+var showInner=document.getElementById("showInner");
+var current=null;
+function fillShowcase(row){
+  document.documentElement.style.setProperty("--a",row.style.getPropertyValue("--glow").trim());
+  document.getElementById("showIcon").src=row.querySelector(".mark img").getAttribute("src");
+  document.getElementById("showCat").textContent=row.getAttribute("data-cat");
+  document.getElementById("showVer").textContent=row.getAttribute("data-ver");
+  document.getElementById("showName").textContent=row.getAttribute("data-name");
+  document.getElementById("showDesc").textContent=row.querySelector(".row-more p").textContent;
+  document.getElementById("showMeta").textContent=row.getAttribute("data-meta")||"";
+  var dl=document.getElementById("showDl");
+  dl.href=row.querySelector(".row-dl").href;
+  document.getElementById("showDlLabel").textContent="Download "+row.getAttribute("data-name");
+  document.getElementById("showPage").href="#/"+row.id.slice(4);
+}
+function pick(row,animate){
+  if(!row||row===current)return;
+  current=row;
+  rows.forEach(function(r){
+    var on=r===row;
+    r.classList.toggle("on",on);
+    var b=r.querySelector(".row-pick");
+    if(on)b.setAttribute("aria-current","true");else b.removeAttribute("aria-current");
+  });
+  fillShowcase(row);
+  if(animate&&!RM&&showInner.animate){
+    showInner.animate(
+      [{opacity:.35,transform:"translateY(6px)"},{opacity:1,transform:"none"}],
+      {duration:240,easing:"cubic-bezier(.22,1,.36,1)"});
+  }
+}
+rows.forEach(function(row,idx){
+  var btn=row.querySelector(".row-pick");
+  btn.addEventListener("click",function(){pick(row,true);});
+  btn.addEventListener("focus",function(){pick(row,true);});
+  if(FINE)row.addEventListener("pointerenter",function(e){
+    if(e.pointerType==="mouse"&&innerWidth>900)pick(row,true);
+  });
+  btn.addEventListener("keydown",function(e){
+    var next=null;
+    if(e.key==="ArrowDown")next=rows[Math.min(rows.length-1,idx+1)];
+    else if(e.key==="ArrowUp")next=rows[Math.max(0,idx-1)];
+    else if(e.key==="Home")next=rows[0];
+    else if(e.key==="End")next=rows[rows.length-1];
+    if(next){e.preventDefault();next.querySelector(".row-pick").focus();}
+  });
+});
+pick(rows[0],false);
+
+/* in-page links to an app/pack select it (shelf, footer, search) */
+function goHash(hash){
+  var t=hash&&document.getElementById(hash.slice(1));
+  if(!t)return;
+  if(t.classList.contains("app-row"))pick(t,true);
+  t.classList.add("in");
+}
+document.querySelectorAll('a[href^="#app-"]').forEach(function(a){
+  a.addEventListener("click",function(){goHash(a.hash);});
+});
+addEventListener("hashchange",function(){goHash(location.hash);});
+goHash(location.hash);
+
+/* per-app pages: #/folio opens that app's page, anything else is home.
+   Back/forward work through hashchange; title follows the page. */
+var homeTitle=document.title,appPages={};
+document.querySelectorAll(".app-page").forEach(function(pg){appPages[pg.getAttribute("data-slug")]=pg;});
+function route(){
+  var m=/^#\/([a-z0-9-]+)$/.exec(location.hash),pg=m&&appPages[m[1]];
+  Object.keys(appPages).forEach(function(k){appPages[k].hidden=appPages[k]!==pg;});
+  if(pg){
+    document.body.classList.add("app-open");
+    document.title=pg.getAttribute("data-title");
+    document.documentElement.style.setProperty("--a",pg.style.getPropertyValue("--glow").trim());
+    scrollTo(0,0);measure();
+    var h=pg.querySelector("h2");if(h){try{h.focus({preventScroll:true});}catch(e){}}
+    return;
+  }
+  var wasOpen=document.body.classList.contains("app-open");
+  document.body.classList.remove("app-open");
+  document.title=homeTitle;
+  if(wasOpen){
+    measure();
+    var t=location.hash&&document.getElementById(location.hash.slice(1));
+    if(t)t.scrollIntoView({behavior:RM?"auto":"smooth"});
+    else if(location.hash==="#top"||!location.hash)scrollTo(0,0);
+  }
+}
+addEventListener("hashchange",route);
+route();
+
+/* search dialog: all 11, token match, arrows + enter */
+var dlg=document.getElementById("searchDlg"),qInput=document.getElementById("q"),
+    resBox=document.getElementById("res"),sel=0,visible=[];
+var items=rows.concat(Array.prototype.slice.call(document.querySelectorAll("#packGrid .card")))
+  .map(function(el){
+    var ver=el.getAttribute("data-ver")||"";
+    return{id:el.id,slug:el.classList.contains("app-row")?el.id.slice(4):null,name:el.getAttribute("data-name"),cat:el.getAttribute("data-cat"),ver:ver,
+      icon:el.querySelector(".mark img").getAttribute("src"),
+      glow:el.style.getPropertyValue("--glow").trim(),
+      hay:((el.getAttribute("data-search")||"")+(ver?" v"+ver:"")).toLowerCase()};
+  });
+function norm(s){return s.toLowerCase().replace(/[^a-z0-9.]+/g,"");}
+function renderResults(){
+  var tokens=qInput.value.trim().toLowerCase().split(/\s+/).map(norm).filter(Boolean);
+  visible=items.filter(function(it){
+    var hay=norm(it.hay);
+    return tokens.every(function(t){return hay.indexOf(t)>-1;});
+  });
+  if(tokens.length)visible.sort(function(a,b){return score(b)-score(a);});
+  function score(it){
+    var n=norm(it.name),c=norm(it.cat),sc=0;
+    tokens.forEach(function(t){
+      if(n===t)sc+=100;else if(n.indexOf(t)===0)sc+=60;
+      else if(n.indexOf(t)>-1)sc+=40;else if(c.indexOf(t)>-1)sc+=15;else sc+=5;
+    });
+    return sc;
+  }
+  resBox.textContent="";
+  if(!visible.length){
+    var p=document.createElement("p");p.className="none";
+    p.textContent="Nothing matches. Try another word.";
+    resBox.appendChild(p);sel=0;qInput.removeAttribute("aria-activedescendant");return;
+  }
+  visible.forEach(function(it,i){
+    var a=document.createElement("a");
+    a.href=it.slug?"#/"+it.slug:"#"+it.id;a.id="res-"+it.id;a.setAttribute("role","option");
+    a.style.setProperty("--glow",it.glow);
+    var mark=document.createElement("span");mark.className="mark";mark.setAttribute("aria-hidden","true");
+    var img=document.createElement("img");img.src=it.icon;img.alt="";img.width=40;img.height=40;
+    mark.appendChild(img);
+    var txt=document.createElement("span");
+    var b=document.createElement("b");b.textContent=it.name;
+    var sm=document.createElement("small");
+    sm.textContent=it.cat+(it.ver?" · v"+it.ver:"");
+    txt.appendChild(b);txt.appendChild(sm);
+    a.appendChild(mark);a.appendChild(txt);
+    a.addEventListener("click",function(e){
+      e.preventDefault();dlg.close();
+      if(it.slug){location.hash="#/"+it.slug;return;}
+      goHash("#"+it.id);
+      try{history.pushState(null,"","#"+it.id);}catch(err){}
+      var dest=document.getElementById(it.id);
+      dest.scrollIntoView({behavior:RM?"auto":"smooth",block:"center"});
+      var f=dest.querySelector(".row-pick,.go");
+      if(f){try{f.focus({preventScroll:true});}catch(err){f.focus();}}
+    });
+    a.addEventListener("pointermove",function(){markSel(i);});
+    resBox.appendChild(a);
+  });
+  markSel(0);
+}
+function markSel(n){
+  var links=resBox.querySelectorAll("a");
+  if(!links.length)return;
+  sel=(n+links.length)%links.length;
+  links.forEach(function(a,i){
+    a.classList.toggle("sel",i===sel);
+    a.setAttribute("aria-selected",i===sel?"true":"false");
+  });
+  qInput.setAttribute("aria-activedescendant",links[sel].id);
+  links[sel].scrollIntoView({block:"nearest"});
+}
+function openSearch(){
+  if(dlg.open)return;
+  qInput.value="";renderResults();
+  if(dlg.showModal)dlg.showModal();else dlg.setAttribute("open","");
+  qInput.focus();
+}
+document.getElementById("searchOpen").addEventListener("click",openSearch);
+document.getElementById("navSearch").addEventListener("click",openSearch);
+qInput.addEventListener("input",renderResults);
+qInput.addEventListener("keydown",function(e){
+  if(e.key==="ArrowDown"||e.key==="ArrowUp"){
+    e.preventDefault();markSel(sel+(e.key==="ArrowDown"?1:-1));
+  }else if(e.key==="Enter"){
+    e.preventDefault();
+    var a=resBox.querySelector("a.sel")||resBox.querySelector("a");
+    if(a)a.click();
+  }
+});
+dlg.addEventListener("click",function(e){if(e.target===dlg)dlg.close();});
+document.addEventListener("keydown",function(e){
+  var tag=(document.activeElement&&document.activeElement.tagName)||"";
+  if(dlg.open)return;
+  if(e.key==="/"&&tag!=="INPUT"&&tag!=="TEXTAREA"&&!e.metaKey&&!e.ctrlKey&&!e.altKey){
+    e.preventDefault();openSearch();
+  }else if((e.key==="k"||e.key==="K")&&(e.metaKey||e.ctrlKey)){
+    e.preventDefault();openSearch();
+  }
+});
+
+/* live versions: each app/mod row is linked to its GitHub repo
+   (data-repo). After load, in idle time, the latest release tag is
+   fetched from the public GitHub API (no token) and the row, the
+   showcase, search and the JSON-LD are updated in place, so a new
+   release shows up on its own. The version printed in the HTML is
+   the fallback: offline, rate-limited or no-JS visitors still see a
+   correct page. Results cache for an hour (public data only) so
+   repeat visits stay instant and well under GitHub's rate limit;
+   a rate-limit reply also backs off for that hour. */
+(function(){
+  var KEY="ik4w4:versions:v1",TTL=60*60*1000;
+  var targets=rows.map(function(row){
+    return{el:row,repo:row.getAttribute("data-repo"),name:row.getAttribute("data-name")};
+  });
+  var hermes=document.getElementById("app-hermes");
+  if(hermes)targets.push({el:hermes,repo:hermes.getAttribute("data-repo"),
+    name:hermes.getAttribute("data-name")});
+  targets=targets.filter(function(t){return t.repo;});
+  if(!targets.length)return;
+
+  var ld=document.querySelector('script[type="application/ld+json"]'),ldData=null;
+  try{ldData=JSON.parse(ld.textContent);}catch(e){}
+  function updateLd(name,ver){
+    if(!ldData||!ldData["@graph"])return;
+    ldData["@graph"].forEach(function(node){
+      (node.itemListElement||[]).forEach(function(it){
+        if(it.name===name)it.softwareVersion=ver;
+      });
+    });
+    ld.textContent=JSON.stringify(ldData);
+  }
+  function clean(tag){
+    var m=/^v?(\d+\.\d+\.\d+(?:[-+][0-9A-Za-z.-]+)?)$/.exec(String(tag||"").trim());
+    return m?m[1]:null;
+  }
+  function apply(repo,ver){
+    if(!ver)return;
+    targets.forEach(function(t){
+      if(t.repo!==repo)return;
+      var old=t.el.getAttribute("data-ver");
+      if(old===ver)return;
+      t.el.setAttribute("data-ver",ver);
+      var ds=t.el.getAttribute("data-search")||"";
+      if(old&&ds.indexOf(old)>-1)
+        t.el.setAttribute("data-search",ds.replace(old,ver));
+      var slot=t.el.querySelector(".row-ver,.ver");
+      if(slot)slot.textContent=
+        (slot.classList.contains("row-ver")?"v":"")+ver;
+      if(current===t.el)document.getElementById("showVer").textContent=ver;
+      var pv=document.querySelector('[data-page-repo="'+repo+'"]');
+      if(pv)pv.textContent=ver;
+      items.forEach(function(it){
+        if(it.id===t.el.id){
+          it.ver=ver;
+          it.hay=((t.el.getAttribute("data-search")||"")+" v"+ver).toLowerCase();
+        }
+      });
+      updateLd(t.name,ver);
+    });
+  }
+
+  var cached={},cacheAt=0;
+  try{
+    var raw=localStorage.getItem(KEY),parsed=raw&&JSON.parse(raw);
+    if(parsed&&parsed.v&&typeof parsed.v==="object"){
+      cached=parsed.v;cacheAt=parsed.t||0;
+      targets.forEach(function(t){apply(t.repo,clean(cached[t.repo]));});
+    }
+  }catch(e){}
+  if(Date.now()-cacheAt<TTL)return; /* fresh cache: no requests at all */
+  if(!window.fetch)return;
+
+  function refresh(){
+    var ctrl=("AbortController" in window)?new AbortController():null;
+    var timer=ctrl?setTimeout(function(){ctrl.abort();},8000):0;
+    var found={},ok=0,limited=false,pending=targets.length;
+    function done(){
+      if(--pending>0)return;
+      clearTimeout(timer);
+      if(!ok&&!limited)return; /* offline: keep fallback, retry next visit */
+      targets.forEach(function(t){
+        if(!found[t.repo]&&cached[t.repo])found[t.repo]=cached[t.repo];
+      });
+      try{localStorage.setItem(KEY,JSON.stringify({t:Date.now(),v:found}));}
+      catch(e){}
+    }
+    targets.forEach(function(t){
+      fetch("https://api.github.com/repos/iK4w4/"+t.repo+"/releases/latest",{
+        headers:{Accept:"application/vnd.github+json"},
+        signal:ctrl?ctrl.signal:undefined
+      }).then(function(res){
+        if(res.status===403||res.status===429){limited=true;return null;}
+        return res.ok?res.json():null;
+      }).then(function(data){
+        var ver=data&&!data.draft&&!data.prerelease?clean(data.tag_name):null;
+        if(ver){ok++;found[t.repo]=ver;apply(t.repo,ver);}
+      }).then(done,done);
+    });
+  }
+  function idle(){
+    if(window.requestIdleCallback)requestIdleCallback(refresh,{timeout:3000});
+    else setTimeout(refresh,1200);
+  }
+  if(document.readyState==="complete")idle();
+  else addEventListener("load",idle);
+})();
+
+/* nav pill + scrollspy: pill = exact link box, slides, fades in first time */
+var pill=document.getElementById("navPill"),activeLink=null,pillOn=false,spyLock=0,pillBox=null;
+function lockSpy(){spyLock=Date.now()+1000;setTimeout(recomputeActive,1050);}
+function recomputeActive(){
+  if(Date.now()<spyLock)return;
+  if(scrollY<120){setActive(null);return;}
+  if(maxScroll>0&&scrollY>=maxScroll-4){
+    setActive(nav.querySelector('[data-sec="follow"]'));return;
+  }
+  var y=innerHeight*.42,found=null;
+  ["apps","modpacks","videos","follow"].forEach(function(id){
+    var r=document.getElementById(id).getBoundingClientRect();
+    if(r.top<=y&&r.bottom>y)found=id;
+  });
+  if(found)setActive(nav.querySelector('[data-sec="'+found+'"]'));
+}
+function movePill(link,instant){
+  if(!link){pill.style.opacity="0";pillOn=false;pillBox=null;return;}
+  var box={x:link.offsetLeft,y:link.offsetTop,
+    sx:link.offsetWidth/100,sy:link.offsetHeight/40};
+  var tf="translate("+box.x+"px,"+box.y+"px) scale("+box.sx+","+box.sy+")";
+  if(instant||!pillOn||RM){
+    if(pill.getAnimations)pill.getAnimations().forEach(function(a){a.cancel();});
+    pill.style.transition="none";pill.style.transform=tf;
+    void pill.offsetWidth;pill.style.transition="";
+  }else{
+    pill.style.transform=tf;
+  }
+  pillBox=box;
+  pill.style.opacity="1";pillOn=true;
+}
+function setActive(link){
+  if(activeLink===link)return;
+  if(activeLink)activeLink.removeAttribute("aria-current");
+  activeLink=link;
+  if(activeLink)activeLink.setAttribute("aria-current","true");
+  movePill(activeLink);
+}
+if("IntersectionObserver" in window){
+  var spy=new IntersectionObserver(function(es){
+    if(Date.now()<spyLock)return;
+    es.forEach(function(e){
+      if(e.isIntersecting)setActive(nav.querySelector('[data-sec="'+e.target.id+'"]'));
+    });
+  },{rootMargin:"-38% 0px -55% 0px"});
+  ["apps","modpacks","videos","follow"].forEach(function(id){
+    var s=document.getElementById(id);if(s)spy.observe(s);
+  });
+}
+nav.querySelectorAll("a[data-sec]").forEach(function(a){
+  a.addEventListener("click",function(){setActive(a);lockSpy();});
+});
+nav.querySelector(".brand").addEventListener("click",function(){setActive(null);lockSpy();});
+
+/* one rAF-throttled scroll handler: nav shadow, spy edges */
+var maxScroll=0,tick=false,wasScrolled=null;
+function measure(){maxScroll=document.documentElement.scrollHeight-innerHeight;}
+function onScroll(){
+  tick=false;
+  var sc=scrollY>8;
+  if(sc!==wasScrolled){wasScrolled=sc;nav.classList.toggle("scrolled",sc);}
+  if(Date.now()<spyLock)return;
+  if(scrollY<120)setActive(null);
+  else if(maxScroll>0&&scrollY>=maxScroll-4)setActive(nav.querySelector('[data-sec="follow"]'));
+}
+addEventListener("scroll",function(){
+  if(!tick){tick=true;requestAnimationFrame(onScroll);}
+},{passive:true});
+
+var resizeTick=false;
+addEventListener("resize",function(){
+  if(resizeTick)return;resizeTick=true;
+  requestAnimationFrame(function(){
+    resizeTick=false;measure();onScroll();movePill(activeLink,true);
+  });
+},{passive:true});
+addEventListener("pageshow",function(e){
+  if(e.persisted){measure();onScroll();movePill(activeLink,true);}
+});
+addEventListener("load",function(){measure();onScroll();movePill(activeLink,true);});
+
+measure();onScroll();
+if(window.ResizeObserver){
+  var measureQueued=false;
+  new ResizeObserver(function(){
+    if(measureQueued)return;measureQueued=true;
+    requestAnimationFrame(function(){measureQueued=false;measure();});
+  }).observe(document.body);
+}
+if(location.hash){
+  var fromHash=nav.querySelector('[data-sec="'+location.hash.slice(1)+'"]');
+  if(fromHash)setActive(fromHash);
+}
+
+/* glossy sheen: a soft light pool follows the cursor over panels.
+   Fine pointers only, rAF-throttled, custom properties only. */
+if(FINE&&!RM){
+  var glossSel="nav .wrap,.shelf,.principles,.search-open,.app-row,"+
+    ".showcase,.card,.panel,.link-card";
+  var glossRaf=0,glossEvent=null;
+  function glossApply(){
+    glossRaf=0;
+    var e=glossEvent;if(!e||!e.target.closest)return;
+    var t=e.target.closest(glossSel);
+    if(!t)return;
+    var r=t.getBoundingClientRect();
+    if(r.width&&r.height){
+      t.style.setProperty("--mx",((e.clientX-r.left)/r.width*100).toFixed(1)+"%");
+      t.style.setProperty("--my",((e.clientY-r.top)/r.height*100).toFixed(1)+"%");
+    }
+  }
+  document.addEventListener("pointermove",function(e){
+    if(e.pointerType!=="mouse")return;
+    glossEvent=e;
+    if(!glossRaf)glossRaf=requestAnimationFrame(glossApply);
+  },{passive:true});
+}
+
+/* Dot field — remastered: calmer, cleaner, deeper.
+   Three depth layers (far = tiny, sharp, slow; near = larger, soft
+   halo, a touch more parallax) on a jittered grid, so coverage is
+   even with no clumps and no empty corners. Each dot drifts slowly
+   and floats on its own gentle sway; twinkle is one smooth sine, so
+   the field breathes instead of sparkling. A few huge, faint colour
+   pools drift behind everything — that is what the glossy panels
+   soften. The pointer is a soft light: dots near it brighten and
+   grow a little and ease a few px away, with a faint glow under the
+   cursor. Click / tap sends one quiet ripple ring through the field.
+   Scrolling shifts the layers a touch; nothing lags or springs.
+   Fast: pre-rendered sprites + drawImage in a single pass, one
+   canvas, DPR capped, and a governor that steps quality down only
+   if the device actually struggles. Paused off-tab and behind the
+   search dialog; reduced motion / data saver get one still frame;
+   theme and resize keep the same dots, never a reshuffle. Alphas
+   stay low and a CSS vignette calms the edges, so text over the
+   field stays readable. */
+(function(){
+  var cv=document.getElementById("dots");
+  if(!cv||!cv.getContext)return;
+  var ctx=cv.getContext("2d",{alpha:true,desynchronized:true});
+  if(!ctx)return;
+  document.documentElement.classList.add("dots-live");
+  var darkQ=matchMedia("(prefers-color-scheme: dark)");
+  var rmq=matchMedia("(prefers-reduced-motion: reduce)");
+  var saveData=!!(navigator.connection&&navigator.connection.saveData);
+  var TAU=Math.PI*2;
+  /* layer: core radius, drift px/s, scroll parallax, share of field */
+  var LAYERS=[
+    {r:.8,drift:2.2,par:.014,share:.5},
+    {r:1.28,drift:4.2,par:.04,share:.34},
+    {r:1.95,drift:7,par:.075,share:.16}
+  ];
+  var W=0,H=0,dots=[],orbs=[],sprites=[],spritesSharp=[],orbSprites=[],glowSprite=null;
+  var alphas=[],orbAlpha=1,lineRGB="192,132,252";
+  var raf=0,running=false,last=0,lastRaw=0,lastDraw=0,born=performance.now();
+  var mx=-9999,my=-9999,tx=-9999,ty=-9999,pAlpha=0;
+  var camX=0,camY=0,ripples=[];
+  var quality=(navigator.hardwareConcurrency&&navigator.hardwareConcurrency<=4)?1:2;
+  var frameEMA=16,frameCount=0,slowStreak=0,skipFrame=false;
+
+  /* one sprite, smooth falloff: solid core, long soft halo */
+  function sprite(rgb,core,halo){
+    var c=document.createElement("canvas");c.width=c.height=64;
+    var g=c.getContext("2d");
+    var gr=g.createRadialGradient(32,32,0,32,32,32);
+    gr.addColorStop(0,"rgba("+rgb+",1)");
+    gr.addColorStop(core,"rgba("+rgb+",.92)");
+    gr.addColorStop(core+(1-core)*.32,"rgba("+rgb+","+(.3*halo)+")");
+    gr.addColorStop(core+(1-core)*.68,"rgba("+rgb+","+(.09*halo)+")");
+    gr.addColorStop(1,"rgba("+rgb+",0)");
+    g.fillStyle=gr;g.fillRect(0,0,64,64);
+    return c;
+  }
+  function setSprites(){
+    var dark=effectiveDark();
+    /* mostly violet, a little magenta and indigo for depth */
+    var tints=dark?["196,141,252","168,85,247","232,121,249","129,140,248"]
+                  :["124,58,237","147,51,234","192,38,211","79,70,229"];
+    var halo=dark?1:.5;
+    sprites=tints.map(function(rgb){return sprite(rgb,.16,halo);});
+    spritesSharp=tints.map(function(rgb){return sprite(rgb,.3,halo*.55);});
+    orbSprites=tints.map(function(rgb){return sprite(rgb,.02,1.5);});
+    glowSprite=sprite(dark?"168,85,247":"147,51,234",.02,1.2);
+    alphas=dark?[.3,.5,.78]:[.18,.3,.44];
+    orbAlpha=dark?.85:.45;
+    lineRGB=dark?"196,141,252":"124,58,237";
+  }
+  function pickLayer(){
+    var p=Math.random(),acc=0;
+    for(var i=0;i<LAYERS.length;i++){acc+=LAYERS[i].share;if(p<acc)return i;}
+    return 0;
+  }
+  function build(keep){
+    var oldW=W,oldH=H;
+    var dpr=Math.min(window.devicePixelRatio||1,quality===2?1.25:(quality===1?1.1:1));
+    W=innerWidth;H=innerHeight;
+    var px=W*H*dpr*dpr;
+    if(px>3600000)dpr*=Math.sqrt(3600000/px);
+    cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+    setSprites();
+    if(keep&&dots.length&&oldW){
+      var ratio=(W*H)/(oldW*oldH);
+      if(ratio>.45&&ratio<2.2){
+        dots.forEach(function(d){d.x*=W/oldW;d.y*=H/oldH;});
+        orbs.forEach(function(o){o.x*=W/oldW;o.y*=H/oldH;});
+        return;
+      }
+    }
+    /* calm density: ~1 dot per 3600px², capped for big screens */
+    var target=Math.max(140,Math.min(420,Math.round(W*H/3600)));
+    var cell=Math.sqrt(W*H/target);
+    var cols=Math.ceil(W/cell),rows=Math.ceil(H/cell);
+    dots=[];
+    for(var row=0;row<rows;row++)for(var col=0;col<cols;col++){
+      var layer=pickLayer(),tint=Math.random();
+      var ang=Math.random()*TAU,sp=LAYERS[layer].drift*(.55+Math.random()*.7);
+      dots.push({
+        x:(col+.5)*cell+(Math.random()-.5)*cell*.92,
+        y:(row+.5)*cell+(Math.random()-.5)*cell*.92,
+        layer:layer,depth:layer/2,
+        r:LAYERS[layer].r*(.85+Math.random()*.35),
+        aMul:.75+Math.random()*.45,
+        spr:tint<.68?0:(tint<.88?1:(tint<.95?2:3)),
+        vx:Math.cos(ang)*sp,vy:Math.sin(ang)*sp-LAYERS[layer].drift*.18,
+        ph:Math.random()*TAU,
+        tw:TAU/(3400+Math.random()*3800),
+        sway:2.5+layer*2.2+Math.random()*2,
+        swayF:TAU/(9000+Math.random()*9000),
+        ox:0,oy:0,delay:Math.random()*.3
+      });
+    }
+    /* colour pools: few, huge, faint, very slow */
+    var orbCount=Math.max(6,Math.min(10,Math.round(W*H/220000)));
+    orbs=[];
+    for(var oi=0;oi<orbCount;oi++){
+      var oa=Math.random()*TAU,os=2+Math.random()*4;
+      orbs.push({x:Math.random()*W,y:Math.random()*H,
+        r:110+Math.random()*170,spr:Math.floor(Math.random()*4),
+        a:.04+Math.random()*.05,vx:Math.cos(oa)*os,vy:Math.sin(oa)*os-1.2,
+        ph:Math.random()*TAU,depth:Math.random()});
+    }
+  }
+  function draw(t,dt){
+    ctx.clearRect(0,0,W,H);
+    var sy=scrollY||0;
+    /* pointer: smoothed position, soft fade in and out */
+    var ease=dt>0?1-Math.exp(-dt*9):1;
+    if(tx>-9000){
+      if(mx<-9000){mx=tx;my=ty;}
+      mx+=(tx-mx)*ease;my+=(ty-my)*ease;
+      pAlpha+=(1-pAlpha)*(dt>0?1-Math.exp(-dt*6):1);
+    }else{
+      pAlpha+=(0-pAlpha)*(dt>0?1-Math.exp(-dt*4):1);
+    }
+    var camEase=dt>0?1-Math.exp(-dt*2.2):1;
+    var camTX=(mx>-9000&&W)?(mx/W-.5)*2:0,camTY=(my>-9000&&H)?(my/H-.5)*2:0;
+    camX+=(camTX*pAlpha-camX)*camEase;
+    camY+=(camTY*pAlpha-camY)*camEase;
+    var intro=Math.min(1,(performance.now()-born)/1100);
+    var R=Math.max(120,Math.min(180,Math.min(W,H)*.23)),R2=R*R;
+    var span=H+48,wide=W+48;
+    /* colour pools behind everything */
+    for(var ob=0;ob<orbs.length;ob++){
+      var o=orbs[ob];
+      if(dt>0){
+        o.x+=o.vx*dt;o.y+=o.vy*dt;
+        var m=o.r*.7;
+        if(o.x<-m)o.x+=W+2*m;else if(o.x>W+m)o.x-=W+2*m;
+        if(o.y<-m)o.y+=H+2*m;else if(o.y>H+m)o.y-=H+2*m;
+      }
+      var pulse=.8+.2*Math.sin(t*.00018+o.ph);
+      var osize=o.r*2;
+      ctx.globalAlpha=o.a*orbAlpha*pulse*intro;
+      ctx.drawImage(orbSprites[o.spr],
+        o.x-camX*(3+o.depth*7)-osize/2,
+        o.y-camY*(2+o.depth*5)-osize/2,osize,osize);
+    }
+    /* faint light under the cursor */
+    if(pAlpha>.01&&glowSprite){
+      var gs=R*2.1;
+      ctx.globalAlpha=.1*pAlpha*intro;
+      ctx.drawImage(glowSprite,mx-gs/2,my-gs/2,gs,gs);
+    }
+    /* dots: drift, float, twinkle, pointer light, ripple — one pass */
+    for(var i=0;i<dots.length;i++){
+      var d=dots[i],L=LAYERS[d.layer];
+      if(dt>0){
+        d.x+=d.vx*dt;d.y+=d.vy*dt;
+        if(d.x<-24)d.x+=wide;else if(d.x>W+24)d.x-=wide;
+        if(d.y<-24)d.y+=span;else if(d.y>H+24)d.y-=span;
+      }
+      var yy=((d.y-sy*L.par+24)%span+span)%span-24;
+      var px=d.x+Math.sin(t*d.swayF+d.ph)*d.sway-camX*(1.5+d.layer*3.5);
+      var py=yy+Math.cos(t*d.swayF*.82+d.ph*1.31)*d.sway*.7-camY*(1+d.layer*2.5);
+      var twk=.5+.5*Math.sin(t*d.tw+d.ph);
+      var a=alphas[d.layer]*d.aMul*(.58+.42*twk);
+      a*=1-Math.max(0,py)/H*.14;
+      var size=d.r*(.92+.16*twk);
+      var inn=Math.max(0,Math.min(1,intro*1.4-d.delay));
+      a*=.35+.65*(inn*inn*(3-2*inn));
+      /* pointer light: brighten, grow slightly, ease a few px away */
+      var tox=0,toy=0,dx=px-mx,dy=py-my,dist2=dx*dx+dy*dy;
+      if(dist2<R2&&pAlpha>.01){
+        var dist=Math.sqrt(dist2)||1;
+        var u=1-dist/R,f=u*u*(3-2*u)*pAlpha;
+        a=Math.min(1,a+f*.42);
+        size*=1+f*.45;
+        var push=f*(3+d.depth*6);
+        tox=dx/dist*push;toy=dy/dist*push;
+      }
+      /* ripple band from click / tap: brighten only, no kick */
+      for(var k=ripples.length-1;k>=0;k--){
+        var rp=ripples[k],age=(t-rp.t0)/1000;
+        if(age>1.2){ripples.splice(k,1);continue;}
+        var rdx=px-rp.x,rdy=py-rp.y,rd=Math.sqrt(rdx*rdx+rdy*rdy)||1;
+        var band=rd-age*420;
+        var rf=Math.exp(-(band*band)/3600)*(1-age/1.2);
+        if(rf>.02){a=Math.min(1,a+rf*.45);size*=1+rf*.5;}
+      }
+      /* eased offset toward the push target, settles on its own */
+      if(dt>0){
+        var k2=1-Math.exp(-dt*7);
+        d.ox+=(tox-d.ox)*k2;d.oy+=(toy-d.oy)*k2;
+        if(!tox&&!toy&&Math.abs(d.ox)<.02&&Math.abs(d.oy)<.02)d.ox=d.oy=0;
+      }
+      if(a<=.004)continue;
+      var drawSize=size*(d.layer>=1?7:5);
+      ctx.globalAlpha=Math.min(1,a);
+      ctx.drawImage((d.layer>=1?sprites:spritesSharp)[d.spr],
+        px+d.ox-drawSize/2,py+d.oy-drawSize/2,drawSize,drawSize);
+    }
+    /* ripple rings */
+    for(var r2=0;r2<ripples.length;r2++){
+      var rp2=ripples[r2],age2=(t-rp2.t0)/1000;
+      if(age2>1.2)continue;
+      ctx.globalAlpha=(1-age2/1.2)*.13;
+      ctx.strokeStyle="rgb("+lineRGB+")";ctx.lineWidth=1.5;
+      ctx.beginPath();ctx.arc(rp2.x,rp2.y,age2*420,0,TAU);ctx.stroke();
+    }
+    ctx.globalAlpha=1;
+  }
+  function frame(t){
+    if(!running)return;
+    raf=requestAnimationFrame(frame);
+    var raw=lastRaw?t-lastRaw:16.7;lastRaw=t;
+    if(raw>0&&raw<100)frameEMA=frameEMA*.94+raw*.06;
+    /* governor: step down only on sustained struggle */
+    if(++frameCount>=90){
+      frameCount=0;
+      if(frameEMA>19.5&&quality>0){
+        if(++slowStreak>=2){quality--;slowStreak=0;build(true);}
+      }else slowStreak=0;
+    }
+    if(t-lastDraw<8)return; /* cap ~120fps on high-refresh screens */
+    if(quality===0){skipFrame=!skipFrame;if(skipFrame)return;}
+    lastDraw=t;
+    var dt=Math.min(.033,Math.max(0,(t-last)/1000)||.016);
+    last=t;draw(t,dt);
+  }
+  function still(){pAlpha=0;ripples.length=0;born=performance.now()-2000;build(true);draw(performance.now(),0);}
+  function start(){
+    if(running||RM||saveData||document.hidden)return;
+    var dlg=document.getElementById("searchDlg");
+    if(dlg&&dlg.open)return;
+    running=true;last=performance.now();lastRaw=0;lastDraw=0;raf=requestAnimationFrame(frame);
+  }
+  function stop(){running=false;cancelAnimationFrame(raf);}
+
+  build();draw(performance.now(),0);
+  if(!RM&&!saveData)requestAnimationFrame(function(){requestAnimationFrame(start);});
+  document.addEventListener("visibilitychange",function(){
+    if(document.hidden)stop();else start();
+  });
+  /* no point animating (or repainting the blur) behind the search dialog */
+  var dlgEl=document.getElementById("searchDlg");
+  if(dlgEl&&window.MutationObserver){
+    new MutationObserver(function(){
+      if(dlgEl.open)stop();else start();
+    }).observe(dlgEl,{attributes:true,attributeFilter:["open"]});
+  }
+  if(rmq.addEventListener)rmq.addEventListener("change",function(e){
+    RM=e.matches;document.documentElement.classList.toggle("rm",RM);
+    if(RM){stop();still();
+      revealEls.forEach(function(el){el.classList.add("in");});
+    }else{born=performance.now();start();}
+  });
+  function retheme(){setSprites();if(!running)still();}
+  if(darkQ.addEventListener)darkQ.addEventListener("change",function(){
+    if(!document.documentElement.getAttribute("data-theme"))retheme();
+    syncThemeBtn();
+  });
+  document.addEventListener("themechange",retheme);
+  var rz=0;
+  addEventListener("resize",function(){
+    clearTimeout(rz);
+    rz=setTimeout(function(){if(running)build(true);else still();},150);
+  },{passive:true});
+  if(FINE){
+    addEventListener("pointermove",function(e){tx=e.clientX;ty=e.clientY;},{passive:true});
+    document.documentElement.addEventListener("pointerleave",function(){tx=-9999;ty=-9999;});
+    addEventListener("blur",function(){tx=-9999;ty=-9999;});
+  }
+  if(!RM&&!saveData){
+    addEventListener("pointerdown",function(e){
+      if(ripples.length>=2)ripples.shift();
+      ripples.push({x:e.clientX,y:e.clientY,t0:performance.now()});
+      start();
+    },{passive:true});
+  }
+})();
+
+document.getElementById("yr").textContent=new Date().getFullYear();
+</script>
+<script>if(!location.hash)history.replaceState(null,"","#/airo");dispatchEvent(new HashChangeEvent("hashchange"));</script></body>
+</html>

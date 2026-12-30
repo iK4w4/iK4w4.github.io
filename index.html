@@ -2543,16 +2543,17 @@ img{content-visibility:auto}
 .footer-bottom{justify-content:center;text-align:center}
 @media(max-width:640px){.footer-top{align-items:center}.footer-links{justify-content:center}}
 
-/* Theme switch: one compositor crossfade does the smoothing. Per-element
-   transitions are suppressed during the flip so ~500 color/shadow transitions
-   do not repaint the whole page under the snapshot (lag + iPhone heat). */
+/* Theme switch: circle reveal from the toggle, clipped on the view-transition
+   snapshot (compositor work, no page repaint). Per-element transitions are
+   suppressed during the flip so ~500 color/shadow transitions do not repaint
+   the whole page under the snapshot (lag + iPhone heat). */
 html.theme-switching body,html.theme-switching a,html.theme-switching button,html.theme-switching .chip,html.theme-switching .badge,html.theme-switching .glass,html.theme-switching .glass-strong,html.theme-switching .app-card,html.theme-switching .pack-card,html.theme-switching .follow-card,html.theme-switching .principle-card,html.theme-switching .detail-block,html.theme-switching .spec-card,html.theme-switching .hero-stage,html.theme-switching .detail-hero,html.theme-switching .hermes-banner,html.theme-switching .video-theater,html.theme-switching .footer-inner,html.theme-switching .header-shell,html.theme-switching .bg-stack,html.theme-switching .bg-nebula,html.theme-switching .bg-aurora,html.theme-switching .bg-starfield,html.theme-switching .hero-metrics,html.theme-switching .marquee,html.theme-switching .filter-bar,html.theme-switching .eyebrow-badge,html.theme-switching .marquee-item,html.theme-switching .follow-arrow,html.theme-switching .principle-card::before,html.theme-switching .card-shine::before{transition:none!important}
 html.theme-switching .nebula-orb,html.theme-switching .aurora-ribbon,html.theme-switching .marquee-track,html.theme-switching .wave-bar,html.theme-switching .text-gradient-animated{animation-play-state:paused!important}
 html.theme-switching .theme-icon{transition:transform 320ms var(--ease-spring),opacity 220ms var(--ease-out)!important}
-@keyframes themeFadeOut{to{opacity:0}}
-@keyframes themeFadeIn{from{opacity:0}}
-html.theme-vt::view-transition-old(root){animation:themeFadeOut 240ms var(--ease-out) both;z-index:1}
-html.theme-vt::view-transition-new(root){animation:themeFadeIn 280ms var(--ease-out) both;z-index:2}
+@keyframes themeCircle{from{clip-path:circle(0px at var(--theme-x,50%) var(--theme-y,50%))}to{clip-path:circle(var(--theme-r,150vmax) at var(--theme-x,50%) var(--theme-y,50%))}}
+html.theme-vt::view-transition-old(root){animation:none;z-index:1}
+html.theme-vt::view-transition-new(root){animation:themeCircle 440ms cubic-bezier(.22,1,.36,1) both;z-index:2}
+@media (max-width:767px),(pointer:coarse){html.theme-vt::view-transition-new(root){animation-duration:400ms}}
 </style>
 </head>
 <body>
@@ -3182,21 +3183,39 @@ const IK = (() => {
     },
     switching: false,
     switchSeq: 0,
-    toggle: () => {
+    toggle: (origin) => {
       /* target tracks the pending flip: data-theme only changes inside the
          view-transition callback, so rapid taps would read a stale theme. */
       const next = (Theme.target || Theme.get()) === 'dark' ? 'light' : 'dark';
       Theme.target = next;
       const root = document.documentElement;
       const seq = ++Theme.switchSeq;
-      /* Suppress-class + theme flip in the same frame = one style recalc.
-         Adding the class in its own frame costs a second full-page recalc. */
-      const apply = () => { root.classList.add('theme-switching', 'theme-vt'); Theme.set(next, true); };
+      /* Circle grows from the tapped toggle (header or mobile menu);
+         keyboard toggle falls back to the header button. */
+      const btn = origin && origin.getBoundingClientRect ? origin : document.getElementById('theme-toggle');
+      const r = btn ? btn.getBoundingClientRect() : null;
+      const hasOrigin = !!(r && r.width > 0 && r.height > 0);
+      const x = hasOrigin ? r.left + r.width / 2 : innerWidth - 60;
+      const y = hasOrigin ? r.top + r.height / 2 : 60;
+      const end = Math.ceil(Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y))) + 2;
+      /* Suppress-class + circle vars + theme flip in the same frame = one
+         style recalc. Adding the class in its own frame costs a second
+         full-page recalc, and WAAPI after vt.ready would start a frame late. */
+      const apply = () => {
+        root.style.setProperty('--theme-x', `${x}px`);
+        root.style.setProperty('--theme-y', `${y}px`);
+        root.style.setProperty('--theme-r', `${end}px`);
+        root.classList.add('theme-switching', 'theme-vt');
+        Theme.set(next, true);
+      };
       const scheduleClean = () => {
         const clean = () => {
           if (seq !== Theme.switchSeq) return;
           if (Theme.switching) { scheduleClean(); return; }
           root.classList.remove('theme-switching', 'theme-vt');
+          root.style.removeProperty('--theme-x');
+          root.style.removeProperty('--theme-y');
+          root.style.removeProperty('--theme-r');
         };
         if (window.requestIdleCallback) requestIdleCallback(clean, { timeout: 600 });
         else setTimeout(clean, 450);
@@ -3456,8 +3475,8 @@ const IK = (() => {
   [...desktopLinks, ...mobileLinks].forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); setMobileOpen(false); scrollToSection(a.dataset.target); }));
   document.getElementById('search-trigger').addEventListener('click', openSearch);
   document.getElementById('mobile-search-btn').addEventListener('click', openSearch);
-  document.getElementById('theme-toggle').addEventListener('click', () => IK.Theme.toggle());
-  document.getElementById('mobile-theme-btn').addEventListener('click', () => IK.Theme.toggle());
+  document.getElementById('theme-toggle').addEventListener('click', (e) => IK.Theme.toggle(e.currentTarget));
+  document.getElementById('mobile-theme-btn').addEventListener('click', (e) => IK.Theme.toggle(e.currentTarget));
   menuToggle.addEventListener('click', () => setMobileOpen(!mobileOpen));
   backdrop.addEventListener('click', () => setMobileOpen(false));
   window.addEventListener('keydown', (e) => { if (e.key === 'Escape' && mobileOpen) setMobileOpen(false); });

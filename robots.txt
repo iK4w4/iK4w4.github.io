@@ -1,4 +1,3 @@
 User-agent: *
 Allow: /
-
 Sitemap: https://ik4w4.github.io/sitemap.xml

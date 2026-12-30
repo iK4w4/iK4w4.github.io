@@ -786,7 +786,7 @@ ul, ol { padding: 0; list-style: none; }
   background: linear-gradient(90deg, transparent, var(--skeleton-shine), transparent);
   animation: skeletonShimmer 1.4s linear infinite;
 }
-.skeleton-fade::after { opacity: 0; transition: opacity 280ms ease; }
+.skeleton-fade::after { opacity: 0; transition: opacity 280ms ease; animation: none; }
 .img-decode { opacity: 0; transition: opacity 320ms ease-out; }
 .img-decode.is-loaded { opacity: 1; }
 
@@ -2501,6 +2501,27 @@ html.ink-vt::view-transition-old(root),html.ink-vt::view-transition-new(root){an
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 html{scroll-behavior:smooth}
 img{content-visibility:auto}
+
+/* Perf: keep look, stop constant repaint (iPhone heat fix) */
+.hero-stage-progress-fill{transition:transform 120ms linear}
+.perf-off,.perf-off::after,.perf-off::before,.perf-off *,html.perf-hidden *,html.perf-hidden *::before,html.perf-hidden *::after{animation-play-state:paused!important}
+@media (min-width:768px){
+ .glass,.app-card,.pack-card,.follow-card,.principle-card,.detail-block,.spec-card,.hero-stage,.detail-hero,.hermes-banner,.video-theater,.footer-inner{backdrop-filter:blur(12px) saturate(140%);-webkit-backdrop-filter:blur(12px) saturate(140%)}
+ .aurora-ribbon{mix-blend-mode:normal}
+ .cursor-glow{filter:none}
+}
+@media (max-width:767px),(pointer:coarse){
+ :root{--surface:rgba(16,20,36,.82);--header-bg:rgba(10,12,22,.88)}
+ [data-theme="light"]{--surface:rgba(255,255,255,.88);--header-bg:rgba(255,255,255,.90)}
+ .nebula-orb,.aurora-ribbon,.text-gradient-animated{animation:none!important;will-change:auto}
+ .aurora-ribbon{mix-blend-mode:normal;filter:blur(36px)}
+ .nebula-orb{filter:blur(44px)}
+ .bg-hero-beam{filter:blur(24px)}
+ .glass,.glass-strong,.btn-secondary,.eyebrow-badge,.hero-metrics,.hero-stage,.marquee,.filter-bar,.app-card,.principle-card,.principles-grid,.hermes-banner,.pack-card,.video-theater,.follow-card,.footer-inner,.detail-hero,.spec-card,.detail-block,.gallery-expand-chip,.gallery-nav-btn,.lb-arrow{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+ .header-shell{backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+ .wave-bar{will-change:auto}
+ .marquee-track{will-change:auto}
+}
 </style>
 </head>
 <body>
@@ -3194,7 +3215,7 @@ const IK = (() => {
     const LIGHT_TINTS = ['109,40,217', '2,132,199', '71,85,105'];
 
     const build = () => {
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      dpr = isSmall() ? 1 : Math.min(window.devicePixelRatio || 1, 1.25);
       w = window.innerWidth;
       h = window.innerHeight;
       canvas.width = Math.max(1, Math.floor(w * dpr));
@@ -3244,21 +3265,22 @@ const IK = (() => {
       }
     };
 
+    let lastDraw = 0;
     const loop = (now) => {
-      if (document.hidden || isReduced()) { raf = 0; return; }
-      draw(now);
+      if (document.hidden || isReduced() || isSmall()) { raf = 0; return; }
+      if (now - lastDraw >= 33) { lastDraw = now; draw(now); }
       raf = window.requestAnimationFrame(loop);
     };
 
     const start = () => {
-      if (isReduced()) { draw(0); return; }
+      if (isReduced() || isSmall()) { draw(0); return; }
       if (!raf && !document.hidden) raf = window.requestAnimationFrame(loop);
     };
 
     let resizeTimer = 0;
     window.addEventListener('resize', () => {
       window.clearTimeout(resizeTimer);
-      resizeTimer = window.setTimeout(() => { build(); draw(performance.now()); }, 120);
+      resizeTimer = window.setTimeout(() => { build(); draw(performance.now()); start(); }, 120);
     }, { passive: true });
     window.addEventListener('scroll', () => { scrollTarget = window.scrollY || 0; }, { passive: true });
     window.addEventListener('ik:theme', () => draw(performance.now()));
@@ -3492,7 +3514,7 @@ const IK = (() => {
     if (destroyed || isPaused()) { stopCycle(); return; }
     if (!lastTs) lastTs = now;
     elapsed += Math.min(250, now - lastTs); lastTs = now;
-    if (elapsed >= CYCLE_MS) selectSlide(activeIdx + 1, false); else setProgress(elapsed / CYCLE_MS);
+    if (elapsed >= CYCLE_MS) selectSlide(activeIdx + 1, false); else if (now - (tick._p || 0) >= 100) { tick._p = now; setProgress(elapsed / CYCLE_MS); }
     cycleRaf = requestAnimationFrame(tick);
   };
   const startCycle = () => { if (!destroyed && !cycleRaf && !isPaused()) { lastTs = 0; cycleRaf = requestAnimationFrame(tick); } };
@@ -4491,6 +4513,15 @@ try{var c=JSON.parse(localStorage.getItem('ik4w4-ver')||'{}');if(Date.now()-(c.t
 var v={};Promise.all(Object.keys(repos).map(function(k){return fetch('https://api.github.com/repos/iK4w4/'+repos[k]+'/releases/latest').then(function(r){return r.ok?r.json():null}).then(function(j){if(j&&j.tag_name)v[k]=j.tag_name.replace(/^v/,'')}).catch(function(){})})).then(function(){try{localStorage.setItem('ik4w4-ver',JSON.stringify({t:Date.now(),v:v}))}catch(e){}apply(v)});
 function apply(v){if(!v)return;window.__IK_VERSIONS=v;document.querySelectorAll('[data-slug]').forEach(function(el){var ver=v[el.getAttribute('data-slug')];if(!ver)return;el.querySelectorAll('*').forEach(function(n){if(n.children.length===0&&/^v?\d+\.\d+/.test(n.textContent.trim()))n.textContent=n.textContent.replace(/v?\d+\.\d+\.\d+/,function(m){return m[0]==='v'?'v'+ver:ver})})})}
 })();
+</script>
+<script>
+(()=>{let io=null;
+const scan=()=>{const els=document.querySelectorAll('.marquee,.video-theater,.hermes-banner,.hero-stage,.beam-ring,.wave-bar,.hermes-ring,.section-eyebrow-dot,.skeleton');
+if(!('IntersectionObserver' in window))return;
+if(!io)io=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('perf-off',!e.isIntersecting)),{rootMargin:'80px'});
+els.forEach(el=>{if(!el.dataset.perf){el.dataset.perf='1';io.observe(el);}});};
+scan();window.addEventListener('ik:route',()=>setTimeout(scan,60));
+document.addEventListener('visibilitychange',()=>document.documentElement.classList.toggle('perf-hidden',document.hidden));})();
 </script>
 </body>
 </html>

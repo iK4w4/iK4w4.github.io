@@ -2412,6 +2412,7 @@ ul, ol { padding: 0; list-style: none; }
 /* Uniform buttons */
 .btn,.detail-cta-row a,.detail-links-row a{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:44px;padding:0 22px;border-radius:999px;font-size:.92rem;font-weight:700;line-height:1;box-sizing:border-box}
 .detail-cta-row,.detail-links-row{align-items:center}
+@media(max-width:640px){.detail-links-row a{flex:1 1 0;min-width:0;padding:0 8px;gap:6px;font-size:.85rem;white-space:nowrap}.detail-links-row a svg{flex:none}}
 
 /* Ink theme transition */
 ::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}

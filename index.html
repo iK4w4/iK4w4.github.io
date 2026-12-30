@@ -2542,6 +2542,17 @@ img{content-visibility:auto}
 .footer-cols{justify-content:center}
 .footer-bottom{justify-content:center;text-align:center}
 @media(max-width:640px){.footer-top{align-items:center}.footer-links{justify-content:center}}
+
+/* Theme switch: one compositor crossfade does the smoothing. Per-element
+   transitions are suppressed during the flip so ~500 color/shadow transitions
+   do not repaint the whole page under the snapshot (lag + iPhone heat). */
+html.theme-switching body,html.theme-switching a,html.theme-switching button,html.theme-switching .chip,html.theme-switching .badge,html.theme-switching .glass,html.theme-switching .glass-strong,html.theme-switching .app-card,html.theme-switching .pack-card,html.theme-switching .follow-card,html.theme-switching .principle-card,html.theme-switching .detail-block,html.theme-switching .spec-card,html.theme-switching .hero-stage,html.theme-switching .detail-hero,html.theme-switching .hermes-banner,html.theme-switching .video-theater,html.theme-switching .footer-inner,html.theme-switching .header-shell,html.theme-switching .bg-stack,html.theme-switching .bg-nebula,html.theme-switching .bg-aurora,html.theme-switching .bg-starfield,html.theme-switching .hero-metrics,html.theme-switching .marquee,html.theme-switching .filter-bar,html.theme-switching .eyebrow-badge,html.theme-switching .marquee-item,html.theme-switching .follow-arrow,html.theme-switching .principle-card::before,html.theme-switching .card-shine::before{transition:none!important}
+html.theme-switching .nebula-orb,html.theme-switching .aurora-ribbon,html.theme-switching .marquee-track,html.theme-switching .wave-bar,html.theme-switching .text-gradient-animated{animation-play-state:paused!important}
+html.theme-switching .theme-icon{transition:transform 320ms var(--ease-spring),opacity 220ms var(--ease-out)!important}
+@keyframes themeFadeOut{to{opacity:0}}
+@keyframes themeFadeIn{from{opacity:0}}
+html.theme-vt::view-transition-old(root){animation:themeFadeOut 240ms var(--ease-out) both;z-index:1}
+html.theme-vt::view-transition-new(root){animation:themeFadeIn 280ms var(--ease-out) both;z-index:2}
 </style>
 </head>
 <body>
@@ -3158,6 +3169,7 @@ const IK = (() => {
     get: () => document.documentElement.getAttribute('data-theme') || 'dark',
     set: (t, persist = true) => {
       const next = t === 'light' ? 'light' : 'dark';
+      Theme.target = next;
       document.documentElement.setAttribute('data-theme', next);
       const m = document.getElementById('meta-theme-color');
       if (m) m.setAttribute('content', next === 'light' ? '#f5f6fb' : '#06070d');
@@ -3168,21 +3180,35 @@ const IK = (() => {
       if (btn) btn.setAttribute('aria-label', next === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
       window.dispatchEvent(new CustomEvent('ik:theme', { detail: next }));
     },
+    switching: false,
+    switchSeq: 0,
     toggle: () => {
-      const next = Theme.get() === 'dark' ? 'light' : 'dark';
-      const btn = document.getElementById('theme-toggle');
-      const r = btn ? btn.getBoundingClientRect() : null;
-      const x = r ? r.left + r.width / 2 : innerWidth - 60;
-      const y = r ? r.top + r.height / 2 : 60;
-      const end = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
-      if (!document.startViewTransition || matchMedia('(prefers-reduced-motion: reduce)').matches) { Theme.set(next, true); return; }
-      document.documentElement.classList.add('ink-vt'); const vt = document.startViewTransition(() => Theme.set(next, true)); vt.finished.finally(() => document.documentElement.classList.remove('ink-vt'));
-      vt.ready.then(() => {
-        document.documentElement.animate(
-          { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${end}px at ${x}px ${y}px)`] },
-          { duration: 650, easing: 'cubic-bezier(.16,1,.3,1)', pseudoElement: '::view-transition-new(root)' }
-        );
-      }).catch(() => {});
+      /* target tracks the pending flip: data-theme only changes inside the
+         view-transition callback, so rapid taps would read a stale theme. */
+      const next = (Theme.target || Theme.get()) === 'dark' ? 'light' : 'dark';
+      Theme.target = next;
+      const root = document.documentElement;
+      const seq = ++Theme.switchSeq;
+      /* Suppress-class + theme flip in the same frame = one style recalc.
+         Adding the class in its own frame costs a second full-page recalc. */
+      const apply = () => { root.classList.add('theme-switching', 'theme-vt'); Theme.set(next, true); };
+      const scheduleClean = () => {
+        const clean = () => {
+          if (seq !== Theme.switchSeq) return;
+          if (Theme.switching) { scheduleClean(); return; }
+          root.classList.remove('theme-switching', 'theme-vt');
+        };
+        if (window.requestIdleCallback) requestIdleCallback(clean, { timeout: 600 });
+        else setTimeout(clean, 450);
+      };
+      const done = () => { Theme.switching = false; scheduleClean(); };
+      if (Theme.switching) { apply(); scheduleClean(); return; }
+      if (!document.startViewTransition || matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        apply(); done(); return;
+      }
+      Theme.switching = true;
+      const vt = document.startViewTransition(apply);
+      vt.finished.then(done, done);
     }
   };
 
@@ -4485,7 +4511,7 @@ progFill = document.getElementById('hero-stage-progress-fill'),
     if (isTyping(document.activeElement) || isModalOpen()) return;
     e.preventDefault();
     IK.Theme.toggle();
-    const next = IK.Theme.get();
+    const next = IK.Theme.target || IK.Theme.get();
     window.IK?.toast?.(next === 'light' ? 'Light theme' : 'Dark theme', next === 'light' ? 'sun' : 'moon');
   });
   window.IK_MOTION = { reset: resetAll, enabled: motionEnabled };

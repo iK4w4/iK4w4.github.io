@@ -2526,6 +2526,22 @@ img{content-visibility:auto}
  .wave-bar{will-change:auto}
  .marquee-track{will-change:auto}
 }
+
+/* Dedup + center pass: headings/hero/footer centered, body text stays left */
+.hero-copy{align-items:center;text-align:center}
+.hero-lede{margin-inline:auto;text-wrap:balance}
+.hero-title{text-wrap:balance}
+.hero-actions{justify-content:center}
+.hero-metrics{align-self:center}
+.section-head{align-items:center;text-align:center}
+.section-head-split{justify-content:center}
+.section-sub{margin-inline:auto;text-wrap:balance}
+.detail-block-head{align-items:center;text-align:center}
+.footer-top{flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.footer-brand{justify-content:center}
+.footer-cols{justify-content:center}
+.footer-bottom{justify-content:center;text-align:center}
+@media(max-width:640px){.footer-top{align-items:center}.footer-links{justify-content:center}}
 </style>
 </head>
 <body>
@@ -2585,7 +2601,6 @@ const SITE = {
     url: "https://ik4w4.github.io/",
     tagline: "Portable apps. Optimized packs. Clean voices.",
     lede: "Software and modpacks built to just work — one portable exe, no installer, no account, and nothing phoning home.",
-    countsNote: "7 apps · 5 modpacks · 1 mod · Windows 10/11",
     links: {
       github: "https://github.com/iK4w4",
       telegram: "https://t.me/iK4w4",
@@ -2603,7 +2618,7 @@ const SITE = {
       heading: "Anime voice videos",
       sub: "The scenes and the voices, without AMV edits layered over them.",
       title: "Clean voice. Nothing else.",
-      desc: "Anime voice videos on YouTube — just the scene and the voice, exactly as it was performed.",
+      desc: "Just the scene and the voice, exactly as it was performed.",
       cta: "Watch on YouTube — @iK4w4",
       url: "https://www.youtube.com/@iK4w4"
     },
@@ -2612,8 +2627,7 @@ const SITE = {
       { label: "Telegram", handle: "t.me/iK4w4", desc: "News & releases", url: "https://t.me/iK4w4" },
       { label: "YouTube", handle: "@iK4w4", desc: "Anime voice videos", url: "https://www.youtube.com/@iK4w4" },
       { label: "Support", handle: "@AskKawaBot", desc: "Help on Telegram", url: "https://t.me/AskKawaBot" }
-    ],
-    footerNote: "7 apps · 5 modpacks · 1 mod"
+    ]
   };
 
   const ASSETS = {
@@ -3444,7 +3458,6 @@ const IK = (() => {
   const siteName = IK.safeText(SITE.name, 'iK4w4');
   const headline = IK.safeText(SITE.tagline, siteName);
   const lede = IK.safeText(SITE.lede, '');
-  const countsNote = IK.safeText(SITE.countsNote, '');
   const ghUrl = IK.safeUrl(SITE.links && SITE.links.github);
   const CYCLE_MS = 5500;
   const slidesHTML = apps.map((app, idx) => {
@@ -3475,14 +3488,13 @@ const IK = (() => {
         <div class="metric-item"><span class="metric-value" data-count="${packsCount}">0</span><span class="metric-label">Modpacks</span></div><span class="metric-sep"></span>
         <div class="metric-item"><span class="metric-value" data-count="${modCount}">0</span><span class="metric-label">Mod</span></div>
       </div>
-      ${countsNote ? `<p class="hero-note hero-anim" style="--d:5">${IK.esc(countsNote)}</p>` : ''}
     </div>
     ${apps.length ? `<div class="hero-stage-wrap hero-anim" style="--d:2">
       <div class="hero-stage" id="hero-stage" data-slug="${IK.escAttr(firstSlug)}" tabindex="0" aria-label="App preview stage">
         <span class="beam-ring" aria-hidden="true"></span><div class="hero-stage-glow"></div>
         <div class="hero-stage-chrome"><div class="hero-stage-dots"><span class="hero-stage-dot"></span><span class="hero-stage-dot"></span><span class="hero-stage-dot"></span></div>
         <div class="hero-stage-url" id="hero-stage-url">${IK.esc(siteName)}/#/${IK.esc(firstSlug)}</div>
-        <span class="badge badge-version${firstVer ? '' : ' is-hidden'}" id="hero-stage-ver">${firstVer ? 'v' + IK.esc(firstVer) : ''}</span></div>
+</div>
         <div class="hero-stage-screen">${slidesHTML}</div>
         <div class="hero-stage-progress"><div class="hero-stage-progress-fill" id="hero-stage-progress-fill"></div></div>
       </div>
@@ -3491,7 +3503,7 @@ const IK = (() => {
   </div></div>`;
   IK.bindImageDecode(mount);
   const stage = document.getElementById('hero-stage'), stageUrl = document.getElementById('hero-stage-url'),
-    stageVer = document.getElementById('hero-stage-ver'), progFill = document.getElementById('hero-stage-progress-fill'),
+progFill = document.getElementById('hero-stage-progress-fill'),
     shelf = document.getElementById('hero-shelf'), exploreBtn = document.getElementById('hero-explore-btn'),
     slides = Array.from(mount.querySelectorAll('.hero-stage-slide')),
     tabs = Array.from(mount.querySelectorAll('.hero-shelf-btn')),
@@ -3504,7 +3516,6 @@ const IK = (() => {
     const app = apps[activeIdx]; elapsed = 0; lastTs = 0; setProgress(0);
     if (stage) stage.setAttribute('data-slug', app.slug);
     if (stageUrl) stageUrl.textContent = `${siteName}/#/${app.slug}`;
-    if (stageVer) { const ver = IK.safeText(app.version, ''); stageVer.textContent = ver ? `v${ver}` : ''; stageVer.classList.toggle('is-hidden', !ver); }
     slides.forEach((s, i) => { s.classList.toggle('is-active', i === activeIdx); s.setAttribute('aria-hidden', String(i !== activeIdx)); });
     tabs.forEach((t, i) => { t.classList.toggle('is-active', i === activeIdx); t.setAttribute('aria-selected', String(i === activeIdx)); });
     if (scrollTab && shelf && tabs[activeIdx]) {
@@ -3605,7 +3616,7 @@ const IK = (() => {
       const iconCycle = ['bolt', 'shield', 'layers', 'spark', 'cpu'];
       principlesMount.hidden = false;
       principlesMount.innerHTML = `<div class="container">
-        <div class="section-head reveal"><span class="section-eyebrow"><span class="section-eyebrow-dot"></span><span>Principles</span></span></div>
+        <div class="section-head reveal"><h2 class="section-title">Principles</h2></div>
         <div class="principles-grid">${list.map((p, i) => {
           const title = IK.safeText(p.title, ''), desc = IK.safeText(p.desc, '');
           const ico = IK.ICONS[iconCycle[i % iconCycle.length]] || IK.ICONS.spark;
@@ -3644,12 +3655,12 @@ const IK = (() => {
       ${desc ? `<p class="app-card-desc line-clamp-2">${IK.esc(desc)}</p>` : ''}
       ${shots.length ? `<div class="app-card-preview skeleton"><img class="app-card-preview-img img-decode" src="${IK.escAttr(shots[0].src)}" alt="${IK.escAttr(shots[0].caption || app.name)}" loading="lazy" decoding="async"></div>` : `<div class="app-card-preview app-card-preview-empty">${IK.iconHTML(app, 'xl')}</div>`}
       ${chips ? `<div class="app-card-chips chip-row">${chips}</div>` : ''}
-      <div class="app-card-foot"><span>${IK.esc(plat)}</span><span class="app-card-cta"><span>Open</span>${IK.ICONS.arrowRight}</span></div></div></a>`;
+      <div class="app-card-foot"><span>${IK.esc(cat)}</span><span class="app-card-cta"><span>Open</span>${IK.ICONS.arrowRight}</span></div></div></a>`;
   }).join('');
   mount.hidden = false;
   mount.innerHTML = `<div class="container"><div class="section-head-split reveal"><div class="section-head">
     <span class="section-eyebrow"><span class="section-eyebrow-dot"></span><span>Portable Windows</span></span>
-    <h2 class="section-title">Apps</h2><p class="section-sub">${apps.length} portable Windows apps</p></div>${filterHTML}</div>
+    <h2 class="section-title">Apps</h2></div>${filterHTML}</div>
     <div class="bento-apps" id="apps-grid">${cardsHTML}</div></div>`;
   IK.bindImageDecode(mount); IK.observeReveals(mount);
   const grid = document.getElementById('apps-grid');
@@ -3713,7 +3724,7 @@ const IK = (() => {
       <span class="beam-ring"></span><span class="border-glow"></span><span class="card-shine"></span>
       <div class="hermes-inner"><div class="hermes-visual"><span class="hermes-ring"></span><span class="hermes-ring"></span><div class="hermes-core">${IK.iconHTML(mod, 'xl')}</div></div>
       <div class="hermes-copy"><div class="hermes-title-row"><h3 class="hermes-title">${IK.esc(mod.name)}</h3>
-      ${ver ? `<span class="badge badge-version">v${IK.esc(ver)}</span>` : ''}${loader ? `<span class="badge badge-mc">${IK.esc(loader)}</span>` : ''}</div>
+      ${ver ? `<span class="badge badge-version">v${IK.esc(ver)}</span>` : ''}</div>
       ${desc ? `<p class="hermes-desc line-clamp-2">${IK.esc(desc)}</p>` : ''}${chips ? `<div class="hermes-chips chip-row">${chips}</div>` : ''}</div>
       <div class="hermes-actions"><span class="btn btn-primary btn-sm"><span class="btn-label">Open</span><span class="btn-arrow">${IK.ICONS.arrowRight}</span></span></div></div></a>`;
   }
@@ -3726,16 +3737,12 @@ const IK = (() => {
       ${ver ? `<span class="badge badge-version">v${IK.esc(ver)}</span>` : ''}</div>
       ${desc ? `<p class="pack-card-desc line-clamp-2">${IK.esc(desc)}</p>` : ''}
       ${chips ? `<div class="pack-card-meta chip-row">${chips}</div>` : ''}
-      <div class="pack-card-foot"><span class="text-muted">${IK.esc(loader || mc)}</span><span class="app-card-cta"><span>Open</span>${IK.ICONS.arrowRight}</span></div></div></a>`;
+      <div class="pack-card-foot"><span></span><span class="app-card-cta"><span>Open</span>${IK.ICONS.arrowRight}</span></div></div></a>`;
   }).join('');
-  const subParts = [];
-  if (packs.length) subParts.push(`${packs.length} modpacks`);
-  if (mod) subParts.push(`${mod.name}${IK.safeText(mod.loader, '') ? ' ' + IK.safeText(mod.loader, '') : ''} mod`);
   mount.hidden = false;
   mount.innerHTML = `<div class="packs-horizon"></div><div class="container">
-    <div class="section-head reveal" data-slug="hermes"><span class="section-eyebrow"><span class="section-eyebrow-dot"></span><span>Minecraft</span></span>
-    <h2 class="section-title"><span class="text-gradient-mc">Minecraft</span></h2>
-    ${subParts.length ? `<p class="section-sub">${IK.esc(subParts.join(' · '))}</p>` : ''}</div>
+    <div class="section-head reveal" data-slug="hermes"><span class="section-eyebrow"><span class="section-eyebrow-dot"></span><span>Modpacks &amp; mod</span></span>
+    <h2 class="section-title"><span class="text-gradient-mc">Minecraft</span></h2></div>
     ${hermesHTML}${packs.length ? `<div class="packs-grid">${packsHTML}</div>` : ''}</div>`;
   IK.bindImageDecode(mount); IK.observeReveals(mount); window.IK_NAV?.sync?.();
 })();
@@ -3757,7 +3764,7 @@ const IK = (() => {
     : `<div class="video-play-btn">${playCore}</div>`;
   mount.hidden = false;
   mount.innerHTML = `<div class="container">
-    <div class="section-head reveal"><span class="section-eyebrow"><span class="section-eyebrow-dot" style="background:var(--accent-3);box-shadow:0 0 12px rgba(var(--accent-3-rgb),0.9)"></span><span>Videos</span></span>
+    <div class="section-head reveal">
     ${heading ? `<h2 class="section-title">${IK.esc(heading)}</h2>` : ''}${sub ? `<p class="section-sub">${IK.esc(sub)}</p>` : ''}</div>
     <div class="video-theater spotlight reveal" style="--i:1"><span class="border-glow"></span><span class="card-shine"></span><div class="video-ambient"></div>
     <div class="video-inner"><div class="video-copy">
@@ -3797,7 +3804,7 @@ const IK = (() => {
     else {
       followMount.hidden = false;
       followMount.innerHTML = `<div class="container">
-        <div class="section-head reveal"><span class="section-eyebrow"><span class="section-eyebrow-dot"></span><span>Follow &amp; Support</span></span><h2 class="section-title">Follow</h2></div>
+        <div class="section-head reveal"><h2 class="section-title">Follow &amp; support</h2></div>
         <div class="follow-grid">${list.map((f, i) => {
           const label = IK.safeText(f.label, ''), handle = IK.safeText(f.handle, ''), desc = IK.safeText(f.desc, ''), url = IK.safeUrl(f.url);
           const { brand, icon } = brandMeta(f);
@@ -3822,7 +3829,7 @@ const IK = (() => {
   }
   const footerMount = document.getElementById('mount-footer');
   if (footerMount) {
-    const brandName = IK.safeText(SITE.name, 'iK4w4'), brandSrc = IK.safeImg(ASSETS.brand), footerNote = IK.safeText(SITE.footerNote, '');
+    const brandName = IK.safeText(SITE.name, 'iK4w4'), brandSrc = IK.safeImg(ASSETS.brand);
     const brandMark = brandSrc
       ? `<span class="brand-mark skeleton"><img class="brand-logo img-decode" src="${IK.escAttr(brandSrc)}" alt="" loading="lazy" decoding="async"></span>`
       : `<span class="brand-mark"><span class="brand-monogram">${IK.esc(IK.initials(brandName))}</span></span>`;
@@ -3833,7 +3840,7 @@ const IK = (() => {
     footerMount.innerHTML = `<div class="footer-inner"><span class="footer-beam"></span>
       <div class="footer-top"><div class="footer-brand">
         <a class="brand-link" href="#/" id="footer-brand-link" style="width:fit-content">${brandMark}<span class="brand-name">${IK.esc(brandName)}</span></a>
-        ${footerNote ? `<p class="footer-note">${IK.esc(footerNote)}</p>` : ''}</div>
+</div>
       <div class="footer-cols">
         ${exploreLinks.length ? `<div class="footer-col"><span class="footer-col-title">Sections</span><div class="footer-links">${exploreLinks.map((l) => `<a class="footer-link" href="#/" data-footer-target="${l.id}">${IK.esc(l.label)}</a>`).join('')}</div></div>` : ''}
         ${extLinks.length ? `<div class="footer-col"><span class="footer-col-title">Links</span><div class="footer-links">${extLinks.map((l) => `<a class="footer-link" href="${IK.escAttr(l.url)}" target="_blank" rel="noopener noreferrer">${IK.esc(l.label)}</a>`).join('')}</div></div>` : ''}
@@ -3881,11 +3888,6 @@ const IK = (() => {
       longDesc = IK.safeText(item.longDesc, ''), size = IK.safeText(item.size, ''), license = IK.safeText(item.license, ''),
       platform = IK.safeText(item.platform, ''), mc = IK.safeText(item.mc, ''), loader = IK.safeText(item.loader, ''),
       kindLabel = KIND_LABEL[item.kind] || '';
-    const specPairs = [
-      { label: 'Version', val: ver ? `v${ver}` : '', mono: true }, { label: 'Platform', val: platform },
-      { label: 'Size', val: size, mono: true }, { label: 'License', val: license },
-      { label: 'Minecraft', val: mc, mono: true }, { label: 'Loader', val: loader }
-    ].filter((r) => r.val);
     const heroChips = [
       platform ? `<span class="chip">${IK.esc(platform)}</span>` : '',
       size ? `<span class="chip chip-spec">${IK.esc(size)}</span>` : '',
@@ -3907,7 +3909,7 @@ const IK = (() => {
     detailView.setAttribute('data-slug', item.slug);
     detailView.innerHTML = `<div class="detail-aura"></div><div class="container">
       <nav class="detail-breadcrumb" aria-label="Breadcrumb"><a class="back-link" href="#/">${IK.ICONS.arrowLeft}<span>Back</span></a>
-      <span class="crumb-sep">/</span>${kindLabel ? `<span>${IK.esc(kindLabel)}</span><span class="crumb-sep">/</span>` : ''}
+      <span class="crumb-sep">/</span>
       <span class="crumb-current truncate">${IK.esc(item.name)}</span></nav>
       <header class="detail-hero spotlight" data-slug="${IK.escAttr(item.slug)}"><span class="border-glow"></span><span class="card-shine"></span>
       <div style="position:relative;z-index:2"><div class="detail-head-row">${IK.iconHTML(item, 'xl')}
@@ -3923,9 +3925,6 @@ const IK = (() => {
         <div id="detail-gallery-mount" hidden></div>
         ${longDesc ? `<section class="detail-block reveal"><div class="detail-block-head"><h2 class="detail-block-title">Overview</h2></div><p class="detail-long-desc">${IK.esc(longDesc)}</p></section>` : ''}
         <div id="detail-sections-mount" style="display:flex;flex-direction:column;gap:26px" hidden></div></div>
-      ${specPairs.length ? `<aside class="detail-specs" aria-label="Details"><div class="spec-card">
-        <div class="detail-block-head" style="margin-bottom:12px"><h2 class="detail-block-title" style="font-size:1rem">Specs</h2></div>
-        <dl class="spec-list" style="margin:0">${specPairs.map((r) => `<div class="spec-row"><dt class="spec-label">${IK.esc(r.label)}</dt><dd class="spec-val${r.mono ? ' mono' : ''}" style="margin:0">${IK.esc(r.val)}</dd></div>`).join('')}</dl></div></aside>` : ''}
       </div><div id="detail-pager-mount" hidden></div></div>`;
     IK.bindImageDecode(detailView); IK.observeReveals(detailView);
     window.dispatchEvent(new CustomEvent('ik:detail-render', { detail: item }));

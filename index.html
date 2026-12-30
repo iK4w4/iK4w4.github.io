@@ -2448,6 +2448,15 @@ button:active,.btn:active{transform:scale(.97)}
 .spec-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px 28px}
 .spec-row{border:0 !important;padding:6px 0}
 
+
+/* Mobile screenshots: bigger, readable, soft depth */
+@media(max-width:640px){
+ .hero-stage-slide{padding:12px;gap:10px}
+ .hero-stage-shot,.app-card-preview,.gallery-stage{aspect-ratio:3/2 !important;border-radius:14px;box-shadow:0 18px 44px -18px rgba(0,0,0,.65)}
+ .hero-stage-shot img,.app-card-preview-img,.gallery-stage-img{object-fit:cover !important;object-position:center top}
+ .gallery-thumb{flex-basis:104px}
+}
+
 /* Gallery fully clickable */
 .gallery-stage{cursor:zoom-in}
 .gallery-stage-btn{position:absolute;inset:0;width:100%;height:100%;cursor:zoom-in;z-index:2}
@@ -2589,12 +2598,12 @@ const SITE = {
       "hermes": "/assets/icons/hermes.webp"
     },
     shots: {
-      "folio": ["/assets/shots/folio-1.webp?v=20261230", "/assets/shots/folio-2.webp?v=20261230"],
-      "aethervault": ["/assets/shots/aethervault-1.webp?v=20261230b", "/assets/shots/aethervault-2.webp?v=20261230b"],
-      "pico": ["/assets/shots/pico-1.webp?v=20261230", "/assets/shots/pico-2.webp?v=20261230"],
-      "airo": ["/assets/shots/airo-1.webp?v=20261230", "/assets/shots/airo-2.webp?v=20261230"],
-      "klick": ["/assets/shots/klick-1.webp?v=20261230", "/assets/shots/klick-2.webp?v=20261230"],
-      "aethermode": ["/assets/shots/aethermode-1.webp?v=20261230", "/assets/shots/aethermode-2.webp?v=20261230"],
+      "folio": ["/assets/shots/folio-1.webp?v=20261230c", "/assets/shots/folio-2.webp?v=20261230c"],
+      "aethervault": ["/assets/shots/aethervault-1.webp?v=20261230c", "/assets/shots/aethervault-2.webp?v=20261230c"],
+      "pico": ["/assets/shots/pico-1.webp?v=20261230c", "/assets/shots/pico-2.webp?v=20261230c"],
+      "airo": ["/assets/shots/airo-1.webp?v=20261230c", "/assets/shots/airo-2.webp?v=20261230c"],
+      "klick": ["/assets/shots/klick-1.webp?v=20261230c", "/assets/shots/klick-2.webp?v=20261230c"],
+      "aethermode": ["/assets/shots/aethermode-1.webp?v=20261230c", "/assets/shots/aethermode-2.webp?v=20261230c"],
       "mpv-cinema": [],
       "vulkgod": [],
       "project-quality": [],

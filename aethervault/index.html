@@ -3112,13 +3112,15 @@ const SITE = {
         loader: "Paper · Purpur · Fabric · NeoForge · Quilt",
         license: "MIT",
         desc: "Free SkyBlock-style RPG suite for servers — economy, skills, shop, enchants, crates, pets and claims. Players join with a plain client.",
-        keywords: ["minecraft", "plugin", "server", "lotus", "paper", "purpur", "fabric", "neoforge", "quilt", "economy", "skills", "shop", "pets", "crates", "curseforge", "hangar"],
+        keywords: ["minecraft", "plugin", "server", "lotus", "paper", "purpur", "fabric", "neoforge", "quilt", "economy", "skills", "shop", "pets", "crates", "curseforge", "hangar", "github", "open source"],
         links: {
           download: "https://www.curseforge.com/minecraft/bukkit-plugins/lotus/files/all",
           curseforge: "https://www.curseforge.com/minecraft/bukkit-plugins/lotus",
-          hangar: "https://hangar.papermc.io/iK4w4"
+          hangar: "https://hangar.papermc.io/iK4w4",
+          github: "https://github.com/iK4w4/Lotus",
+          license: "https://github.com/iK4w4/Lotus/blob/main/LICENSE"
         },
-        longDesc: "Seven modules that share one Core, so balances, levels and player data stay consistent. Lotus runs on the server only — players join with a plain Minecraft client, no mods. It works in a normal world and does not generate islands. Download LotusCore plus the modules you want from Hangar or CurseForge below, and use the same loader suffix on every file.",
+        longDesc: "Seven modules that share one Core, so balances, levels and player data stay consistent. Lotus runs on the server only — players join with a plain Minecraft client, no mods. It works in a normal world and does not generate islands. Download LotusCore plus the modules you want from Hangar or CurseForge below — source on GitHub, and use the same loader suffix on every file.",
         shotCaptions: ["Lotus main menu in game", "Lotus skills menu in game"],
         features: [{"title": "LotusCore — required", "desc": "Coins economy, menus, levels to 120. Every other module builds on Core."}, {"title": "LotusSkills", "desc": "7 skills to level 60, quests and jobs."}, {"title": "LotusShop", "desc": "GUI shop, selling and perks."}, {"title": "LotusWorld", "desc": "Protected lobby, land claims and a world boss."}, {"title": "LotusEnchants", "desc": "28 custom enchants."}, {"title": "LotusChance", "desc": "Crates and coin games."}, {"title": "LotusPets", "desc": "Companion pets that follow you."}, {"title": "Plain client", "desc": "Server-only. Players need no mods and no resource pack to join."}],
         editions: ["0.1.0 — Paper 1.20.5+ / Purpur 1.20.6+ (paper-modern)", "0.1.0 — Paper 1.16.5–1.20.4 (paper-classic)", "0.1.0 — Fabric or Quilt 26.3 · Fabric 26.4.1", "0.1.0 — NeoForge 26.3 · NeoForge 26.4.1"],
@@ -3180,7 +3182,7 @@ const IK = (() => {
   const realLinks = (linksObj) => {
     if (!linksObj || typeof linksObj !== 'object') return [];
     const dl = safeUrl(linksObj.download) || safeUrl(linksObj.releases) || safeUrl(linksObj.modrinth) || safeUrl(linksObj.curseforge);
-    const order = [['download', dl], ['github', safeUrl(linksObj.repo) || safeUrl(linksObj.github)], ['changelog', safeUrl(linksObj.changelog)], ['license', safeUrl(linksObj.license)], ['modrinth', safeUrl(linksObj.modrinth)], ['curseforge', safeUrl(linksObj.curseforge)], ['hangar', safeUrl(linksObj.hangar)]];
+    const order = [['download', dl], ['github', safeUrl(linksObj.repo) || safeUrl(linksObj.github)], ['changelog', safeUrl(linksObj.changelog)], ['license', safeUrl(linksObj.license)], ['modrinth', safeUrl(linksObj.modrinth)], ['curseforge', safeUrl(linksObj.curseforge)], ['hangar', safeUrl(linksObj.hangar)], ['github', safeUrl(linksObj.github)]];
     const seen = new Set();
     return order.map(([key, url]) => ({ key, url })).filter((e) => e.url && !seen.has(e.url) && seen.add(e.url));
   };
@@ -4047,7 +4049,7 @@ progFill = document.getElementById('hero-stage-progress-fill'),
   const LINK_META = {
     download: { label: 'Download', icon: 'download' }, github: { label: 'GitHub', icon: 'github' }, license: { label: 'License', icon: 'external' },
     releases: { label: 'Releases', icon: 'bolt' }, changelog: { label: 'Changelog', icon: 'code' },
-    modrinth: { label: 'Modrinth', icon: 'external' }, curseforge: { label: 'CurseForge', icon: 'external' }, hangar: { label: 'Hangar', icon: 'external' }
+    modrinth: { label: 'Modrinth', icon: 'external' }, curseforge: { label: 'CurseForge', icon: 'external' }, hangar: { label: 'Hangar', icon: 'external' }, github: { label: 'GitHub', icon: 'external' }
   };
   const KIND_LABEL = { app: 'App', pack: 'Modpack', mod: 'Mod', plugin: 'Plugin suite' };
   const parseHash = () => {
@@ -4734,6 +4736,10 @@ document.addEventListener('visibilitychange',()=>document.documentElement.classL
           <a class="lotus-dl lotus-dl-cf" href="https://www.curseforge.com/minecraft/bukkit-plugins/lotus/files/all" target="_blank" rel="noopener noreferrer"><span class="lotus-dl-name">↓&nbsp; CurseForge</span></a>
           <span class="lotus-dl-sub">Paper · Fabric · NeoForge · Quilt<br>all in one project</span>
         </div>
+        <div class="lotus-dl-col">
+          <a class="lotus-dl lotus-dl-github" href="https://github.com/iK4w4/Lotus" target="_blank" rel="noopener noreferrer"><span class="lotus-dl-name">GitHub</span></a>
+          <span class="lotus-dl-sub">Source code<br>MIT, open source</span>
+        </div>
       </div>
       <p class="lotus-note">Paper / Purpur jars <span class="lotus-nowrap">go in <code>plugins/</code></span> — Fabric, NeoForge and Quilt jars <span class="lotus-nowrap">go in <code>mods/</code></span> (Fabric also needs Fabric API). Restart the server and Lotus is live.</p>
       <style>
@@ -4752,20 +4758,20 @@ document.addEventListener('visibilitychange',()=>document.documentElement.classL
       .lotus-module img{filter:none!important;margin-bottom:12px;box-shadow:0 10px 24px -8px color-mix(in srgb,var(--acc) 85%,transparent),0 0 0 1px color-mix(in srgb,var(--acc) 40%,transparent)}
       .lotus-module b{line-height:1.25;margin-bottom:6px}
       .lotus-module small{display:flex;align-items:flex-start;justify-content:center;height:calc(1.45em*2);text-wrap:balance}
-      .lotus-dl-row{display:flex;justify-content:center;align-items:flex-start;gap:12px;max-width:532px;margin:28px auto 0}.lotus-dl-col{flex:1 1 0;display:flex;flex-direction:column;align-items:center;gap:10px;min-width:0}
+      .lotus-dl-row{display:flex;justify-content:center;align-items:flex-start;gap:12px;max-width:720px;margin:28px auto 0}.lotus-dl-col{flex:1 1 0;display:flex;flex-direction:column;align-items:center;gap:10px;min-width:0}
       .lotus-dl{width:100%;height:48px;display:inline-flex;align-items:center;justify-content:center;padding:0 24px;border-radius:999px;color:#fff!important;text-decoration:none;text-align:center;border:1px solid rgba(255,255,255,.22);box-sizing:border-box;transition:transform .2s,box-shadow .2s}
       .lotus-dl:hover{transform:translateY(-2px)}
       .lotus-dl-hangar{background:linear-gradient(135deg,#ec4899,#a855f7);box-shadow:0 10px 28px -8px rgba(217,70,239,.55),inset 0 1px 0 rgba(255,255,255,.35)}
       .lotus-dl-hangar:hover{box-shadow:0 14px 34px -8px rgba(217,70,239,.65),inset 0 1px 0 rgba(255,255,255,.35)}
       .lotus-dl-cf{background:linear-gradient(135deg,#f97316,#db2777);box-shadow:0 10px 28px -8px rgba(249,115,22,.5),inset 0 1px 0 rgba(255,255,255,.35)}
-      .lotus-dl-cf:hover{box-shadow:0 14px 34px -8px rgba(249,115,22,.6),inset 0 1px 0 rgba(255,255,255,.35)}
+      .lotus-dl-github{background:linear-gradient(135deg,#6d28d9,#312e81);box-shadow:0 10px 28px -8px rgba(124,58,237,.55),inset 0 1px 0 rgba(255,255,255,.25)}.lotus-dl-github:hover{box-shadow:0 14px 34px -8px rgba(124,58,237,.65),inset 0 1px 0 rgba(255,255,255,.35)}.lotus-dl-cf:hover{box-shadow:0 14px 34px -8px rgba(249,115,22,.6),inset 0 1px 0 rgba(255,255,255,.35)}
       .lotus-dl-name{flex:none;font-weight:700;font-size:.94rem;line-height:1;letter-spacing:-.01em;white-space:nowrap}
       .lotus-dl-sub{display:block;text-align:center;font-size:.8rem;line-height:1.45;color:var(--text-2,#9aa3b8)}
       .lotus-note{max-width:640px;margin:24px auto 0;text-align:center;text-wrap:balance}
       .lotus-note code{white-space:nowrap}
       .lotus-nowrap{white-space:nowrap}
       @media(max-width:860px){.lotus-module{flex-basis:calc(33.333% - 8px)}}
-      @media(max-width:640px){.lotus-module{flex-basis:calc(50% - 6px);min-width:0;padding:14px 10px 16px}.lotus-module small{font-size:.76rem;height:calc(1.45em*2)}.lotus-dl-row{max-width:100%}.lotus-pick-sub{margin-bottom:28px}.lotus-dl-row{margin-top:24px}}@media(max-width:380px){.lotus-dl{padding:0 14px}.lotus-dl-sub{font-size:.74rem}}
+      @media(max-width:640px){.lotus-module{flex-basis:calc(50% - 6px);min-width:0;padding:14px 10px 16px}.lotus-module small{font-size:.76rem;height:calc(1.45em*2)}.lotus-dl-row{max-width:100%}.lotus-pick-sub{margin-bottom:28px}.lotus-dl-row{margin-top:24px}}@media(max-width:640px){.lotus-dl{padding:0 8px}.lotus-dl-name{font-size:.86rem;white-space:nowrap}.lotus-dl-sub{font-size:.72rem}}
       @media(max-width:380px){.lotus-module{padding-inline:8px}.lotus-module small{font-size:.72rem}}
       </style>`;
     const sectionsMount = document.getElementById('detail-sections-mount');

@@ -4707,12 +4707,12 @@ document.addEventListener('visibilitychange',()=>document.documentElement.classL
 (() => {
   const ICONS = {"LotusCore": "https://hangarcdn.papermc.io/avatars/project/8569.webp?v=1", "LotusSkills": "https://hangarcdn.papermc.io/avatars/project/8570.webp?v=1", "LotusShop": "https://hangarcdn.papermc.io/avatars/project/8571.webp?v=1", "LotusWorld": "https://hangarcdn.papermc.io/avatars/project/8572.webp?v=1", "LotusEnchants": "https://hangarcdn.papermc.io/avatars/project/8573.webp?v=1", "LotusChance": "https://hangarcdn.papermc.io/avatars/project/8574.webp?v=1", "LotusPets": "https://hangarcdn.papermc.io/avatars/project/8575.webp?v=1"};
   const MODULES = [
-    ['LotusCore','Coins, menus, levels to 120.', true, '#c026d3'],
+    ['LotusCore','Coins, menus, levels to 120.', true, '#9333ea'],
     ['LotusSkills','7 skills to level 60, quests and jobs.', false, '#14b8a6'],
     ['LotusShop','GUI shop, selling and perks.', false, '#f59e0b'],
     ['LotusWorld','Protected lobby, land claims, world boss.', false, '#3b82f6'],
-    ['LotusEnchants','28 custom enchants.', false, '#ef4444'],
-    ['LotusChance','Crates and coin games.', false, '#f97316'],
+    ['LotusEnchants','28 custom enchants.', false, '#e11d48'],
+    ['LotusChance','Crates and coin games.', false, '#0ea5e9'],
     ['LotusPets','Companion pets.', false, '#ec4899']
   ];
   const renderPicker = (item) => {
@@ -4726,7 +4726,7 @@ document.addEventListener('visibilitychange',()=>document.documentElement.classL
     sec.innerHTML = `<span class="lotus-pick-eyebrow">✦ Download</span>
       <div class="detail-block-head"><h2 class="detail-block-title">Get Lotus</h2></div>
       <p class="lotus-pick-sub">Seven modules, one Core. Download LotusCore plus the modules you want — same version for every file, same loader suffix on every jar.</p>
-      <div class="lotus-modules">${MODULES.map(([name,desc,locked,acc])=>`<article class="lotus-module" style="--acc:${acc}"><span class="lotus-req-slot">${locked?'<span class="lotus-req">Required</span>':''}</span><img src="${ICONS[name]}" alt="" loading="lazy" decoding="async"><b>${name}</b><small>${desc}</small></article>`).join('')}</div>
+      <div class="lotus-modules">${MODULES.map(([name,desc,locked,acc])=>`<article class="lotus-module" data-module="${name}" style="--acc:${acc}"><span class="lotus-req-slot">${locked?'<span class="lotus-req">Required</span>':''}</span><img src="${ICONS[name]}" alt="" loading="lazy" decoding="async"><b>${name}</b><small>${desc}</small></article>`).join('')}</div>
       <div class="lotus-dl-row">
         <div class="lotus-dl-col">
           <a class="lotus-dl lotus-dl-hangar" href="https://hangar.papermc.io/iK4w4" target="_blank" rel="noopener noreferrer"><span class="lotus-dl-name">↓&nbsp; Hangar</span></a>
@@ -4753,6 +4753,10 @@ document.addEventListener('visibilitychange',()=>document.documentElement.classL
       .lotus-module{flex:0 1 calc(25% - 9px);min-width:150px;gap:0;padding:16px 14px 18px;cursor:default;opacity:1!important;border-color:color-mix(in srgb,var(--acc) 55%,transparent);box-shadow:0 16px 36px -18px color-mix(in srgb,var(--acc) 85%,transparent),inset 0 1px 0 rgba(255,255,255,.09)}
       .lotus-module::before{opacity:1}
       .lotus-module:hover{transform:translateY(-3px);border-color:color-mix(in srgb,var(--acc) 80%,transparent)}
+      .lotus-module[data-module="LotusChance"]{--acc:#0ea5e9!important;border-color:rgba(14,165,233,.8)!important;background:radial-gradient(120% 90% at 50% 0%,rgba(14,165,233,.28),transparent 65%),linear-gradient(180deg,var(--surface-subtle),transparent)!important;box-shadow:0 16px 36px -18px rgba(14,165,233,.95),inset 0 1px 0 rgba(125,211,252,.35)!important}
+      .lotus-module[data-module="LotusChance"]::before{background:radial-gradient(120% 90% at 50% 0%,rgba(14,165,233,.35),transparent 65%)!important;opacity:1!important}
+      .lotus-module[data-module="LotusChance"]:hover{border-color:#38bdf8!important;box-shadow:0 20px 42px -18px rgba(14,165,233,1),inset 0 1px 0 rgba(125,211,252,.45)!important}
+      .lotus-module[data-module="LotusChance"] img{box-shadow:0 10px 24px -8px rgba(14,165,233,.95),0 0 0 1px rgba(56,189,248,.65)!important}
       .lotus-req-slot{display:flex;align-items:center;justify-content:center;height:22px;margin-bottom:12px}
       .lotus-req{position:static;padding:4px 11px;line-height:1.2;box-shadow:0 6px 18px -6px rgba(219,39,119,.8)}
       .lotus-module img{filter:none!important;margin-bottom:12px;box-shadow:0 10px 24px -8px color-mix(in srgb,var(--acc) 85%,transparent),0 0 0 1px color-mix(in srgb,var(--acc) 40%,transparent)}

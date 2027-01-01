@@ -280,3 +280,28 @@ html.paused{scroll-behavior:auto}
  }
  .paused .sparks:before,.paused .sparks:after,.offscreen .sparks:before,.offscreen .sparks:after{animation-play-state:paused}
 }
+
+.pager .i-back{margin-left:0}
+
+.sig{color:#a16bff;text-shadow:0 0 40px #9e68ff7d}
+.brand .sig{text-shadow:0 0 18px #9e68ff66}
+
+.kind{display:inline-block;margin-top:5px;padding:3px 9px;border-radius:999px;font-size:11px;font-weight:800;letter-spacing:.09em;line-height:1.5}
+.kind-pack{color:#ffb37a;background:#ff8a3d26;border:1px solid #ff8a3d66}
+.kind-mod{color:#8fd3ff;background:#38b6ff24;border:1px solid #38b6ff66}
+.kind-plugin{color:#d3a6ff;background:#a16bff26;border:1px solid #a16bff73}
+html[data-theme="light"] .kind-pack{color:#b34d00}
+html[data-theme="light"] .kind-mod{color:#0066a3}
+html[data-theme="light"] .kind-plugin{color:#6d28c9}
+.subhead{font-size:22px;margin:34px 0 16px}
+.subhead span{color:var(--muted);font-size:15px;margin-left:6px}
+.kindrow{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.kindrow .project{display:block;height:calc(100% - 72px)}
+.features>.feat{text-align:center;background:radial-gradient(ellipse 75% 95% at 50% 64px,color-mix(in srgb,var(--glow) 34%,transparent),color-mix(in srgb,var(--glow) 12%,transparent) 55%,transparent 78%),var(--panel);border-color:color-mix(in srgb,var(--glow) 32%,var(--line))}
+.featicon{width:72px;height:72px;border-radius:18px;margin:0 auto 14px;display:block;box-shadow:0 0 26px -2px var(--glow,#a16bff),0 10px 28px #0008}
+.pager a{position:relative;flex-direction:column;justify-content:center;text-align:center;gap:8px;padding:22px 20px}
+.pager .i{position:absolute;top:50%;transform:translateY(-50%);margin:0}
+.pager .i-back{left:20px}
+.pager .i-arrow{right:20px}
+.pager small{margin:0 0 2px}
+@media(max-width:700px){.kindrow{grid-template-columns:1fr}}

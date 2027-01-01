@@ -306,7 +306,7 @@ html[data-theme="light"] .kind-plugin{color:#6d28c9}
 .pager small{margin:0 0 2px}
 @media(max-width:700px){.kindrow{grid-template-columns:1fr}}
 
-.featcard{display:grid;grid-template-columns:1.15fr .85fr;padding:0;overflow:hidden;height:calc(100% - 72px);min-height:230px}
+.kindrow .featcard{display:grid;grid-template-columns:1.15fr .85fr;padding:0;overflow:hidden;height:calc(100% - 72px);min-height:230px}
 .featbody{padding:24px;display:flex;flex-direction:column;gap:14px}
 .featbody p{margin:0}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}

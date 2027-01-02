@@ -87,7 +87,7 @@ document.addEventListener('keydown',e=>{
 let toastTimer;
 for(const b of all('[data-copy]')) b.onclick=async()=>{
   const toast=$('#toast');
-  try{await navigator.clipboard.writeText(b.dataset.copy);toast.textContent='Link copied'}
+  try{await navigator.clipboard.writeText(b.dataset.copy);toast.textContent='Copied'}
   catch{toast.textContent=b.dataset.copy}
   clearTimeout(toastTimer);toastTimer=setTimeout(()=>toast.textContent='',3200);
 };
